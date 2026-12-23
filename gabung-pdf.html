@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabung File PDF Online Gratis & Aman Tanpa Upload Server - NusaTools</title>
+  <meta name="description" content="Gabungkan beberapa file PDF (CV, KTP, Ijazah, Lamaran) menjadi satu berkas PDF secara instan langsung di browser tanpa unggah ke server." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/gabung-pdf" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Gabung File PDF Online Gratis & Aman Tanpa Upload Server - NusaTools",
+  "url": "https://nusatools-web.my.id/gabung-pdf",
+  "description": "Gabungkan beberapa file PDF (CV, KTP, Ijazah, Lamaran) menjadi satu berkas PDF secara instan langsung di browser tanpa unggah ke server.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Gabung File PDF Online Gratis &amp; Aman Tanpa Upload Server - NusaTools" />
+  <meta property="og:description" content="Gabungkan beberapa file PDF (CV, KTP, Ijazah, Lamaran) menjadi satu berkas PDF secara instan langsung di browser tanpa unggah ke server." />
+  <meta property="og:url" content="https://nusatools-web.my.id/gabung-pdf" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gabung File PDF Online Gratis &amp; Aman Tanpa Upload Server - NusaTools" />
+  <meta name="twitter:description" content="Gabungkan beberapa file PDF (CV, KTP, Ijazah, Lamaran) menjadi satu berkas PDF secara instan langsung di browser tanpa unggah ke server." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">PDF Utility</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Gabung File PDF Online (PDF Merger)</h1>
+      <p class="text-zinc-400 text-sm mt-2">Pilih 2 atau lebih file PDF untuk digabungkan menjadi satu dokumen utuh langsung di browser Anda.</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-5 text-sm">
+      <div>
+        <label for="pdfFiles" class="block text-xs font-medium text-zinc-300 mb-2">Tambah File PDF (Bisa pilih beberapa sekaligus):</label>
+        <input type="file" id="pdfFiles" accept="application/pdf,.pdf" multiple class="block w-full text-sm text-zinc-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-600 file:text-white hover:file:bg-sky-500 cursor-pointer disabled:opacity-50" />
+      </div>
+
+      <div id="pdfError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl"></div>
+      <div id="pdfWarn" class="hidden text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl"></div>
+
+      <div id="fileListBox" class="hidden bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-medium text-zinc-300">Urutan Dokumen (<span id="pdfCountInfo">0 file</span>):</span>
+          <button type="button" id="clearPdfBtn" class="text-zinc-400 hover:text-rose-400 transition">Kosongkan Semua</button>
+        </div>
+        <div id="fileListItems" class="space-y-1.5 text-xs"></div>
+      </div>
+
+      <button type="button" id="mergeBtn" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-medium py-3 rounded-xl transition disabled:opacity-60">Gabungkan Semua PDF</button>
+
+      <div id="pdfResult" class="hidden space-y-2 pt-3 border-t border-zinc-800">
+        <p id="pdfSummary" class="text-xs text-zinc-400 text-center"></p>
+        <a id="dlPdfBtn" href="#" download="dokumen-gabungan-nusatools.pdf" class="block w-full text-center bg-emerald-600 hover:bg-emerald-500 text-white font-medium py-3 rounded-xl transition">Unduh Hasil Gabungan PDF</a>
+      </div>
+
+      <div class="ad-slot-container"></div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Keamanan Menggabungkan Dokumen Pribadi di Browser</h2>
+      <p>Saat melamar pekerjaan atau mendaftar seleksi administrasi, NusaTools memproses penggabungan langsung di memori peramban Anda sehingga berkas CV, surat lamaran, dan sertifikat tidak dikirim ke server luar.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    const selectedPdfs = [];
+    let mergedBlobUrl = null;
+    const MAX_FILES = 30;
+    const WARN_TOTAL_BYTES = 50 * 1024 * 1024;
+
+    function showPdfError(msg) {
+      const el = document.getElementById("pdfError");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function showPdfWarn(msg) {
+      const el = document.getElementById("pdfWarn");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function clearAlerts() {
+      document.getElementById("pdfError").classList.add("hidden");
+      document.getElementById("pdfWarn").classList.add("hidden");
+    }
+
+    function invalidateMergedResult() {
+      if (mergedBlobUrl) {
+        URL.revokeObjectURL(mergedBlobUrl);
+        mergedBlobUrl = null;
+      }
+      document.getElementById("dlPdfBtn").removeAttribute("href");
+      document.getElementById("pdfResult").classList.add("hidden");
+    }
+
+    function formatSize(bytes) {
+      if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      return Math.max(1, Math.round(bytes / 1024)) + " KB";
+    }
+
+    async function looksLikePdf(file) {
+      if (file.size < 5) return false;
+      const headBytes = new Uint8Array(await file.slice(0, 1024).arrayBuffer());
+      const ascii = Array.from(headBytes, b => String.fromCharCode(b)).join("");
+      return ascii.includes("%PDF-");
+    }
+
+    function renderPdfList() {
+      const box = document.getElementById("fileListBox");
+      const list = document.getElementById("fileListItems");
+      const info = document.getElementById("pdfCountInfo");
+      list.textContent = "";
+
+      if (selectedPdfs.length === 0) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      const totalBytes = selectedPdfs.reduce((s, f) => s + f.size, 0);
+      info.textContent = selectedPdfs.length + " file • " + formatSize(totalBytes);
+      if (totalBytes > WARN_TOTAL_BYTES) {
+        showPdfWarn("Total ukuran file di atas 50 MB. Proses di browser bisa memakan memori lebih besar.");
+      }
+
+      box.classList.remove("hidden");
+      selectedPdfs.forEach(function (file, idx) {
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between gap-2 py-1.5 px-2.5 bg-zinc-900 rounded-lg border border-zinc-800";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "truncate text-zinc-200";
+        nameSpan.textContent = (idx + 1) + ". " + file.name + " (" + formatSize(file.size) + ")";
+
+        const actions = document.createElement("div");
+        actions.className = "flex items-center gap-1 shrink-0";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "px-1.5 py-0.5 rounded text-zinc-300 hover:bg-zinc-800 disabled:opacity-30";
+        upBtn.textContent = "↑";
+        upBtn.disabled = idx === 0;
+        upBtn.setAttribute("aria-label", "Pindahkan ke atas " + file.name);
+        upBtn.addEventListener("click", function () {
+          [selectedPdfs[idx - 1], selectedPdfs[idx]] = [selectedPdfs[idx], selectedPdfs[idx - 1]];
+          invalidateMergedResult();
+          renderPdfList();
+        });
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "px-1.5 py-0.5 rounded text-zinc-300 hover:bg-zinc-800 disabled:opacity-30";
+        downBtn.textContent = "↓";
+        downBtn.disabled = idx === selectedPdfs.length - 1;
+        downBtn.setAttribute("aria-label", "Pindahkan ke bawah " + file.name);
+        downBtn.addEventListener("click", function () {
+          [selectedPdfs[idx + 1], selectedPdfs[idx]] = [selectedPdfs[idx], selectedPdfs[idx + 1]];
+          invalidateMergedResult();
+          renderPdfList();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "text-rose-400 hover:text-rose-300 font-bold px-1.5";
+        delBtn.textContent = "×";
+        delBtn.setAttribute("aria-label", "Hapus " + file.name);
+        delBtn.addEventListener("click", function () {
+          selectedPdfs.splice(idx, 1);
+          clearAlerts();
+          invalidateMergedResult();
+          renderPdfList();
+        });
+
+        actions.append(upBtn, downBtn, delBtn);
+        row.append(nameSpan, actions);
+        list.appendChild(row);
+      });
+    }
+
+    async function addSelectedFiles() {
+      clearAlerts();
+      const input = document.getElementById("pdfFiles");
+      const files = Array.from(input.files || []);
+      input.value = "";
+      if (!files.length) return;
+
+      const rejected = [];
+      let added = 0;
+      for (const file of files) {
+        if (selectedPdfs.length >= MAX_FILES) {
+          rejected.push(file.name + " (batas maksimal " + MAX_FILES + " file)");
+          continue;
+        }
+        const valid = await looksLikePdf(file);
+        if (!valid) {
+          rejected.push(file.name + " (bukan PDF valid atau kosong)");
+          continue;
+        }
+        selectedPdfs.push(file);
+        added++;
+      }
+
+      if (added > 0) invalidateMergedResult();
+      if (rejected.length > 0) {
+        showPdfWarn("Dilewati: " + rejected.join("; "));
+      }
+      renderPdfList();
+    }
+
+    function setControlsDisabled(disabled) {
+      document.getElementById("pdfFiles").disabled = disabled;
+      document.getElementById("mergeBtn").disabled = disabled;
+      document.getElementById("clearPdfBtn").disabled = disabled;
+      document.querySelectorAll("#fileListItems button").forEach(b => { b.disabled = disabled || b.dataset.locked === "1"; });
+    }
+
+    async function mergePDFs() {
+      clearAlerts();
+      if (selectedPdfs.length < 2) {
+        return showPdfError("Pilih minimal 2 file PDF untuk digabungkan.");
+      }
+      if (!window.PDFLib || typeof window.PDFLib.PDFDocument !== "function") {
+        return showPdfError("Library PDF belum selesai dimuat. Pastikan koneksi internet aktif lalu coba lagi.");
+      }
+
+      const btn = document.getElementById("mergeBtn");
+      document.getElementById("pdfFiles").disabled = true;
+      document.getElementById("clearPdfBtn").disabled = true;
+      btn.disabled = true;
+      invalidateMergedResult();
+
+      let currentName = "";
+      try {
+        const { PDFDocument } = window.PDFLib;
+        const mergedPdf = await PDFDocument.create();
+        let totalPages = 0;
+
+        for (let i = 0; i < selectedPdfs.length; i++) {
+          currentName = selectedPdfs[i].name;
+          btn.textContent = "Menggabungkan " + (i + 1) + "/" + selectedPdfs.length + "...";
+          const arrayBuffer = await selectedPdfs[i].arrayBuffer();
+          const pdf = await PDFDocument.load(arrayBuffer);
+          const pageIndices = pdf.getPageIndices();
+          if (!pageIndices.length) {
+            throw new Error('File "' + currentName + '" tidak memiliki halaman.');
+          }
+          const copiedPages = await mergedPdf.copyPages(pdf, pageIndices);
+          copiedPages.forEach(page => mergedPdf.addPage(page));
+          totalPages += copiedPages.length;
+        }
+
+        const mergedBytes = await mergedPdf.save();
+        mergedBlobUrl = URL.createObjectURL(new Blob([mergedBytes], { type: "application/pdf" }));
+        document.getElementById("dlPdfBtn").href = mergedBlobUrl;
+        document.getElementById("pdfSummary").textContent =
+          "Berhasil menggabungkan " + selectedPdfs.length + " file • Total " + totalPages + " halaman • " + formatSize(mergedBytes.byteLength);
+        document.getElementById("pdfResult").classList.remove("hidden");
+      } catch (err) {
+        const rawMsg = err && err.message ? err.message : "";
+        const isEnc = /encrypt/i.test(rawMsg);
+        const msg = isEnc
+          ? 'File "' + currentName + '" dikunci password. Buka kunci password terlebih dahulu.'
+          : (rawMsg.startsWith('File "') ? rawMsg : 'Gagal memproses "' + currentName + '". Pastikan file PDF tidak rusak atau terkunci password.');
+        showPdfError(msg);
+      } finally {
+        btn.textContent = "Gabungkan Semua PDF";
+        btn.disabled = false;
+        document.getElementById("pdfFiles").disabled = false;
+        document.getElementById("clearPdfBtn").disabled = false;
+      }
+    }
+
+    document.getElementById("pdfFiles").addEventListener("change", addSelectedFiles);
+    document.getElementById("mergeBtn").addEventListener("click", mergePDFs);
+    document.getElementById("clearPdfBtn").addEventListener("click", function () {
+      selectedPdfs.length = 0;
+      clearAlerts();
+      invalidateMergedResult();
+      renderPdfList();
+    });
+    window.addEventListener("pagehide", invalidateMergedResult);
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Gabung File PDF Online Gratis & Aman Tanpa Upload Server</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Gabung File PDF Online Gratis & Aman Tanpa Upload Server</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Gabung File PDF Online Gratis & Aman Tanpa Upload Server di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Gabung File PDF Online Gratis & Aman Tanpa Upload Server gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

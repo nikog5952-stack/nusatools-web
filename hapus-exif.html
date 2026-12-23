@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hapus Metadata EXIF & Lokasi GPS Foto Online Gratis - NusaTools</title>
+  <meta name="description" content="Lindungi privasi Anda dengan menghapus data lokasi GPS, tipe kamera, dan metadata EXIF tersembunyi dari foto sebelum dibagikan ke media sosial." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/hapus-exif" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Hapus Metadata EXIF & Lokasi GPS Foto Online Gratis - NusaTools",
+  "url": "https://nusatools-web.my.id/hapus-exif",
+  "description": "Lindungi privasi Anda dengan menghapus data lokasi GPS, tipe kamera, dan metadata EXIF tersembunyi dari foto sebelum dibagikan ke media sosial.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Hapus Metadata EXIF &amp; Lokasi GPS Foto Online Gratis - NusaTools" />
+  <meta property="og:description" content="Lindungi privasi Anda dengan menghapus data lokasi GPS, tipe kamera, dan metadata EXIF tersembunyi dari foto sebelum dibagikan ke media sosial." />
+  <meta property="og:url" content="https://nusatools-web.my.id/hapus-exif" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hapus Metadata EXIF &amp; Lokasi GPS Foto Online Gratis - NusaTools" />
+  <meta name="twitter:description" content="Lindungi privasi Anda dengan menghapus data lokasi GPS, tipe kamera, dan metadata EXIF tersembunyi dari foto sebelum dibagikan ke media sosial." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">Privacy & Security</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Penghapus Metadata & Lokasi GPS Foto</h1>
+      <p class="text-zinc-400 text-sm mt-2">Bersihkan jejak koordinat GPS rumah, merk HP, dan waktu pengambilan foto sebelum diunggah ke internet.</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-5 text-sm">
+      <div>
+        <label for="exifInput" class="block text-xs font-medium text-zinc-300 mb-2">Pilih Foto dari Perangkat (JPG, PNG, WebP):</label>
+        <input type="file" id="exifInput" accept="image/jpeg, image/png, image/webp" class="block w-full text-sm text-zinc-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-600 file:text-white hover:file:bg-sky-500 cursor-pointer" />
+      </div>
+
+      <div id="exifError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3.5 rounded-xl"></div>
+
+      <div id="exifResult" class="hidden space-y-4 pt-3 border-t border-zinc-800">
+        <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 space-y-1">
+          <div class="font-semibold text-sm text-emerald-400">✓ Metadata EXIF & GPS Berhasil Dibersihkan</div>
+          <p id="fileInfoText">File foto telah dirender ulang secara lokal tanpa metadata kamera atau lokasi.</p>
+        </div>
+        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 flex justify-center">
+          <img id="cleanPreview" alt="Pratinjau foto bersih tanpa metadata" class="max-h-64 rounded-lg object-contain" />
+        </div>
+        <p id="exifNote" class="hidden text-xs text-zinc-400"></p>
+        <a id="dlCleanBtn" href="#" download="foto-bersih.jpg" class="block w-full text-center bg-sky-600 hover:bg-sky-500 text-white font-medium py-3 rounded-xl text-sm transition">Unduh Foto Bersih (Aman Dibagikan)</a>
+      </div>
+
+      <div class="ad-slot-container"></div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Bahaya Data EXIF Tersembunyi pada Foto Smartphone</h2>
+      <p>Kamera ponsel pintar menyisipkan data <strong>EXIF (Exchangeable Image File Format)</strong> yang sering memuat titik koordinat GPS lokasi pengambilan foto. Dengan menggambar ulang piksel di Canvas peramban, metadata tersembunyi dibuang tanpa mengunggah foto ke server luar. Format PNG dan WebP mempertahankan transparansi, sementara WebP animasi hanya mengekspor frame pertama.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    let cleanBlobUrl = null;
+    let renderSeq = 0;
+
+    function sanitizeBaseName(name) {
+      return (name || "foto").replace(/\.[^.]+$/, "").replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "foto";
+    }
+
+    function showExifError(msg) {
+      document.getElementById("exifResult").classList.add("hidden");
+      const err = document.getElementById("exifError");
+      err.textContent = msg;
+      err.classList.remove("hidden");
+    }
+
+    function cleanMetadata() {
+      const currentSeq = ++renderSeq;
+      const err = document.getElementById("exifError");
+      const resBox = document.getElementById("exifResult");
+      err.classList.add("hidden");
+
+      const file = document.getElementById("exifInput").files[0];
+      if (!file) {
+        resBox.classList.add("hidden");
+        return;
+      }
+      if (!file.type || !file.type.startsWith("image/")) {
+        return showExifError("File yang dipilih bukan gambar yang valid.");
+      }
+
+      const sourceUrl = URL.createObjectURL(file);
+      const img = new Image();
+      const origSize = file.size;
+      const origType = file.type;
+      const baseName = sanitizeBaseName(file.name);
+
+      img.onerror = function() {
+        URL.revokeObjectURL(sourceUrl);
+        if (currentSeq !== renderSeq) return;
+        showExifError("Gagal membaca file gambar. Pastikan file tidak rusak.");
+      };
+
+      img.onload = function() {
+        URL.revokeObjectURL(sourceUrl);
+        if (currentSeq !== renderSeq) return;
+
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return showExifError("Browser tidak mendukung pemrosesan Canvas.");
+
+        let outMime = "image/jpeg";
+        let quality = 0.92;
+        if (origType === "image/png") {
+          outMime = "image/png";
+          quality = undefined;
+        } else if (origType === "image/webp") {
+          outMime = "image/webp";
+          quality = 0.92;
+        } else {
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        ctx.drawImage(img, 0, 0, w, h);
+
+        canvas.toBlob(function(blob) {
+          if (currentSeq !== renderSeq) return;
+          if (!blob) return showExifError("Gagal memproses gambar bersih di browser.");
+
+          if (cleanBlobUrl) URL.revokeObjectURL(cleanBlobUrl);
+          cleanBlobUrl = URL.createObjectURL(blob);
+
+          const actualMime = blob.type || outMime;
+          const ext = actualMime === "image/png" ? "png" : (actualMime === "image/webp" ? "webp" : "jpg");
+
+          document.getElementById("fileInfoText").textContent =
+            "Resolusi: " + w + "×" + h + " px • Format: " + ext.toUpperCase() +
+            " • Awal: " + (origSize / 1024).toFixed(1) + " KB → Bersih: " + (blob.size / 1024).toFixed(1) + " KB";
+
+          const noteEl = document.getElementById("exifNote");
+          if (origType === "image/webp" || origType === "image/gif") {
+            noteEl.textContent = "Catatan: Jika file sumber berupa animasi, hanya frame pertama yang dipertahankan.";
+            noteEl.classList.remove("hidden");
+          } else if (blob.size > origSize) {
+            noteEl.textContent = "Catatan: Ukuran file meningkat sedikit karena proses render ulang untuk menghapus metadata.";
+            noteEl.classList.remove("hidden");
+          } else {
+            noteEl.classList.add("hidden");
+          }
+
+          document.getElementById("cleanPreview").src = cleanBlobUrl;
+          const dlBtn = document.getElementById("dlCleanBtn");
+          dlBtn.href = cleanBlobUrl;
+          dlBtn.download = baseName + "-bersih." + ext;
+          resBox.classList.remove("hidden");
+        }, outMime, quality);
+      };
+
+      img.src = sourceUrl;
+    }
+
+    document.getElementById("exifInput").addEventListener("change", cleanMetadata);
+    window.addEventListener("pagehide", function() {
+      if (cleanBlobUrl) URL.revokeObjectURL(cleanBlobUrl);
+    });
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Hapus Metadata EXIF & Lokasi GPS Foto Online Gratis</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Hapus Metadata EXIF & Lokasi GPS Foto Online Gratis</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Hapus Metadata EXIF & Lokasi GPS Foto Online Gratis di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Hapus Metadata EXIF & Lokasi GPS Foto Online Gratis gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

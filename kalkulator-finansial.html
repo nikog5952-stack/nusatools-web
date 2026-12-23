@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Cicilan (Flat, Anuitas & Efektif), Dana Darurat & Rasio Cicilan - NusaTools</title>
+  <meta name="description" content="Hitung simulasi cicilan pinjaman bunga Flat, Anuitas, maupun Efektif, target tabungan dana darurat, serta rasio cicilan terhadap penghasilan." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/kalkulator-finansial" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kalkulator Cicilan (Flat, Anuitas & Efektif), Dana Darurat & Rasio Cicilan - NusaTools",
+  "url": "https://nusatools-web.my.id/kalkulator-finansial",
+  "description": "Hitung simulasi cicilan pinjaman bunga Flat, Anuitas, maupun Efektif, target tabungan dana darurat, serta rasio cicilan terhadap penghasilan.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Kalkulator Cicilan (Flat, Anuitas &amp; Efektif), Dana Darurat &amp; Rasio Cicilan - NusaTools" />
+  <meta property="og:description" content="Hitung simulasi cicilan pinjaman bunga Flat, Anuitas, maupun Efektif, target tabungan dana darurat, serta rasio cicilan terhadap penghasilan." />
+  <meta property="og:url" content="https://nusatools-web.my.id/kalkulator-finansial" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kalkulator Cicilan (Flat, Anuitas &amp; Efektif), Dana Darurat &amp; Rasio Cicilan - NusaTools" />
+  <meta name="twitter:description" content="Hitung simulasi cicilan pinjaman bunga Flat, Anuitas, maupun Efektif, target tabungan dana darurat, serta rasio cicilan terhadap penghasilan." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">Personal Finance</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-8">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Kalkulator Cicilan & Dana Darurat</h1>
+      <p class="text-zinc-400 text-sm mt-2">Simulasikan angsuran pinjaman (Flat, Anuitas, Efektif), target dana darurat, dan rasio cicilan terhadap penghasilan.</p>
+    </div>
+
+    <!-- Bagian 1: Simulasi Cicilan -->
+    <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-5 text-sm">
+      <h2 class="text-base font-semibold text-white">1. Simulasi Angsuran Pinjaman / Kredit</h2>
+      <form id="loanForm" novalidate class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="loanAmount" class="block text-xs font-medium text-zinc-300 mb-1.5">Jumlah Pinjaman (Rp):</label>
+            <input type="number" id="loanAmount" placeholder="10000000" min="1" step="any" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="loanType" class="block text-xs font-medium text-zinc-300 mb-1.5">Metode Perhitungan Bunga:</label>
+            <select id="loanType" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500">
+              <option value="flat" selected>Bunga Flat (Pokok & bunga tetap)</option>
+              <option value="annuity">Bunga Anuitas (Total cicilan tetap / KPR)</option>
+              <option value="effective">Bunga Efektif Murni (Pokok tetap, cicilan turun)</option>
+            </select>
+          </div>
+          <div>
+            <label for="loanRate" class="block text-xs font-medium text-zinc-300 mb-1.5">Suku Bunga per Tahun (%):</label>
+            <input type="number" id="loanRate" placeholder="12" step="any" min="0" max="1000" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="loanMonths" class="block text-xs font-medium text-zinc-300 mb-1.5">Tenor Cicilan (Bulan bulat, 1–600):</label>
+            <input type="number" id="loanMonths" placeholder="12" min="1" max="600" step="1" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+        </div>
+        <div id="loanError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl"></div>
+        <button type="submit" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-medium py-3 rounded-xl transition">Hitung Simulasi Cicilan</button>
+      </form>
+      <div id="loanResult" class="hidden space-y-2.5 pt-3 border-t border-zinc-800">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-zinc-950 p-4 rounded-xl border border-zinc-800">
+            <span id="resMonthlyLabel" class="text-xs text-zinc-400 block">Cicilan / Bulan</span>
+            <strong id="resMonthly" class="text-lg font-bold text-sky-400">Rp 0</strong>
+            <span id="resMonthlySub" class="hidden text-[11px] text-zinc-400 block mt-1"></span>
+          </div>
+          <div class="bg-zinc-950 p-4 rounded-xl border border-zinc-800">
+            <span class="text-xs text-zinc-400 block">Total Bunga</span>
+            <strong id="resInterest" class="text-lg font-bold text-zinc-200">Rp 0</strong>
+          </div>
+          <div class="bg-zinc-950 p-4 rounded-xl border border-zinc-800">
+            <span class="text-xs text-zinc-400 block">Total Pembayaran</span>
+            <strong id="resTotal" class="text-lg font-bold text-white">Rp 0</strong>
+          </div>
+        </div>
+        <p class="text-[11px] text-zinc-500">*Nilai ditampilkan dibulatkan ke rupiah terdekat sehingga perkalian manual cicilan × tenor dapat berselisih beberapa rupiah.</p>
+      </div>
+    </section>
+
+    <!-- Bagian 2: Target Dana Darurat -->
+    <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-5 text-sm">
+      <h2 class="text-base font-semibold text-white">2. Kalkulator Target Dana Darurat</h2>
+      <form id="emForm" novalidate class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="monthlyExp" class="block text-xs font-medium text-zinc-300 mb-1.5">Pengeluaran Rutin per Bulan (Rp):</label>
+            <input type="number" id="monthlyExp" placeholder="3000000" min="1" step="any" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="familyStatus" class="block text-xs font-medium text-zinc-300 mb-1.5">Status Tanggungan:</label>
+            <select id="familyStatus" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500">
+              <option value="3">Lajang / Belum Menikah (3× Pengeluaran)</option>
+              <option value="6">Menikah Tanpa Anak (6× Pengeluaran)</option>
+              <option value="12">Menikah & Memiliki Anak (12× Pengeluaran)</option>
+            </select>
+          </div>
+        </div>
+        <div id="emError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl"></div>
+        <button type="submit" class="w-full bg-zinc-800 hover:bg-zinc-700 text-white font-medium py-3 rounded-xl transition">Hitung Target Dana Darurat</button>
+      </form>
+      <div id="emResult" class="hidden p-4 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-wrap justify-between items-center gap-2">
+        <span class="text-xs text-zinc-300">Target Dana Darurat Ideal:</span>
+        <strong id="resEmergency" class="text-xl font-bold text-emerald-400">Rp 0</strong>
+      </div>
+    </section>
+
+    <!-- Bagian 3: Rasio Cicilan terhadap Penghasilan -->
+    <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-5 text-sm">
+      <h2 class="text-base font-semibold text-white">3. Cek Rasio Cicilan terhadap Penghasilan</h2>
+      <form id="dsrForm" novalidate class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="dsrIncome" class="block text-xs font-medium text-zinc-300 mb-1.5">Penghasilan Bersih per Bulan (Rp):</label>
+            <input type="number" id="dsrIncome" placeholder="8000000" min="1" step="any" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="dsrDebt" class="block text-xs font-medium text-zinc-300 mb-1.5">Total Cicilan Aktif per Bulan (Rp):</label>
+            <input type="number" id="dsrDebt" placeholder="2000000" min="0" step="any" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+        </div>
+        <div id="dsrError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl"></div>
+        <button type="submit" class="w-full bg-zinc-800 hover:bg-zinc-700 text-white font-medium py-3 rounded-xl transition">Hitung Rasio Cicilan</button>
+      </form>
+      <div id="dsrResult" class="hidden p-4 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-wrap justify-between items-center gap-3">
+        <div>
+          <span class="text-xs text-zinc-400 block">Persentase Cicilan dari Penghasilan</span>
+          <strong id="resDsrPct" class="text-xl font-bold text-sky-400">0%</strong>
+        </div>
+        <span id="resDsrStatus" class="text-xs font-semibold px-3 py-1.5 rounded-lg border"></span>
+      </div>
+      <div class="ad-slot-container"></div>
+    </section>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Perbedaan Bunga Flat, Anuitas, dan Efektif</h2>
+      <p>Pada <strong>Bunga Flat</strong>, bunga dihitung tetap dari pokok awal sehingga total bunga lebih besar. Pada <strong>Bunga Anuitas</strong> (umum di KPR), bunga dihitung dari sisa pokok sementara total angsuran bulanan dibuat tetap. Pada <strong>Bunga Efektif Murni</strong>, porsi pokok tetap dan bunga dihitung dari sisa pokok sehingga total angsuran menurun setiap bulan.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    function showBoxError(errId, resId, msg) {
+      document.getElementById(resId).classList.add("hidden");
+      const el = document.getElementById(errId);
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function calcLoan(event) {
+      if (event) event.preventDefault();
+      document.getElementById("loanError").classList.add("hidden");
+
+      const p = Number(document.getElementById("loanAmount").value.trim());
+      const rateRaw = document.getElementById("loanRate").value.trim();
+      const annualRate = rateRaw === "" ? NaN : Number(rateRaw);
+      const monthsRaw = document.getElementById("loanMonths").value.trim();
+      const type = document.getElementById("loanType").value;
+
+      if (!Number.isFinite(p) || p <= 0 || p > 1e15) {
+        return showBoxError("loanError", "loanResult", "Masukkan jumlah pinjaman yang valid (lebih dari 0).");
+      }
+      if (!Number.isFinite(annualRate) || annualRate < 0 || annualRate > 1000) {
+        return showBoxError("loanError", "loanResult", "Masukkan suku bunga per tahun antara 0% hingga 1000%.");
+      }
+      if (!/^\d+$/.test(monthsRaw)) {
+        return showBoxError("loanError", "loanResult", "Tenor cicilan harus berupa bilangan bulat dalam satuan bulan.");
+      }
+      const n = Number(monthsRaw);
+      if (n < 1 || n > 600) {
+        return showBoxError("loanError", "loanResult", "Tenor cicilan harus antara 1 hingga 600 bulan.");
+      }
+
+      const r = (annualRate / 100) / 12;
+      const monthlyLabel = document.getElementById("resMonthlyLabel");
+      const monthlySub = document.getElementById("resMonthlySub");
+      monthlySub.classList.add("hidden");
+      monthlySub.textContent = "";
+
+      let monthly = 0;
+      let totalPay = 0;
+      let totalInt = 0;
+
+      if (type === "flat") {
+        monthlyLabel.textContent = "Cicilan / Bulan";
+        totalInt = p * (annualRate / 100) * (n / 12);
+        totalPay = p + totalInt;
+        monthly = totalPay / n;
+      } else if (type === "annuity") {
+        monthlyLabel.textContent = "Cicilan / Bulan (Tetap)";
+        if (r < 1e-12) {
+          monthly = p / n;
+        } else {
+          monthly = (p * r) / (1 - Math.pow(1 + r, -n));
+        }
+        totalPay = monthly * n;
+        totalInt = Math.max(0, totalPay - p);
+      } else {
+        monthlyLabel.textContent = "Cicilan Bulan ke-1";
+        const principalPerMonth = p / n;
+        monthly = principalPerMonth + p * r;
+        const lastMonthly = principalPerMonth + principalPerMonth * r;
+        totalInt = (p * r * (n + 1)) / 2;
+        totalPay = p + totalInt;
+        monthlySub.textContent = "Bulan terakhir: Rp " + Math.round(lastMonthly).toLocaleString("id-ID");
+        monthlySub.classList.remove("hidden");
+      }
+
+      if (!Number.isFinite(monthly) || !Number.isFinite(totalInt) || !Number.isFinite(totalPay)) {
+        return showBoxError("loanError", "loanResult", "Perhitungan melewati batas angka. Periksa kembali nilai input Anda.");
+      }
+
+      document.getElementById("resMonthly").textContent = "Rp " + Math.round(monthly).toLocaleString("id-ID");
+      document.getElementById("resInterest").textContent = "Rp " + Math.round(totalInt).toLocaleString("id-ID");
+      document.getElementById("resTotal").textContent = "Rp " + Math.round(totalPay).toLocaleString("id-ID");
+      document.getElementById("loanResult").classList.remove("hidden");
+    }
+
+    function calcEmergency(event) {
+      if (event) event.preventDefault();
+      document.getElementById("emError").classList.add("hidden");
+
+      const exp = Number(document.getElementById("monthlyExp").value.trim());
+      const mult = Number(document.getElementById("familyStatus").value);
+      if (!Number.isFinite(exp) || exp <= 0 || exp > 1e14) {
+        return showBoxError("emError", "emResult", "Masukkan pengeluaran rutin bulanan yang valid (lebih dari 0).");
+      }
+      document.getElementById("resEmergency").textContent = "Rp " + Math.round(exp * mult).toLocaleString("id-ID");
+      document.getElementById("emResult").classList.remove("hidden");
+    }
+
+    function calcDsr(event) {
+      if (event) event.preventDefault();
+      document.getElementById("dsrError").classList.add("hidden");
+
+      const income = Number(document.getElementById("dsrIncome").value.trim());
+      const debtRaw = document.getElementById("dsrDebt").value.trim();
+      const debt = debtRaw === "" ? 0 : Number(debtRaw);
+
+      if (!Number.isFinite(income) || income <= 0 || income > 1e14) {
+        return showBoxError("dsrError", "dsrResult", "Masukkan penghasilan bersih bulanan yang valid (lebih dari 0).");
+      }
+      if (!Number.isFinite(debt) || debt < 0 || debt > 1e14) {
+        return showBoxError("dsrError", "dsrResult", "Masukkan total cicilan aktif bulanan yang valid.");
+      }
+
+      const pct = (debt / income) * 100;
+      document.getElementById("resDsrPct").textContent = pct.toFixed(1).replace(".", ",") + "%";
+
+      const badge = document.getElementById("resDsrStatus");
+      if (pct <= 30) {
+        badge.textContent = "Ringan (≤ 30%)";
+        badge.className = "text-xs font-semibold px-3 py-1.5 rounded-lg border bg-emerald-500/10 border-emerald-500/30 text-emerald-400";
+      } else if (pct <= 40) {
+        badge.textContent = "Perlu Waspada (31–40%)";
+        badge.className = "text-xs font-semibold px-3 py-1.5 rounded-lg border bg-amber-500/10 border-amber-500/30 text-amber-400";
+      } else {
+        badge.textContent = "Tinggi (> 40%)";
+        badge.className = "text-xs font-semibold px-3 py-1.5 rounded-lg border bg-rose-500/10 border-rose-500/30 text-rose-400";
+      }
+      document.getElementById("dsrResult").classList.remove("hidden");
+    }
+
+    document.getElementById("loanForm").addEventListener("submit", calcLoan);
+    document.getElementById("emForm").addEventListener("submit", calcEmergency);
+    document.getElementById("dsrForm").addEventListener("submit", calcDsr);
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Kalkulator Cicilan (Flat, Anuitas & Efektif), Dana Darurat & Rasio Cicilan</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Kalkulator Cicilan (Flat, Anuitas & Efektif), Dana Darurat & Rasio Cicilan</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Kalkulator Cicilan (Flat, Anuitas & Efektif), Dana Darurat & Rasio Cicilan di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Kalkulator Cicilan (Flat, Anuitas & Efektif), Dana Darurat & Rasio Cicilan gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DNS & Email Security Audit (SPF, DMARC, MX, A) - NusaTools</title>
+  <meta name="description" content="Periksa catatan DNS domain (A, MX, TXT) serta audit keamanan email SPF dan DMARC untuk mencegah spoofing dan phishing." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/dns-checker" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "DNS & Email Security Audit (SPF, DMARC, MX, A) - NusaTools",
+  "url": "https://nusatools-web.my.id/dns-checker",
+  "description": "Periksa catatan DNS domain (A, MX, TXT) serta audit keamanan email SPF dan DMARC untuk mencegah spoofing dan phishing.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="DNS &amp; Email Security Audit (SPF, DMARC, MX, A) - NusaTools" />
+  <meta property="og:description" content="Periksa catatan DNS domain (A, MX, TXT) serta audit keamanan email SPF dan DMARC untuk mencegah spoofing dan phishing." />
+  <meta property="og:url" content="https://nusatools-web.my.id/dns-checker" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DNS &amp; Email Security Audit (SPF, DMARC, MX, A) - NusaTools" />
+  <meta name="twitter:description" content="Periksa catatan DNS domain (A, MX, TXT) serta audit keamanan email SPF dan DMARC untuk mencegah spoofing dan phishing." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">Network Security</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">DNS & Email Security Audit</h1>
+      <p class="text-zinc-400 text-sm mt-2">Periksa catatan DNS publik (A, MX, TXT) serta perlindungan anti-spoofing SPF dan DMARC.</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-5 text-sm">
+      <form id="dnsForm" novalidate class="flex flex-col sm:flex-row gap-3">
+        <label for="domainInput" class="sr-only">Nama Domain</label>
+        <input type="text" id="domainInput" placeholder="Contoh: google.com atau tokopedia.com" class="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-sky-500 transition" />
+        <button type="submit" id="btnDns" class="bg-sky-600 hover:bg-sky-500 text-white font-medium px-6 py-3 rounded-xl transition disabled:opacity-60">Audit Domain</button>
+      </form>
+
+      <div id="dnsError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl"></div>
+
+      <div id="dnsResult" class="hidden space-y-4 pt-3 border-t border-zinc-800">
+        <div id="secSummary" class="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1.5 text-xs"></div>
+        <div id="dnsRecords" class="space-y-3 text-xs"></div>
+      </div>
+
+      <div class="ad-slot-container"></div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Mengapa SPF dan DMARC Penting untuk Keamanan Domain?</h2>
+      <p>Tanpa catatan <strong>SPF (Sender Policy Framework)</strong> tunggal yang valid dan <strong>DMARC</strong> dengan kebijakan penegakan (<code>p=quarantine</code> atau <code>p=reject</code>), penyerang dapat memalsukan alamat email menggunakan nama domain Anda untuk penipuan (phishing). Alat ini mengambil data melalui DNS-over-HTTPS publik Google.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    function normalizeDomain(raw) {
+      let s = String(raw || "").trim().toLowerCase();
+      if (!s) return "";
+      s = s.replace(/^[a-z][a-z0-9+.-]*:\/\//i, "");
+      s = s.replace(/^[^@/]*@/, "");
+      s = s.split(/[/?#]/)[0];
+      s = s.replace(/:\d+$/, "");
+      s = s.replace(/^www\./, "");
+      s = s.replace(/\.+$/, "");
+      if (!s || s.length > 253 || !s.includes(".")) return "";
+      const labels = s.split(".");
+      for (const lbl of labels) {
+        if (lbl.length < 1 || lbl.length > 63) return "";
+        if (!/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(lbl)) return "";
+      }
+      return s;
+    }
+
+    function parseTxtData(raw) {
+      if (typeof raw !== "string") return "";
+      const parts = raw.match(/"(?:\\.|[^"\\])*"/g);
+      if (!parts) return raw;
+      return parts.map(p => p.slice(1, -1).replace(/\\(.)/g, "$1")).join("");
+    }
+
+    function parseDmarcTags(rec) {
+      const tags = {};
+      rec.split(";").forEach(function (segment) {
+        const idx = segment.indexOf("=");
+        if (idx === -1) return;
+        const k = segment.slice(0, idx).trim().toLowerCase();
+        const v = segment.slice(idx + 1).trim().toLowerCase();
+        if (k && !Object.prototype.hasOwnProperty.call(tags, k)) tags[k] = v;
+      });
+      return tags;
+    }
+
+    function showDnsError(msg, hideResult) {
+      if (hideResult) document.getElementById("dnsResult").classList.add("hidden");
+      const el = document.getElementById("dnsError");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    async function queryGoogleDNS(name, type, signal) {
+      const endpoint = "https://dns.google/resolve?name=" + encodeURIComponent(name) + "&type=" + encodeURIComponent(type);
+      const res = await fetch(endpoint, { signal: signal });
+      if (!res.ok) throw new Error("Server DNS mengembalikan HTTP " + res.status + ".");
+      return res.json();
+    }
+
+    function addStatusLine(parent, text, cls) {
+      const div = document.createElement("div");
+      div.className = cls;
+      div.textContent = text;
+      parent.appendChild(div);
+    }
+
+    function buildRecordCard(title, items, errText) {
+      const card = document.createElement("div");
+      card.className = "p-3.5 bg-zinc-950 rounded-xl border border-zinc-800";
+
+      const strong = document.createElement("strong");
+      strong.className = "text-sky-400 block mb-1";
+      strong.textContent = title;
+      card.appendChild(strong);
+
+      if (errText) {
+        const span = document.createElement("span");
+        span.className = "text-amber-400";
+        span.textContent = errText;
+        card.appendChild(span);
+        return card;
+      }
+
+      if (!items.length) {
+        const span = document.createElement("span");
+        span.className = "text-zinc-400";
+        span.textContent = "Tidak ada catatan";
+        card.appendChild(span);
+        return card;
+      }
+
+      items.forEach(function (val) {
+        const row = document.createElement("div");
+        row.className = "font-mono text-zinc-300 break-all py-0.5";
+        row.textContent = val;
+        card.appendChild(row);
+      });
+      return card;
+    }
+
+    async function checkDNS(event) {
+      if (event) event.preventDefault();
+      document.getElementById("dnsError").classList.add("hidden");
+
+      const domain = normalizeDomain(document.getElementById("domainInput").value);
+      if (!domain) {
+        return showDnsError("Masukkan nama domain ASCII yang valid (contoh: example.com). Untuk domain beraksara khusus, gunakan format Punycode (xn--...).", true);
+      }
+
+      const btn = document.getElementById("btnDns");
+      btn.textContent = "Memeriksa...";
+      btn.disabled = true;
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+
+      try {
+        const [aData, mxData, txtData, dmarcData] = await Promise.all([
+          queryGoogleDNS(domain, "A", controller.signal),
+          queryGoogleDNS(domain, "MX", controller.signal),
+          queryGoogleDNS(domain, "TXT", controller.signal),
+          queryGoogleDNS("_dmarc." + domain, "TXT", controller.signal)
+        ]);
+
+        const summary = document.getElementById("secSummary");
+        const recordsBox = document.getElementById("dnsRecords");
+        summary.textContent = "";
+        recordsBox.textContent = "";
+
+        const aIsNx = aData.Status === 3;
+        const mxIsNx = mxData.Status === 3;
+        const txtIsNx = txtData.Status === 3;
+        const dmarcIsNx = dmarcData.Status === 3;
+
+        if (aIsNx && mxIsNx && txtIsNx && dmarcIsNx) {
+          addStatusLine(summary, "Domain tidak ditemukan (NXDOMAIN). Pastikan ejaan domain benar.", "font-semibold text-rose-400");
+          document.getElementById("dnsResult").classList.remove("hidden");
+          return;
+        }
+
+        const aRecs = (aData.Answer || []).filter(r => r.type === 1).map(r => r.data);
+        const mxRecs = (mxData.Answer || []).filter(r => r.type === 15).map(r => r.data);
+        const txts = (txtData.Answer || []).filter(r => r.type === 16).map(r => parseTxtData(r.data));
+        const dmarcs = (dmarcData.Answer || []).filter(r => r.type === 16).map(r => parseTxtData(r.data));
+
+        const spfRecs = txts.filter(t => /^v=spf1(?:\s|$)/i.test(t.trim()));
+        const dmarcRecs = dmarcs.filter(t => /^v=dmarc1(?:\s*;|$)/i.test(t.trim()));
+
+        addStatusLine(summary, "Status Keamanan Email (" + domain + "):", "font-semibold text-white mb-1");
+
+        if (txtData.Status !== 0 && txtData.Status !== 3) {
+          addStatusLine(summary, "⚠ Gagal mengambil TXT/SPF (DNS status " + txtData.Status + ").", "text-amber-400");
+        } else if (spfRecs.length === 0) {
+          addStatusLine(summary, "✗ Tidak ada catatan SPF (v=spf1).", "text-rose-400");
+        } else if (spfRecs.length > 1) {
+          addStatusLine(summary, "✗ Ditemukan " + spfRecs.length + " catatan SPF! Menurut RFC 7208, duplikat SPF menyebabkan permerror.", "text-rose-400");
+        } else {
+          const tokens = spfRecs[0].trim().toLowerCase().split(/\s+/);
+          if (tokens.includes("+all") || tokens.includes("all")) {
+            addStatusLine(summary, "⚠ SPF memakai +all/all (mengizinkan semua server — rentan spoofing).", "text-amber-400");
+          } else if (tokens.includes("?all")) {
+            addStatusLine(summary, "⚠ SPF memakai ?all (netral — tidak memblokir pengirim tak sah).", "text-amber-400");
+          } else if (tokens.includes("-all")) {
+            addStatusLine(summary, "✓ Catatan SPF tunggal aktif dengan kebijakan ketat (-all).", "text-emerald-400");
+          } else if (tokens.includes("~all")) {
+            addStatusLine(summary, "✓ Catatan SPF tunggal aktif dengan softfail (~all).", "text-emerald-400");
+          } else {
+            addStatusLine(summary, "⚠ Catatan SPF ditemukan tetapi tidak diakhiri mekanisme all yang jelas (atau memakai redirect).", "text-amber-400");
+          }
+        }
+
+        if (dmarcData.Status !== 0 && dmarcData.Status !== 3) {
+          addStatusLine(summary, "⚠ Gagal mengambil DMARC (DNS status " + dmarcData.Status + ").", "text-amber-400");
+        } else if (dmarcRecs.length === 0) {
+          addStatusLine(summary, "✗ Tidak ada catatan DMARC pada _dmarc." + domain + ".", "text-rose-400");
+        } else if (dmarcRecs.length > 1) {
+          addStatusLine(summary, "✗ Ditemukan " + dmarcRecs.length + " catatan DMARC pada _dmarc." + domain + " (seharusnya tunggal).", "text-rose-400");
+        } else {
+          const tags = parseDmarcTags(dmarcRecs[0]);
+          const p = tags.p || "";
+          const spInfo = tags.sp ? " (subdomain sp=" + tags.sp + ")" : "";
+          if (p === "reject" || p === "quarantine") {
+            addStatusLine(summary, "✓ DMARC aktif dengan penegakan p=" + p + spInfo + ".", "text-emerald-400");
+          } else if (p === "none") {
+            addStatusLine(summary, "⚠ DMARC aktif dalam mode pemantauan p=none" + spInfo + " (belum memblokir spoofing).", "text-amber-400");
+          } else {
+            addStatusLine(summary, "⚠ Catatan DMARC ditemukan namun tag p= tidak valid atau hilang.", "text-amber-400");
+          }
+        }
+
+        const errLabel = (d) => (d.Status !== 0 && d.Status !== 3) ? "Query gagal (DNS status " + d.Status + ")" : "";
+        recordsBox.appendChild(buildRecordCard("A Records (IPv4 Address)", aRecs, errLabel(aData)));
+        recordsBox.appendChild(buildRecordCard("MX Records (Mail Server)", mxRecs, errLabel(mxData)));
+        recordsBox.appendChild(buildRecordCard("TXT Records (Domain Utama)", txts, errLabel(txtData)));
+        recordsBox.appendChild(buildRecordCard("DMARC Record (_dmarc." + domain + ")", dmarcs, errLabel(dmarcData)));
+
+        document.getElementById("dnsResult").classList.remove("hidden");
+      } catch (e) {
+        const msg = e && e.name === "AbortError"
+          ? "Waktu koneksi habis (timeout 10 detik). Coba lagi beberapa saat."
+          : "Gagal memeriksa DNS: " + (e && e.message ? e.message : "Terjadi kesalahan jaringan.");
+        showDnsError(msg, true);
+      } finally {
+        clearTimeout(timer);
+        btn.textContent = "Audit Domain";
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById("dnsForm").addEventListener("submit", checkDNS);
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — DNS & Email Security Audit (SPF, DMARC, MX, A)</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>DNS & Email Security Audit (SPF, DMARC, MX, A)</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah DNS & Email Security Audit (SPF, DMARC, MX, A) di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, DNS & Email Security Audit (SPF, DMARC, MX, A) gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

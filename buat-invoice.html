@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembuat Invoice & Nota Penjualan PDF Online Gratis - NusaTools</title>
+  <meta name="description" content="Buat nota penjualan dan faktur (invoice) profesional untuk UMKM dan toko online dalam format PDF multi-halaman secara instan dan gratis." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js" defer></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/buat-invoice" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pembuat Invoice & Nota Penjualan PDF Online Gratis - NusaTools",
+  "url": "https://nusatools-web.my.id/buat-invoice",
+  "description": "Buat nota penjualan dan faktur (invoice) profesional untuk UMKM dan toko online dalam format PDF multi-halaman secara instan dan gratis.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Pembuat Invoice &amp; Nota Penjualan PDF Online Gratis - NusaTools" />
+  <meta property="og:description" content="Buat nota penjualan dan faktur (invoice) profesional untuk UMKM dan toko online dalam format PDF multi-halaman secara instan dan gratis." />
+  <meta property="og:url" content="https://nusatools-web.my.id/buat-invoice" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pembuat Invoice &amp; Nota Penjualan PDF Online Gratis - NusaTools" />
+  <meta name="twitter:description" content="Buat nota penjualan dan faktur (invoice) profesional untuk UMKM dan toko online dalam format PDF multi-halaman secara instan dan gratis." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">Business & UMKM</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Pembuat Invoice & Nota Penjualan PDF</h1>
+      <p class="text-zinc-400 text-sm mt-2">Buat nota tagihan rapi untuk pelanggan Anda dan unduh langsung sebagai dokumen PDF multi-halaman.</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-5 text-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div>
+          <label for="invToko" class="block text-xs text-zinc-400 mb-1">Nama Toko / Usaha:</label>
+          <input type="text" id="invToko" maxlength="100" placeholder="NusaTools Store" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+        </div>
+        <div>
+          <label for="invNomor" class="block text-xs text-zinc-400 mb-1">Nomor Nota / Invoice:</label>
+          <input type="text" id="invNomor" maxlength="60" placeholder="INV/2026/001" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+        </div>
+        <div>
+          <label for="invPembeli" class="block text-xs text-zinc-400 mb-1">Nama Pelanggan:</label>
+          <input type="text" id="invPembeli" maxlength="100" placeholder="Nama Pembeli" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+        </div>
+        <div>
+          <label for="invTanggal" class="block text-xs text-zinc-400 mb-1">Tanggal Transaksi:</label>
+          <input type="text" id="invTanggal" maxlength="40" placeholder="20 Des 2026" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+        </div>
+      </div>
+
+      <form id="itemForm" novalidate class="border-t border-zinc-800 pt-4 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div class="sm:col-span-6">
+            <label for="itemNama" class="block text-xs text-zinc-400 mb-1">Nama Barang / Jasa:</label>
+            <input type="text" id="itemNama" maxlength="250" placeholder="Nama Barang / Jasa" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div class="grid grid-cols-12 gap-2.5 sm:col-span-6">
+            <div class="col-span-4">
+              <label for="itemQty" class="block text-xs text-zinc-400 mb-1">Jumlah:</label>
+              <input type="number" id="itemQty" value="1" step="any" min="0.01" max="1000000" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-2 py-2.5 text-white text-center focus:outline-none focus:border-sky-500" />
+            </div>
+            <div class="col-span-8">
+              <label for="itemHarga" class="block text-xs text-zinc-400 mb-1">Harga Satuan (Rp):</label>
+              <input type="number" id="itemHarga" placeholder="Harga (Rp)" step="any" min="1" max="1000000000000" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+            </div>
+          </div>
+        </div>
+        <div id="invError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl"></div>
+        <div id="invWarn" class="hidden text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl"></div>
+        <div class="flex flex-wrap gap-2">
+          <button type="submit" class="bg-zinc-800 hover:bg-zinc-700 text-sky-400 font-medium px-4 py-2 rounded-xl text-xs transition">+ Tambah Baris Item</button>
+          <button type="button" id="clearItemsBtn" class="hidden bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 font-medium px-4 py-2 rounded-xl text-xs transition">Kosongkan Daftar</button>
+        </div>
+      </form>
+
+      <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-2">
+        <div id="daftarItem" class="text-xs text-zinc-400 space-y-1.5">Belum ada item ditambahkan.</div>
+        <div class="border-t border-zinc-800 pt-2.5 flex justify-between font-bold text-white">
+          <span>Total Tagihan:</span>
+          <span id="totalNota" class="text-sky-400">Rp 0</span>
+        </div>
+      </div>
+
+      <button type="button" id="dlInvBtn" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-medium py-3 rounded-xl transition">Unduh Nota / Invoice PDF</button>
+      <div class="ad-slot-container"></div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Pentingnya Nota Digital untuk Kepercayaan Pelanggan</h2>
+      <p>Mengirimkan rincian tagihan dalam bentuk file PDF yang rapi meningkatkan kepercayaan pembeli online terhadap bisnis Anda sekaligus memudahkan pencatatan pembukuan harian. Font standar PDF mendukung huruf Latin dan tanda baca dasar; emoji atau aksara khusus akan dibersihkan otomatis saat ekspor.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    const items = [];
+
+    function showError(msg) {
+      const el = document.getElementById("invError");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function hideAlerts() {
+      document.getElementById("invError").classList.add("hidden");
+      document.getElementById("invWarn").classList.add("hidden");
+    }
+
+    function formatIdNum(n, maxFrac) {
+      return n.toLocaleString("id-ID", { maximumFractionDigits: maxFrac });
+    }
+
+    function sanitizeFileName(raw) {
+      return String(raw || "")
+        .replace(/[\\/:*?"<>|\u0000-\u001F]+/g, "-")
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^[-.]+|[-.]+$/g, "")
+        .slice(0, 60);
+    }
+
+    function sanitizePdfText(raw) {
+      const map = {
+        "\u2013": "-", "\u2014": "-", "\u2212": "-",
+        "\u2018": "'", "\u2019": "'", "\u201C": '"', "\u201D": '"',
+        "\u2026": "...", "\u2022": "-", "\u00D7": "x", "\u2192": "->"
+      };
+      let hadUnsupported = false;
+      let out = "";
+      for (const ch of String(raw || "")) {
+        if (ch === "\n" || ch === "\r" || ch === "\t") {
+          out += " ";
+        } else if (Object.prototype.hasOwnProperty.call(map, ch)) {
+          out += map[ch];
+        } else {
+          const code = ch.codePointAt(0);
+          if ((code >= 0x20 && code <= 0x7E) || (code >= 0xA0 && code <= 0xFF && code !== 0xAD)) {
+            out += ch;
+          } else {
+            hadUnsupported = true;
+          }
+        }
+      }
+      return { text: out.replace(/\s+/g, " ").trim(), hadUnsupported: hadUnsupported };
+    }
+
+    function renderItems() {
+      const box = document.getElementById("daftarItem");
+      const clearBtn = document.getElementById("clearItemsBtn");
+      box.textContent = "";
+
+      if (items.length === 0) {
+        box.textContent = "Belum ada item ditambahkan.";
+        document.getElementById("totalNota").textContent = "Rp 0";
+        clearBtn.classList.add("hidden");
+        return;
+      }
+
+      clearBtn.classList.remove("hidden");
+      let total = 0;
+
+      items.forEach(function (it, i) {
+        total += it.subtotal;
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between gap-2 py-1.5 border-b border-zinc-900";
+
+        const desc = document.createElement("span");
+        desc.className = "truncate text-zinc-300";
+        desc.textContent =
+          (i + 1) + ". " + it.nama +
+          " (" + formatIdNum(it.qty, 4) + "x @ Rp " + formatIdNum(it.harga, 2) + ")";
+
+        const right = document.createElement("div");
+        right.className = "flex items-center gap-2.5 shrink-0";
+
+        const sub = document.createElement("span");
+        sub.className = "text-zinc-200 font-medium";
+        sub.textContent = "Rp " + formatIdNum(it.subtotal, 0);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.dataset.index = String(i);
+        delBtn.className = "text-rose-400 hover:text-rose-300 font-bold px-1.5";
+        delBtn.setAttribute("aria-label", "Hapus item " + (i + 1));
+        delBtn.textContent = "×";
+
+        right.append(sub, delBtn);
+        row.append(desc, right);
+        box.appendChild(row);
+      });
+
+      document.getElementById("totalNota").textContent = "Rp " + formatIdNum(total, 0);
+    }
+
+    function tambahItem(event) {
+      if (event) event.preventDefault();
+      hideAlerts();
+
+      const nama = document.getElementById("itemNama").value.trim();
+      const qty = Number(document.getElementById("itemQty").value.trim());
+      const harga = Number(document.getElementById("itemHarga").value.trim());
+
+      if (!nama) return showError("Isi nama barang atau jasa terlebih dahulu.");
+      if (!Number.isFinite(qty) || qty <= 0 || qty > 1e6) {
+        return showError("Masukkan jumlah barang yang valid (lebih dari 0 hingga 1.000.000).");
+      }
+      if (!Number.isFinite(harga) || harga <= 0 || harga > 1e12) {
+        return showError("Masukkan harga satuan yang valid (lebih dari 0).");
+      }
+
+      const subtotal = Math.round(qty * harga);
+      if (!Number.isFinite(subtotal) || subtotal > 1e15) {
+        return showError("Total harga item melewati batas perhitungan.");
+      }
+
+      items.push({ nama: nama, qty: qty, harga: harga, subtotal: subtotal });
+      document.getElementById("itemNama").value = "";
+      document.getElementById("itemQty").value = "1";
+      document.getElementById("itemHarga").value = "";
+      document.getElementById("itemNama").focus();
+      renderItems();
+    }
+
+    function unduhInvoicePDF() {
+      hideAlerts();
+      if (items.length === 0) return showError("Tambahkan minimal 1 item barang terlebih dahulu.");
+      if (!window.jspdf || typeof window.jspdf.jsPDF !== "function") {
+        return showError("Library PDF belum selesai dimuat. Pastikan koneksi internet aktif lalu coba lagi.");
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const left = 20;
+      const right = 190;
+      const usableW = right - left;
+      const bottomLimit = 274;
+      const lineH = 5.6;
+
+      let hadAnyUnsupported = false;
+      const clean = function (val) {
+        const res = sanitizePdfText(val);
+        if (res.hadUnsupported) hadAnyUnsupported = true;
+        return res.text;
+      };
+
+      const rawToko = document.getElementById("invToko").value.trim() || "NusaTools Store";
+      const rawNomor = document.getElementById("invNomor").value.trim() || "INV-001";
+      const rawPembeli = document.getElementById("invPembeli").value.trim() || "Pelanggan";
+      const rawTanggal = document.getElementById("invTanggal").value.trim() ||
+        new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+
+      const toko = clean(rawToko).toUpperCase() || "INVOICE";
+      const nomor = clean(rawNomor) || "INV-001";
+      const pembeli = clean(rawPembeli) || "Pelanggan";
+      const tanggal = clean(rawTanggal);
+
+      let y = 22;
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(15);
+      const tokoLines = doc.splitTextToSize(toko, usableW);
+      tokoLines.forEach(function (ln) {
+        doc.text(ln, left, y);
+        y += 7;
+      });
+
+      y += 2;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      [
+        "No. Invoice : " + nomor,
+        "Tanggal     : " + tanggal,
+        "Kepada Yth  : " + pembeli
+      ].forEach(function (metaLine) {
+        const wrappedMeta = doc.splitTextToSize(metaLine, usableW);
+        wrappedMeta.forEach(function (ln) {
+          if (y > bottomLimit) { doc.addPage(); y = 20; }
+          doc.text(ln, left, y);
+          y += 5.5;
+        });
+      });
+
+      function drawTableHeader() {
+        doc.setDrawColor(160);
+        doc.line(left, y, right, y);
+        y += 6;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        doc.text("Deskripsi Barang / Jasa", left, y);
+        doc.text("Subtotal", right, y, { align: "right" });
+        y += 2.5;
+        doc.line(left, y, right, y);
+        y += 6;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10);
+      }
+
+      y += 2;
+      if (y > bottomLimit - 20) { doc.addPage(); y = 20; }
+      drawTableHeader();
+
+      let grandTotal = 0;
+      items.forEach(function (it, i) {
+        grandTotal += it.subtotal;
+        const safeName = clean(it.nama) || "Item";
+        const label =
+          (i + 1) + ". " + safeName +
+          " (" + formatIdNum(it.qty, 4) + "x @ Rp " + formatIdNum(it.harga, 2) + ")";
+        const priceStr = "Rp " + formatIdNum(it.subtotal, 0);
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10);
+        const priceW = Math.max(40, doc.getTextWidth(priceStr) + 6);
+        const descMaxW = Math.max(55, usableW - priceW);
+        const wrapped = doc.splitTextToSize(label, descMaxW);
+
+        wrapped.forEach(function (ln, lineIdx) {
+          if (y > bottomLimit) {
+            doc.addPage();
+            y = 20;
+            drawTableHeader();
+          }
+          doc.text(ln, left, y);
+          if (lineIdx === 0) {
+            doc.text(priceStr, right, y, { align: "right" });
+          }
+          y += lineH;
+        });
+        y += 2.2;
+      });
+
+      if (y + 16 > bottomLimit + 4) {
+        doc.addPage();
+        y = 22;
+      }
+      doc.setDrawColor(120);
+      doc.line(left, y, right, y);
+      y += 8;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11.5);
+      doc.text("TOTAL TAGIHAN: Rp " + formatIdNum(grandTotal, 0), right, y, { align: "right" });
+
+      const totalPages = doc.getNumberOfPages();
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.setTextColor(120);
+      for (let p = 1; p <= totalPages; p++) {
+        doc.setPage(p);
+        doc.text("Halaman " + p + " dari " + totalPages, right, 287, { align: "right" });
+      }
+
+      if (hadAnyUnsupported) {
+        const warn = document.getElementById("invWarn");
+        warn.textContent = "Sebagian emoji atau karakter non-Latin tidak didukung font standar PDF dan otomatis dibersihkan.";
+        warn.classList.remove("hidden");
+      }
+
+      const fileNomor = sanitizeFileName(rawNomor) || "INV";
+      const filePembeli = sanitizeFileName(rawPembeli) || "Pelanggan";
+      doc.save(fileNomor + "-" + filePembeli + ".pdf");
+    }
+
+    document.getElementById("itemForm").addEventListener("submit", tambahItem);
+    document.getElementById("daftarItem").addEventListener("click", function (e) {
+      const btn = e.target.closest("button[data-index]");
+      if (!btn) return;
+      const idx = parseInt(btn.dataset.index, 10);
+      if (Number.isInteger(idx) && idx >= 0 && idx < items.length) {
+        items.splice(idx, 1);
+        renderItems();
+      }
+    });
+    document.getElementById("clearItemsBtn").addEventListener("click", function () {
+      if (items.length && window.confirm("Hapus seluruh item dari daftar nota?")) {
+        items.length = 0;
+        hideAlerts();
+        renderItems();
+      }
+    });
+    document.getElementById("dlInvBtn").addEventListener("click", unduhInvoicePDF);
+    window.addEventListener("DOMContentLoaded", function () {
+      const tglInput = document.getElementById("invTanggal");
+      if (!tglInput.value) {
+        tglInput.value = new Date().toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        });
+      }
+    });
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Pembuat Invoice & Nota Penjualan PDF Online Gratis</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Pembuat Invoice & Nota Penjualan PDF Online Gratis</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Pembuat Invoice & Nota Penjualan PDF Online Gratis di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Pembuat Invoice & Nota Penjualan PDF Online Gratis gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

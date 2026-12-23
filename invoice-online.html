@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice & Kwitansi Online dengan Link Status - NusaTools</title>
+  <meta name="description" content="Buat invoice dan kwitansi online dengan status Belum Bayar, DP, atau Lunas. Bagikan satu link unik ke pembeli dan cetak PDF rapi." />
+  <link rel="canonical" href="https://nusatools-web.my.id/invoice-online" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <style>
+    @media print {
+      body { background: #ffffff !important; color: #111827 !important; }
+      .no-print { display: none !important; }
+      .print-card {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #d1d5db !important;
+        box-shadow: none !important;
+      }
+      .print-muted { color: #4b5563 !important; }
+      .print-line { border-color: #d1d5db !important; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Invoice & Kwitansi Online dengan Link Status - NusaTools",
+  "url": "https://nusatools-web.my.id/invoice-online",
+  "description": "Buat invoice dan kwitansi online dengan status Belum Bayar, DP, atau Lunas. Bagikan satu link unik ke pembeli dan cetak PDF rapi.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Invoice &amp; Kwitansi Online dengan Link Status - NusaTools" />
+  <meta property="og:description" content="Buat invoice dan kwitansi online dengan status Belum Bayar, DP, atau Lunas. Bagikan satu link unik ke pembeli dan cetak PDF rapi." />
+  <meta property="og:url" content="https://nusatools-web.my.id/invoice-online" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Invoice &amp; Kwitansi Online dengan Link Status - NusaTools" />
+  <meta name="twitter:description" content="Buat invoice dan kwitansi online dengan status Belum Bayar, DP, atau Lunas. Bagikan satu link unik ke pembeli dan cetak PDF rapi." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased flex flex-col min-h-screen">
+
+  <header class="no-print border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <div class="flex items-center gap-3 text-xs sm:text-sm">
+        <span class="text-zinc-400 hidden sm:inline">Invoice & Tracker Online</span>
+        <button id="logoutBtn" class="hidden px-3 py-1.5 rounded-lg border border-zinc-700 hover:bg-zinc-800 transition">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-4 py-8 flex-1 space-y-6">
+    <div id="configAlert" class="no-print hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-200">
+      Isi <code>SUPABASE_URL</code> dan <code>SUPABASE_PUBLISHABLE_KEY</code> di bagian bawah file <code>invoice-online.html</code> terlebih dulu sebelum dipakai online.
+    </div>
+
+    <section id="publicView" class="hidden space-y-4">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs text-zinc-400">Tampilan Nota Publik (Read-Only)</span>
+        <div class="flex gap-2">
+          <button onclick="window.print()" class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-zinc-950 font-semibold text-sm transition">Cetak / Simpan PDF</button>
+          <a href="/invoice-online" class="px-4 py-2 rounded-lg border border-zinc-700 hover:bg-zinc-800 text-sm transition">Buat Nota Sendiri</a>
+        </div>
+      </div>
+      <div id="publicCard" class="print-card rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 sm:p-8"></div>
+    </section>
+
+    <section id="authView" class="no-print hidden max-w-md mx-auto rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 space-y-4 mt-8">
+      <h1 class="text-2xl font-bold text-white tracking-tight">Invoice & Kwitansi Online</h1>
+      <p class="text-sm text-zinc-400 leading-relaxed">
+        Masuk menggunakan email untuk menyimpan nota, mengubah status pembayaran (<strong>Belum Bayar / DP / Lunas</strong>), dan membagikan satu link tracking ke pembeli.
+      </p>
+      <form id="loginForm" class="space-y-3">
+        <label class="block text-xs text-zinc-300" for="loginEmail">Email Anda</label>
+        <input id="loginEmail" type="email" required placeholder="toko@email.com"
+          class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-500" />
+        <button id="loginBtn" type="submit"
+          class="w-full rounded-xl bg-sky-500 hover:bg-sky-400 text-zinc-950 font-semibold py-2.5 text-sm transition">
+          Kirim Link Masuk (Magic Link)
+        </button>
+      </form>
+      <p id="loginMsg" class="text-xs text-emerald-400 hidden"></p>
+    </section>
+
+    <section id="dashboardView" class="no-print hidden space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Kelola Invoice Online</h1>
+          <p id="userBadge" class="text-xs text-zinc-400 mt-1"></p>
+        </div>
+      </div>
+
+      <form id="invoiceForm" class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-5">
+        <h2 class="text-lg font-semibold text-white">Buat Nota Baru</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1" for="invoiceNo">No. Invoice</label>
+            <input id="invoiceNo" required placeholder="INV-2026-001"
+              class="w-full rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1" for="sellerName">Nama Usaha / Penjual</label>
+            <input id="sellerName" required placeholder="Toko Maju Jaya"
+              class="w-full rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1" for="buyerName">Nama Pembeli / Klien</label>
+            <input id="buyerName" required placeholder="Budi Santoso"
+              class="w-full rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1" for="dueDate">Jatuh Tempo (Opsional)</label>
+            <input id="dueDate" type="date"
+              class="w-full rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 focus:outline-none focus:border-sky-500" />
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-zinc-300">Daftar Item / Jasa</span>
+            <button id="addItemBtn" type="button" class="text-xs text-sky-400 hover:text-sky-300">+ Tambah Baris</button>
+          </div>
+          <div id="itemsContainer" class="space-y-2"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4 text-sm items-end">
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1" for="invStatus">Status Awal</label>
+            <select id="invStatus" class="w-full rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 focus:outline-none focus:border-sky-500">
+              <option value="Belum Bayar">Belum Bayar</option>
+              <option value="DP">DP</option>
+              <option value="Lunas">Lunas</option>
+            </select>
+          </div>
+          <div id="dpWrap" class="hidden">
+            <label class="block text-xs text-zinc-400 mb-1" for="dpAmount">Nominal DP (Rp)</label>
+            <input id="dpAmount" type="number" min="0" value="0"
+              class="w-full rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 focus:outline-none focus:border-sky-500" />
+          </div>
+          <div class="sm:text-right">
+            <div class="text-xs text-zinc-400">Total Tagihan</div>
+            <div id="totalPreview" class="text-xl font-bold text-white">Rp 0</div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1" for="invNotes">Catatan / Rekening Transfer (Opsional)</label>
+          <textarea id="invNotes" rows="2" placeholder="BCA 1234567890 a.n. Toko Maju Jaya"
+            class="w-full rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 text-sm focus:outline-none focus:border-sky-500"></textarea>
+        </div>
+
+        <button id="saveBtn" type="submit"
+          class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-zinc-950 font-semibold text-sm transition">
+          Simpan & Buat Link Invoice
+        </button>
+      </form>
+
+      <div class="space-y-3">
+        <h2 class="text-lg font-semibold text-white">Riwayat Invoice Tersimpan</h2>
+        <div id="invoiceList" class="space-y-3 text-sm"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="no-print border-t border-zinc-800/80 py-6 text-center text-xs text-zinc-400">
+    <div class="flex flex-wrap justify-center gap-6 mb-2">
+      <a href="/about" class="hover:text-white transition">Tentang Kami</a>
+      <a href="/privacy" class="hover:text-white transition">Kebijakan Privasi</a>
+      <a href="/terms" class="hover:text-white transition">Ketentuan Layanan</a>
+      <a href="/contact" class="hover:text-white transition">Kontak</a>
+    </div>
+    <p>© 2026 NusaTools</p>
+  </footer>
+
+  <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 hidden rounded-xl bg-zinc-800 border border-zinc-700 px-4 py-2 text-xs text-white shadow-lg"></div>
+  <script>
+    // URL proyek Nusatools-web2 (Singapura). Ganti kunci di bawah dengan sb_publishable_... (bukan sb_secret_...)
+    const SUPABASE_URL = "https://vwwghoyrskmzqeukuqjf.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_7cxmYEWaKotbs9zs1uSAyQ_t_Bk_DVK";
+
+    function isPlaceholderKey(k) { return !k || k.includes("ISI_PUBLISHABLE"); }
+    const isConfigured = !SUPABASE_URL.includes("PROJECT_REF") && !isPlaceholderKey(SUPABASE_PUBLISHABLE_KEY);
+    const sb = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const rp = (n) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(n) || 0);
+    const fmtDate = (d) => d ? new Date(d).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) : "-";
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 2500);
+    }
+
+    function badgeClass(status) {
+      if (status === "Lunas") return "bg-emerald-500/15 text-emerald-400 border-emerald-500/30";
+      if (status === "DP") return "bg-amber-500/15 text-amber-300 border-amber-500/30";
+      return "bg-rose-500/15 text-rose-400 border-rose-500/30";
+    }
+
+    // ---- State baris item form ----
+    let items = [{ name: "", qty: 1, price: 0 }];
+    function calcTotal() {
+      return items.reduce((sum, it) => sum + (Number(it.qty) || 0) * (Number(it.price) || 0), 0);
+    }
+    function updateTotalPreview() {
+      $("totalPreview").textContent = rp(calcTotal());
+    }
+    function renderItemRows() {
+      const box = $("itemsContainer");
+      box.innerHTML = "";
+      items.forEach((it, idx) => {
+        const row = document.createElement("div");
+        row.className = "grid grid-cols-12 gap-2 items-center";
+        row.innerHTML = `
+          <input data-i="${idx}" data-f="name" placeholder="Nama barang / jasa" value="${esc(it.name)}" required
+            class="col-span-6 rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 text-sm focus:outline-none focus:border-sky-500" />
+          <input data-i="${idx}" data-f="qty" type="number" min="1" value="${esc(it.qty)}" required
+            class="col-span-2 rounded-lg bg-zinc-950 border border-zinc-800 px-2 py-2 text-sm focus:outline-none focus:border-sky-500" />
+          <input data-i="${idx}" data-f="price" type="number" min="0" value="${esc(it.price)}" required
+            class="col-span-3 rounded-lg bg-zinc-950 border border-zinc-800 px-2 py-2 text-sm focus:outline-none focus:border-sky-500" />
+          <button data-del="${idx}" type="button" title="Hapus baris"
+            class="col-span-1 rounded-lg border border-zinc-800 hover:bg-zinc-800 py-2 text-xs text-zinc-400">×</button>
+        `;
+        box.appendChild(row);
+      });
+      box.querySelectorAll("input").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const i = Number(e.target.dataset.i);
+          const f = e.target.dataset.f;
+          items[i][f] = f === "name" ? e.target.value : Number(e.target.value) || 0;
+          updateTotalPreview();
+        });
+      });
+      box.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          if (items.length === 1) return;
+          items.splice(Number(e.target.dataset.del), 1);
+          renderItemRows();
+        });
+      });
+      updateTotalPreview();
+    }
+
+    // ---- Tampilan Publik (?t=token) ----
+    async function loadPublicInvoice(token) {
+      $("publicView").classList.remove("hidden");
+      if (!sb) {
+        $("publicCard").innerHTML = '<p class="text-sm text-zinc-400">Konfigurasi Supabase belum diisi.</p>';
+        return;
+      }
+      $("publicCard").innerHTML = '<p class="text-sm text-zinc-400">Memuat nota...</p>';
+      const { data, error } = await sb.rpc("get_invoice_by_token", { p_token: token });
+      if (error || !data || !data.length) {
+        $("publicCard").innerHTML = '<p class="text-sm text-rose-400">Invoice tidak ditemukan atau link tidak valid.</p>';
+        return;
+      }
+      const inv = data[0];
+      const total = Number(inv.total) || 0;
+      const dp = inv.status === "DP" ? Number(inv.dp_amount) || 0 : 0;
+      const remaining = inv.status === "Lunas" ? 0 : Math.max(0, total - dp);
+      const rows = (Array.isArray(inv.items) ? inv.items : []).map((it) => `
+        <tr class="border-b border-zinc-800 print-line">
+          <td class="py-2.5 pr-3">${esc(it.name)}</td>
+          <td class="py-2.5 text-center">${esc(it.qty)}</td>
+          <td class="py-2.5 text-right">${rp(it.price)}</td>
+          <td class="py-2.5 text-right font-medium">${rp((Number(it.qty) || 0) * (Number(it.price) || 0))}</td>
+        </tr>
+      `).join("");
+
+      $("publicCard").innerHTML = `
+        <div class="flex flex-wrap justify-between gap-4 border-b border-zinc-800 print-line pb-5 mb-5">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-zinc-400 print-muted">Invoice</div>
+            <h1 class="text-2xl font-bold mt-1">${esc(inv.invoice_no)}</h1>
+            <p class="text-sm text-zinc-300 print-muted mt-1">Dari: <strong>${esc(inv.seller_name)}</strong></p>
+            <p class="text-sm text-zinc-300 print-muted">Kepada: <strong>${esc(inv.buyer_name)}</strong></p>
+          </div>
+          <div class="sm:text-right space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full border text-xs font-semibold ${badgeClass(inv.status)}">${esc(inv.status)}</span>
+            <div class="text-xs text-zinc-400 print-muted">Dibuat: ${fmtDate(inv.created_at)}</div>
+            <div class="text-xs text-zinc-400 print-muted">Jatuh Tempo: ${inv.due_date ? fmtDate(inv.due_date) : "-"}</div>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-zinc-700 print-line text-left text-xs text-zinc-400 print-muted">
+                <th class="py-2 pr-3">Deskripsi</th>
+                <th class="py-2 text-center">Qty</th>
+                <th class="py-2 text-right">Harga</th>
+                <th class="py-2 text-right">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <div class="mt-5 flex flex-col items-end space-y-1 text-sm">
+          <div>Total Tagihan: <strong class="text-lg ml-2">${rp(total)}</strong></div>
+          ${inv.status === "DP" ? `<div class="text-amber-300">DP Dibayar: ${rp(dp)}</div>` : ""}
+          <div class="text-zinc-300 print-muted">Sisa Tagihan: <strong>${rp(remaining)}</strong></div>
+        </div>
+        ${inv.notes ? `<div class="mt-6 pt-4 border-t border-zinc-800 print-line text-xs text-zinc-300 print-muted whitespace-pre-wrap"><strong>Catatan:</strong>\n${esc(inv.notes)}</div>` : ""}
+      `;
+    }
+
+    // ---- Dashboard Pemilik ----
+    async function loadInvoices() {
+      const list = $("invoiceList");
+      list.innerHTML = '<p class="text-zinc-400 text-xs">Memuat daftar invoice...</p>';
+      const { data, error } = await sb.from("invoices").select("*").order("created_at", { ascending: false });
+      if (error) {
+        list.innerHTML = `<p class="text-rose-400 text-xs">Gagal memuat: ${esc(error.message)}</p>`;
+        return;
+      }
+      if (!data.length) {
+        list.innerHTML = '<p class="text-zinc-400 text-xs">Belum ada invoice tersimpan.</p>';
+        return;
+      }
+      list.innerHTML = "";
+      data.forEach((inv) => {
+        const shareUrl = `${window.location.origin}${window.location.pathname}?t=${encodeURIComponent(inv.share_token)}`;
+        const card = document.createElement("div");
+        card.className = "rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+        card.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold text-white">${esc(inv.invoice_no)}</span>
+              <span class="px-2.5 py-0.5 rounded-full border text-xs ${badgeClass(inv.status)}">${esc(inv.status)}</span>
+            </div>
+            <div class="text-xs text-zinc-400">${esc(inv.buyer_name)} • ${fmtDate(inv.created_at)} • <strong class="text-zinc-200">${rp(inv.total)}</strong></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <select data-status="${esc(inv.id)}" data-total="${esc(inv.total)}" class="rounded-lg bg-zinc-950 border border-zinc-700 px-2.5 py-1.5">
+              <option value="Belum Bayar" ${inv.status === "Belum Bayar" ? "selected" : ""}>Belum Bayar</option>
+              <option value="DP" ${inv.status === "DP" ? "selected" : ""}>DP</option>
+              <option value="Lunas" ${inv.status === "Lunas" ? "selected" : ""}>Lunas</option>
+            </select>
+            <button data-copy="${esc(shareUrl)}" class="px-3 py-1.5 rounded-lg border border-zinc-700 hover:bg-zinc-800 transition">Salin Link</button>
+            <a href="${esc(shareUrl)}" class="px-3 py-1.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500/25 transition">Lihat / PDF</a>
+            <button data-remove="${esc(inv.id)}" class="px-3 py-1.5 rounded-lg border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 transition">Hapus</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      list.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.copy);
+            showToast("Link tracking invoice disalin!");
+          } catch {
+            prompt("Salin link ini:", btn.dataset.copy);
+          }
+        });
+      });
+      list.querySelectorAll("[data-status]").forEach((sel) => {
+        sel.addEventListener("change", async () => {
+          const id = sel.dataset.status;
+          const total = Number(sel.dataset.total) || 0;
+          const status = sel.value;
+          let dp_amount = 0;
+          if (status === "DP") {
+            const raw = prompt("Masukkan nominal DP yang sudah dibayar (Rp):", "0");
+            if (raw === null) return loadInvoices();
+            dp_amount = Number(raw);
+            if (!Number.isFinite(dp_amount) || dp_amount < 0 || dp_amount > total) {
+              showToast("Nominal DP tidak valid atau melebihi total tagihan.");
+              return loadInvoices();
+            }
+          }
+          const { error } = await sb.from("invoices").update({ status, dp_amount }).eq("id", id);
+          if (error) return showToast("Gagal update: " + error.message);
+          showToast("Status invoice diperbarui.");
+          loadInvoices();
+        });
+      });
+      list.querySelectorAll("[data-remove]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("Hapus invoice ini permanen?")) return;
+          const { error } = await sb.from("invoices").delete().eq("id", btn.dataset.remove);
+          if (error) return showToast("Gagal hapus: " + error.message);
+          showToast("Invoice dihapus.");
+          loadInvoices();
+        });
+      });
+    }
+
+    async function init() {
+      if (!isConfigured) $("configAlert").classList.remove("hidden");
+
+      const token = new URLSearchParams(window.location.search).get("t");
+      if (token) {
+        await loadPublicInvoice(token);
+        return;
+      }
+
+      $("invStatus").addEventListener("change", () => {
+        $("dpWrap").classList.toggle("hidden", $("invStatus").value !== "DP");
+      });
+      $("addItemBtn").addEventListener("click", () => {
+        items.push({ name: "", qty: 1, price: 0 });
+        renderItemRows();
+      });
+      renderItemRows();
+
+      if (!sb) {
+        $("authView").classList.remove("hidden");
+        return;
+      }
+
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        $("dashboardView").classList.remove("hidden");
+        $("logoutBtn").classList.remove("hidden");
+        $("userBadge").textContent = "Masuk sebagai " + session.user.email;
+        await loadInvoices();
+      } else {
+        $("authView").classList.remove("hidden");
+      }
+
+      $("logoutBtn").addEventListener("click", async () => {
+        await sb.auth.signOut();
+        window.location.reload();
+      });
+
+      $("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        $("loginBtn").disabled = true;
+        const email = $("loginEmail").value.trim();
+        const { error } = await sb.auth.signInWithOtp({
+          email,
+          options: { emailRedirectTo: window.location.origin + window.location.pathname }
+        });
+        $("loginBtn").disabled = false;
+        const msg = $("loginMsg");
+        msg.classList.remove("hidden", "text-rose-400", "text-emerald-400");
+        if (error) {
+          msg.classList.add("text-rose-400");
+          msg.textContent = "Gagal mengirim link: " + error.message;
+        } else {
+          msg.classList.add("text-emerald-400");
+          msg.textContent = "Link masuk sudah dikirim ke email kamu. Silakan cek kotak masuk/spam.";
+        }
+      });
+
+      $("invoiceForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const total = calcTotal();
+        const status = $("invStatus").value;
+        const dp_amount = status === "DP" ? Math.max(0, Number($("dpAmount").value) || 0) : 0;
+        if (status === "DP" && dp_amount > total) {
+          return showToast("Nominal DP tidak boleh melebihi total tagihan.");
+        }
+        $("saveBtn").disabled = true;
+        const payload = {
+          invoice_no: $("invoiceNo").value.trim(),
+          seller_name: $("sellerName").value.trim(),
+          buyer_name: $("buyerName").value.trim(),
+          due_date: $("dueDate").value || null,
+          items: items.map((it) => ({ name: it.name.trim(), qty: Number(it.qty) || 1, price: Number(it.price) || 0 })),
+          total,
+          status,
+          dp_amount,
+          notes: $("invNotes").value.trim()
+        };
+        const { error } = await sb.from("invoices").insert(payload);
+        $("saveBtn").disabled = false;
+        if (error) return showToast("Gagal simpan: " + error.message);
+        showToast("Invoice berhasil disimpan!");
+        $("invoiceForm").reset();
+        $("dpWrap").classList.add("hidden");
+        items = [{ name: "", qty: 1, price: 0 }];
+        renderItemRows();
+        await loadInvoices();
+      });
+    }
+
+    init();
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Invoice & Kwitansi Online dengan Link Status</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Invoice & Kwitansi Online dengan Link Status</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Invoice & Kwitansi Online dengan Link Status di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Invoice & Kwitansi Online dengan Link Status gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEO Analyzer & Cek Meta Tag Website Online Gratis - NusaTools</title>
+  <meta name="description" content="Analisis performa SEO On-Page website Anda secara gratis: cek judul (Title), Meta Description, tag H1, dan dapatkan skor SEO instan." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/seo-analyzer" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SEO Analyzer & Cek Meta Tag Website Online Gratis - NusaTools",
+  "url": "https://nusatools-web.my.id/seo-analyzer",
+  "description": "Analisis performa SEO On-Page website Anda secara gratis: cek judul (Title), Meta Description, tag H1, dan dapatkan skor SEO instan.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="SEO Analyzer &amp; Cek Meta Tag Website Online Gratis - NusaTools" />
+  <meta property="og:description" content="Analisis performa SEO On-Page website Anda secara gratis: cek judul (Title), Meta Description, tag H1, dan dapatkan skor SEO instan." />
+  <meta property="og:url" content="https://nusatools-web.my.id/seo-analyzer" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SEO Analyzer &amp; Cek Meta Tag Website Online Gratis - NusaTools" />
+  <meta name="twitter:description" content="Analisis performa SEO On-Page website Anda secara gratis: cek judul (Title), Meta Description, tag H1, dan dapatkan skor SEO instan." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">SEO & Webmaster</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">On-Page SEO Analyzer</h1>
+      <p class="text-zinc-400 text-sm mt-2">Masukkan URL website publik untuk mengaudit kelengkapan tag SEO dasar dari HTML awal halaman.</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-5 text-sm">
+      <form id="seoForm" novalidate class="flex flex-col sm:flex-row gap-3">
+        <label for="seoUrl" class="sr-only">URL Website</label>
+        <input type="text" id="seoUrl" placeholder="https://contoh-website.com" class="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-sky-500 transition" />
+        <button type="submit" id="btnSeo" class="bg-sky-600 hover:bg-sky-500 text-white font-medium px-6 py-3 rounded-xl transition disabled:opacity-60">Analisis SEO</button>
+      </form>
+
+      <div id="seoError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl"></div>
+
+      <div id="seoResult" class="hidden space-y-4 pt-3 border-t border-zinc-800">
+        <div class="flex items-center justify-between bg-zinc-950 p-4 rounded-xl border border-zinc-800">
+          <div>
+            <span class="text-xs text-zinc-400 block">Skor SEO On-Page (HTML Mentah)</span>
+            <strong id="seoScore" class="text-3xl font-extrabold text-sky-400">0/100</strong>
+          </div>
+          <span id="seoGrade" class="px-3 py-1 rounded-full text-xs font-semibold border">-</span>
+        </div>
+        <div id="seoDetails" class="space-y-3 text-xs"></div>
+      </div>
+
+      <p class="text-[11px] text-zinc-400 leading-relaxed">Catatan: Pengambilan HTML dilakukan melalui proxy publik <code>api.allorigins.win</code>. Situs berbasis JavaScript penuh (SPA) atau yang memblokir bot/proxy mungkin tidak terbaca lengkap.</p>
+      <div class="ad-slot-container"></div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Standar Ideal Meta Tag SEO On-Page</h2>
+      <p>Mesin pencari membaca tag <code>&lt;title&gt;</code> (ideal 30–65 karakter), <code>&lt;meta name="description"&gt;</code> (ideal 70–160 karakter), serta struktur heading <code>&lt;h1&gt;</code> tunggal untuk memahami topik utama halaman web Anda.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    function showSeoError(msg, hideResult) {
+      if (hideResult) document.getElementById("seoResult").classList.add("hidden");
+      const el = document.getElementById("seoError");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function isPrivateHost(host) {
+      const h = host.toLowerCase();
+      if (h === "localhost" || h.endsWith(".local")) return true;
+      if (/^127\.|^10\.|^192\.168\.|^169\.254\.|^0\./.test(h)) return true;
+      const m = h.match(/^172\.(\d+)\./);
+      if (m && Number(m[1]) >= 16 && Number(m[1]) <= 31) return true;
+      return false;
+    }
+
+    function validatePublicUrl(raw) {
+      let s = String(raw || "").trim();
+      if (!s) return null;
+      const hasScheme = /^[a-z][a-z0-9+.-]*:/i.test(s);
+      if (hasScheme && !/^https?:\/\//i.test(s)) return null;
+      if (!hasScheme) s = "https://" + s;
+      try {
+        const u = new URL(s);
+        if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+        if (!u.hostname || !u.hostname.includes(".") || isPrivateHost(u.hostname)) return null;
+        return u.href;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function makeDetailCard(title, value, isMuted) {
+      const card = document.createElement("div");
+      card.className = "p-3.5 bg-zinc-950 rounded-xl border border-zinc-800";
+      const strong = document.createElement("strong");
+      strong.className = "text-white block mb-1";
+      strong.textContent = title;
+      const span = document.createElement("span");
+      span.className = isMuted ? "text-rose-400" : "text-zinc-300 break-words";
+      span.textContent = value;
+      card.append(strong, span);
+      return card;
+    }
+
+    async function analyzeSEO(event) {
+      if (event) event.preventDefault();
+      document.getElementById("seoError").classList.add("hidden");
+
+      const url = validatePublicUrl(document.getElementById("seoUrl").value);
+      if (!url) {
+        return showSeoError("Masukkan URL website publik HTTP/HTTPS yang valid (contoh: https://contoh-website.com).", true);
+      }
+
+      const btn = document.getElementById("btnSeo");
+      btn.textContent = "Menganalisis...";
+      btn.disabled = true;
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+
+      try {
+        const proxy = "https://api.allorigins.win/get?url=" + encodeURIComponent(url);
+        const res = await fetch(proxy, { signal: controller.signal });
+        if (!res.ok) throw new Error("Gagal menghubungi layanan pembaca halaman (HTTP " + res.status + ").");
+        const data = await res.json();
+        const httpCode = data && data.status && typeof data.status.http_code === "number" ? data.status.http_code : null;
+        if (httpCode === null || httpCode === 0 || httpCode >= 400 || !data.contents) {
+          throw new Error("Halaman gagal dibaca (status HTTP " + (httpCode ?? "tidak diketahui") + "). Pastikan situs dapat diakses publik.");
+        }
+
+        const doc = new DOMParser().parseFromString(data.contents, "text/html");
+        const title = (doc.querySelector("title")?.textContent || "").trim().replace(/\s+/g, " ");
+        const metas = Array.from(doc.querySelectorAll("meta"));
+        const descMeta = metas.find(m => (m.getAttribute("name") || "").trim().toLowerCase() === "description");
+        const desc = (descMeta?.getAttribute("content") || "").trim().replace(/\s+/g, " ");
+        const canonical = (doc.querySelector('link[rel="canonical"]')?.getAttribute("href") || "").trim();
+        const h1Count = doc.querySelectorAll("h1").length;
+
+        const imgs = Array.from(doc.querySelectorAll("img"));
+        let imgAltFilled = 0;
+        let imgAltEmpty = 0;
+        let imgNoAlt = 0;
+        imgs.forEach(function (im) {
+          if (!im.hasAttribute("alt")) imgNoAlt++;
+          else if ((im.getAttribute("alt") || "").trim() === "") imgAltEmpty++;
+          else imgAltFilled++;
+        });
+
+        let score = 0;
+        if (title.length >= 30 && title.length <= 65) score += 30;
+        else if (title.length > 0) score += 15;
+        if (desc.length >= 70 && desc.length <= 160) score += 30;
+        else if (desc.length > 0) score += 15;
+        if (h1Count === 1) score += 20;
+        else if (h1Count > 1) score += 10;
+        if (imgs.length === 0 || imgNoAlt === 0) score += 20;
+        else if (imgAltFilled > 0) score += 10;
+
+        document.getElementById("seoScore").textContent = score + "/100";
+        const grade = document.getElementById("seoGrade");
+        if (score >= 80) {
+          grade.textContent = "Sangat Baik";
+          grade.className = "px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+        } else if (score >= 50) {
+          grade.textContent = "Cukup Baik";
+          grade.className = "px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20";
+        } else {
+          grade.textContent = "Perlu Perbaikan";
+          grade.className = "px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20";
+        }
+
+        const details = document.getElementById("seoDetails");
+        details.textContent = "";
+        details.appendChild(makeDetailCard("Title Tag (" + title.length + " karakter • Ideal 30–65):", title || "Tidak ditemukan!", !title));
+        details.appendChild(makeDetailCard("Meta Description (" + desc.length + " karakter • Ideal 70–160):", desc || "Tidak ditemukan!", !desc));
+        details.appendChild(makeDetailCard("Canonical URL:", canonical || "Tidak tercantum", !canonical));
+
+        const statsCard = document.createElement("div");
+        statsCard.className = "p-3.5 bg-zinc-950 rounded-xl border border-zinc-800 flex flex-wrap justify-between gap-2";
+        const h1Span = document.createElement("span");
+        h1Span.textContent = "Tag H1: " + h1Count + " (Ideal: 1)";
+        const imgSpan = document.createElement("span");
+        imgSpan.textContent = "Gambar (Total " + imgs.length + "): " + imgAltFilled + " berisi alt, " + imgAltEmpty + " alt kosong, " + imgNoAlt + " tanpa alt";
+        statsCard.append(h1Span, imgSpan);
+        details.appendChild(statsCard);
+
+        document.getElementById("seoResult").classList.remove("hidden");
+      } catch (e) {
+        const msg = e && e.name === "AbortError"
+          ? "Waktu koneksi habis (timeout 12 detik). Situs tujuan terlalu lambat atau memblokir proxy."
+          : (e && e.message ? e.message : "Gagal menganalisis URL.");
+        showSeoError(msg, true);
+      } finally {
+        clearTimeout(timer);
+        btn.textContent = "Analisis SEO";
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById("seoForm").addEventListener("submit", analyzeSEO);
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — SEO Analyzer & Cek Meta Tag Website Online Gratis</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>SEO Analyzer & Cek Meta Tag Website Online Gratis</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah SEO Analyzer & Cek Meta Tag Website Online Gratis di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, SEO Analyzer & Cek Meta Tag Website Online Gratis gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

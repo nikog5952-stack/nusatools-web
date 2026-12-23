@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Prompt Optimizer & Generator Gratis (Framework RCTF) - NusaTools</title>
+  <meta name="description" content="Ubah perintah singkat menjadi Super-Prompt AI yang terstruktur (Role, Context, Task, Format) untuk ChatGPT, Gemini, Claude, maupun pembuatan gambar AI." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/prompt-builder" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI Prompt Optimizer & Generator Gratis (Framework RCTF) - NusaTools",
+  "url": "https://nusatools-web.my.id/prompt-builder",
+  "description": "Ubah perintah singkat menjadi Super-Prompt AI yang terstruktur (Role, Context, Task, Format) untuk ChatGPT, Gemini, Claude, maupun pembuatan gambar AI.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="AI Prompt Optimizer &amp; Generator Gratis (Framework RCTF) - NusaTools" />
+  <meta property="og:description" content="Ubah perintah singkat menjadi Super-Prompt AI yang terstruktur (Role, Context, Task, Format) untuk ChatGPT, Gemini, Claude, maupun pembuatan gambar AI." />
+  <meta property="og:url" content="https://nusatools-web.my.id/prompt-builder" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Prompt Optimizer &amp; Generator Gratis (Framework RCTF) - NusaTools" />
+  <meta name="twitter:description" content="Ubah perintah singkat menjadi Super-Prompt AI yang terstruktur (Role, Context, Task, Format) untuk ChatGPT, Gemini, Claude, maupun pembuatan gambar AI." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">AI Productivity</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">AI Prompt Optimizer & Generator</h1>
+      <p class="text-zinc-400 text-sm mt-2">Susun instruksi AI terstruktur menggunakan kerangka RCTF (Role, Context, Task, Format) agar jawaban AI lebih presisi.</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-4 text-sm">
+      <form id="promptForm" novalidate class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="pRole" class="block text-xs text-zinc-300 mb-1.5">1. Peran AI (Role):</label>
+            <select id="pRole" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white">
+              <option value="Senior Copywriter & Pakar SEO">Penulis Artikel & Konten SEO</option>
+              <option value="Senior Full-Stack Software Engineer">Pemrograman & Fix Bug Kode</option>
+              <option value="Konsultan Bisnis & Strategi Pemasaran UMKM">Riset Bisnis & Ide Jualan</option>
+              <option value="visual">Desain Gambar AI (Midjourney / Flux)</option>
+              <option value="HRD & Konsultan Karir Profesional">Pembuatan CV, Lamaran & Wawancara</option>
+            </select>
+          </div>
+          <div>
+            <label for="pFormat" class="block text-xs text-zinc-300 mb-1.5">2. Format Keluaran (Format):</label>
+            <select id="pFormat" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white">
+              <option value="Poin-poin terstruktur dengan subjudul yang jelas dan mudah dipindai">Poin-Poin Terstruktur</option>
+              <option value="Tabel perbandingan ringkas disertai kesimpulan praktis">Tabel Perbandingan</option>
+              <option value="Kode bersih siap salin disertai penjelasan singkat per bagian">Kode Siap Pakai</option>
+              <option value="visual">Prompt Visual Detail (Subjek, Cahaya, Kamera)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="pContext" class="block text-xs text-zinc-300 mb-1.5">3. Konteks / Target Audiens / Gaya Visual (Opsional):</label>
+          <input type="text" id="pContext" placeholder="Contoh: Untuk pemula dengan modal terbatas / Gaya fotografi sinematik..." class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+        </div>
+
+        <div>
+          <label for="pTopic" class="block text-xs text-zinc-300 mb-1.5">4. Tugas Utama yang Ingin Dikerjakan (Task):</label>
+          <textarea id="pTopic" rows="3" placeholder="Contoh: Buatkan rencana konten promosi kedai kopi selama 7 hari..." class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-white focus:outline-none focus:border-sky-500"></textarea>
+        </div>
+
+        <div id="promptError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl"></div>
+        <button type="submit" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-medium py-3 rounded-xl transition">Susun Super-Prompt AI</button>
+      </form>
+
+      <div id="promptResultBox" class="hidden space-y-3 pt-3 border-t border-zinc-800">
+        <label for="finalPrompt" class="block text-xs font-medium text-sky-400">Hasil Super-Prompt (Dapat Diedit Sebelum Disalin):</label>
+        <textarea id="finalPrompt" rows="9" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-xs text-zinc-200 font-mono leading-relaxed focus:outline-none focus:border-sky-500"></textarea>
+        <div id="promptStatus" class="hidden text-xs text-emerald-400"></div>
+        <button type="button" id="copyPromptBtn" class="w-full bg-zinc-800 hover:bg-zinc-700 text-white font-medium py-2.5 rounded-xl transition">Salin Prompt Sekarang</button>
+      </div>
+
+      <div class="ad-slot-container"></div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Mengapa Framework RCTF Menghasilkan Jawaban AI Lebih Baik?</h2>
+      <p>Model AI memberikan jawaban yang jauh lebih akurat ketika diberikan batasan peran (<strong>Role</strong>), latar belakang situasi (<strong>Context</strong>), tujuan spesifik (<strong>Task</strong>), dan bentuk penyajian akhir (<strong>Format</strong>) dibandingkan pertanyaan satu baris yang terlalu umum.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    function setPromptStatus(msg, isErr) {
+      const el = document.getElementById("promptStatus");
+      el.textContent = msg;
+      el.className = "text-xs " + (isErr ? "text-rose-400" : "text-emerald-400");
+      el.classList.remove("hidden");
+    }
+
+    function buildPrompt(event) {
+      if (event) event.preventDefault();
+      const errBox = document.getElementById("promptError");
+      const resBox = document.getElementById("promptResultBox");
+      errBox.classList.add("hidden");
+      document.getElementById("promptStatus").classList.add("hidden");
+
+      const roleVal = document.getElementById("pRole").value;
+      const formatVal = document.getElementById("pFormat").value;
+      const context = document.getElementById("pContext").value.trim();
+      const topic = document.getElementById("pTopic").value.trim();
+
+      if (!topic) {
+        resBox.classList.add("hidden");
+        errBox.textContent = "Tuliskan tugas utama yang ingin dikerjakan terlebih dahulu.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      const isVisual = roleVal === "visual" || formatVal === "visual";
+      let structured;
+      if (isVisual) {
+        const roleLabel = roleVal === "visual" ? "Art Director & Prompt Engineer Visual" : roleVal;
+        structured =
+          "ROLE:\nBertindaklah sebagai " + roleLabel + ".\n\n" +
+          (context ? "STYLE & CONTEXT:\n" + context + "\n\n" : "") +
+          "VISUAL BRIEF:\n" + topic + "\n\n" +
+          "FORMAT & ATURAN:\n" +
+          "1. Susun prompt gambar detail mencakup: subjek utama, latar tempat, pencahayaan, komposisi, lensa/sudut kamera, palet warna, dan nuansa gaya.\n" +
+          "2. Sertakan versi ringkas berbahasa Inggris yang siap ditempel ke generator gambar (Midjourney / Flux).\n" +
+          "3. Hindari kata pengisi; langsung sajikan prompt final dan saran negative prompt singkat bila relevan.";
+      } else {
+        structured =
+          "ROLE:\nBertindaklah sebagai " + roleVal + " yang berpengalaman.\n\n" +
+          (context ? "CONTEXT:\n" + context + "\n\n" : "") +
+          "TASK:\n" + topic + "\n\n" +
+          "FORMAT & ATURAN:\n" +
+          "1. Sajikan jawaban dalam bentuk: " + formatVal + ".\n" +
+          "2. Hindari kalimat pembuka atau penutup yang bertele-tele, langsung berikan hasil yang dapat dieksekusi.\n" +
+          "3. Pastikan setiap langkah atau argumen logis, akurat, dan mudah dipahami.";
+      }
+
+      document.getElementById("finalPrompt").value = structured;
+      resBox.classList.remove("hidden");
+    }
+
+    async function copyPrompt() {
+      const el = document.getElementById("finalPrompt");
+      if (!el.value.trim()) return setPromptStatus("Tidak ada prompt untuk disalin.", true);
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(el.value);
+          ok = true;
+        }
+      } catch (e) { /* lanjut fallback */ }
+      if (!ok) {
+        el.select();
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      }
+      setPromptStatus(ok ? "Super-Prompt berhasil disalin." : "Gagal menyalin otomatis. Silakan blok dan salin manual.", !ok);
+    }
+
+    document.getElementById("promptForm").addEventListener("submit", buildPrompt);
+    document.getElementById("copyPromptBtn").addEventListener("click", copyPrompt);
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — AI Prompt Optimizer & Generator Gratis (Framework RCTF)</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>AI Prompt Optimizer & Generator Gratis (Framework RCTF)</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah AI Prompt Optimizer & Generator Gratis (Framework RCTF) di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, AI Prompt Optimizer & Generator Gratis (Framework RCTF) gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

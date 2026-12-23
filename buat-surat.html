@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Surat Lamaran Kerja Formal Siap Cetak - NusaTools</title>
+  <meta name="description" content="Buat draf surat lamaran kerja formal berbahasa Indonesia yang rapi, sopan, dan siap cetak atau simpan PDF dalam hitungan detik." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @page { size: A4; margin: 22mm 20mm; }
+    #printArea { display: none; }
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print { display: none !important; }
+      #printArea {
+        display: block !important;
+        font-family: "Times New Roman", Times, Georgia, serif;
+        font-size: 12pt;
+        line-height: 1.55;
+        color: #000000;
+      }
+      #printArea p { margin: 0 0 11pt 0; }
+      #printArea .bio-table {
+        border-collapse: collapse;
+        margin: 0 0 11pt 0;
+        width: 100%;
+      }
+      #printArea .bio-table td {
+        vertical-align: top;
+        padding: 1pt 0;
+      }
+      #printArea .bio-label { white-space: nowrap; padding-right: 12pt !important; width: 1%; }
+      #printArea .bio-sep { padding-right: 8pt !important; width: 1%; }
+    }
+  </style>
+  <link rel="canonical" href="https://nusatools-web.my.id/buat-surat" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Generator Surat Lamaran Kerja Formal Siap Cetak - NusaTools",
+  "url": "https://nusatools-web.my.id/buat-surat",
+  "description": "Buat draf surat lamaran kerja formal berbahasa Indonesia yang rapi, sopan, dan siap cetak atau simpan PDF dalam hitungan detik.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Generator Surat Lamaran Kerja Formal Siap Cetak - NusaTools" />
+  <meta property="og:description" content="Buat draf surat lamaran kerja formal berbahasa Indonesia yang rapi, sopan, dan siap cetak atau simpan PDF dalam hitungan detik." />
+  <meta property="og:url" content="https://nusatools-web.my.id/buat-surat" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Generator Surat Lamaran Kerja Formal Siap Cetak - NusaTools" />
+  <meta name="twitter:description" content="Buat draf surat lamaran kerja formal berbahasa Indonesia yang rapi, sopan, dan siap cetak atau simpan PDF dalam hitungan detik." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="no-print border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">Career & Document</span>
+    </div>
+  </header>
+
+  <main class="no-print max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Generator Surat Lamaran Kerja</h1>
+      <p class="text-zinc-400 text-sm mt-2">Isi data singkat di bawah ini untuk menyusun surat lamaran kerja formal yang rapi dan siap cetak A4.</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-4 text-sm">
+      <form id="suratForm" novalidate class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="sKota" class="block text-xs text-zinc-400 mb-1">Kota & Tanggal:</label>
+            <input type="text" id="sKota" placeholder="Jakarta, 20 Desember 2026" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="sPerusahaan" class="block text-xs text-zinc-400 mb-1">Nama Perusahaan Tujuan *:</label>
+            <input type="text" id="sPerusahaan" placeholder="PT Maju Bersama Indonesia" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="sPosisi" class="block text-xs text-zinc-400 mb-1">Posisi yang Dilamar *:</label>
+            <input type="text" id="sPosisi" placeholder="Staff Administrasi / Web Developer" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="sNama" class="block text-xs text-zinc-400 mb-1">Nama Lengkap Anda *:</label>
+            <input type="text" id="sNama" placeholder="Budi Santoso" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="sPendidikan" class="block text-xs text-zinc-400 mb-1">Pendidikan Terakhir:</label>
+            <input type="text" id="sPendidikan" placeholder="S1 Teknik Informatika" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="sKontak" class="block text-xs text-zinc-400 mb-1">Nomor HP / Email:</label>
+            <input type="text" id="sKontak" placeholder="0812-3456-7890 / budi@email.com" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="sAlamat" class="block text-xs text-zinc-400 mb-1">Alamat Domisili (Opsional):</label>
+            <input type="text" id="sAlamat" placeholder="Jl. Sudirman No. 10, Jakarta" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="sLampiran" class="block text-xs text-zinc-400 mb-1">Lampiran (Opsional):</label>
+            <input type="text" id="sLampiran" placeholder="1 (satu) berkas (CV, Ijazah, Portofolio)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+        </div>
+        <div id="suratError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl"></div>
+        <button type="submit" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-medium py-3 rounded-xl transition">Susun Surat Lamaran</button>
+      </form>
+
+      <div id="suratBox" class="hidden space-y-3 pt-3 border-t border-zinc-800">
+        <label for="suratOutput" class="block text-xs font-medium text-sky-400">Draf Surat Lamaran (Dapat Diedit Sebelum Dicetak):</label>
+        <textarea id="suratOutput" rows="15" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-xs text-zinc-200 font-mono leading-relaxed focus:outline-none focus:border-sky-500"></textarea>
+        <div id="suratStatus" class="hidden text-xs text-emerald-400"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" id="copySuratBtn" class="bg-zinc-800 hover:bg-zinc-700 text-white font-medium py-2.5 rounded-xl transition">Salin Teks Surat</button>
+          <button type="button" id="printSuratBtn" class="bg-sky-600 hover:bg-sky-500 text-white font-medium py-2.5 rounded-xl transition">Cetak / Simpan PDF</button>
+        </div>
+      </div>
+
+      <div class="ad-slot-container"></div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Struktur Surat Lamaran Kerja yang Baik</h2>
+      <p>Surat lamaran kerja yang efektif mencantumkan tujuan posisi secara jelas, ringkasan latar belakang pendidikan, kelengkapan dokumen lampiran (CV, portofolio, ijazah), serta kontak aktif yang mudah dihubungi oleh tim rekrutmen perusahaan.</p>
+    </article>
+  </main>
+
+  <div id="printArea" aria-hidden="true"></div>
+
+  <script src="ads.js"></script>
+  <script>
+    let isManualEdited = false;
+    let savedTitle = document.title;
+
+    function showSuratError(msg, hideBox) {
+      if (hideBox) document.getElementById("suratBox").classList.add("hidden");
+      const el = document.getElementById("suratError");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function setSuratStatus(msg, isErr) {
+      const el = document.getElementById("suratStatus");
+      el.textContent = msg;
+      el.className = "text-xs " + (isErr ? "text-rose-400" : "text-emerald-400");
+      el.classList.remove("hidden");
+    }
+
+    function buatSurat(event) {
+      if (event) event.preventDefault();
+      document.getElementById("suratError").classList.add("hidden");
+      document.getElementById("suratStatus").classList.add("hidden");
+
+      const kota = document.getElementById("sKota").value.trim();
+      const pt = document.getElementById("sPerusahaan").value.trim();
+      const posisi = document.getElementById("sPosisi").value.trim();
+      const nama = document.getElementById("sNama").value.trim();
+      const pend = document.getElementById("sPendidikan").value.trim();
+      const kontak = document.getElementById("sKontak").value.trim();
+      const alamat = document.getElementById("sAlamat").value.trim();
+      const lampiran = document.getElementById("sLampiran").value.trim();
+
+      if (!pt || !posisi || !nama) {
+        return showSuratError("Isi minimal Nama Perusahaan, Posisi yang Dilamar, dan Nama Lengkap Anda.", true);
+      }
+      if (isManualEdited && !window.confirm("Draf surat sudah Anda ubah manual. Timpa dengan draf baru?")) {
+        return;
+      }
+
+      const headerMeta =
+        "Hal: Lamaran Pekerjaan - " + posisi + "\n" +
+        (lampiran ? "Lampiran: " + lampiran + "\n" : "");
+
+      const bioLines = ["Nama Lengkap       : " + nama];
+      if (pend) bioLines.push("Pendidikan         : " + pend);
+      if (alamat) bioLines.push("Alamat Domisili    : " + alamat);
+      if (kontak) bioLines.push("Kontak / Email     : " + kontak);
+
+      const teks =
+        (kota ? kota + "\n\n" : "") +
+        headerMeta + "\n" +
+        "Kepada Yth.\nHRD / Bapak/Ibu Pimpinan\n" + pt + "\nDi Tempat\n\n" +
+        "Dengan hormat,\n\n" +
+        "Berdasarkan informasi lowongan pekerjaan yang tersedia, saya bermaksud mengajukan diri untuk melamar pada posisi " + posisi + " di " + pt + ".\n\n" +
+        "Berikut adalah data singkat mengenai diri saya:\n" +
+        bioLines.join("\n") + "\n\n" +
+        "Saya memiliki motivasi kerja yang tinggi, mampu bekerja secara mandiri maupun dalam tim, serta siap beradaptasi dengan lingkungan kerja baru. Sebagai bahan pertimbangan, turut saya lampirkan Daftar Riwayat Hidup (CV) dan dokumen pendukung lainnya.\n\n" +
+        "Demikian surat lamaran ini saya sampaikan. Besar harapan saya untuk dapat diberikan kesempatan mengikuti tahap wawancara. Atas perhatian Bapak/Ibu, saya ucapkan terima kasih.\n\n" +
+        "Hormat saya,\n\n\n" + nama;
+
+      document.getElementById("suratOutput").value = teks;
+      isManualEdited = false;
+      document.getElementById("suratBox").classList.remove("hidden");
+    }
+
+    async function salinSurat() {
+      const el = document.getElementById("suratOutput");
+      if (!el.value.trim()) return setSuratStatus("Tidak ada teks surat untuk disalin.", true);
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(el.value);
+          ok = true;
+        }
+      } catch (e) { /* lanjut fallback */ }
+      if (!ok) {
+        el.select();
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      }
+      setSuratStatus(ok ? "Teks surat lamaran berhasil disalin." : "Gagal menyalin otomatis. Silakan blok dan salin manual.", !ok);
+    }
+
+    function buildPrintDom(text) {
+      const area = document.getElementById("printArea");
+      area.textContent = "";
+      const bioLineRe = /^([A-Za-z][A-Za-z0-9\s/().-]{1,28}?)\s{2,}:\s*(.*)$/;
+      const lines = text.replace(/\r\n/g, "\n").split("\n");
+
+      let paraBuf = [];
+      let bioBuf = [];
+
+      function flushPara() {
+        if (!paraBuf.length) return;
+        const p = document.createElement("p");
+        paraBuf.forEach(function (ln, idx) {
+          if (idx > 0) p.appendChild(document.createElement("br"));
+          p.appendChild(document.createTextNode(ln));
+        });
+        area.appendChild(p);
+        paraBuf = [];
+      }
+
+      function flushBio() {
+        if (!bioBuf.length) return;
+        const table = document.createElement("table");
+        table.className = "bio-table";
+        const tbody = document.createElement("tbody");
+        bioBuf.forEach(function (row) {
+          const tr = document.createElement("tr");
+          const tdLabel = document.createElement("td");
+          tdLabel.className = "bio-label";
+          tdLabel.textContent = row.label;
+          const tdSep = document.createElement("td");
+          tdSep.className = "bio-sep";
+          tdSep.textContent = ":";
+          const tdVal = document.createElement("td");
+          tdVal.textContent = row.val;
+          tr.append(tdLabel, tdSep, tdVal);
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        area.appendChild(table);
+        bioBuf = [];
+      }
+
+      lines.forEach(function (ln) {
+        if (!ln.trim()) {
+          flushPara();
+          flushBio();
+          return;
+        }
+        const m = ln.match(bioLineRe);
+        if (m) {
+          flushPara();
+          bioBuf.push({ label: m[1].trim(), val: m[2] });
+        } else {
+          flushBio();
+          paraBuf.push(ln);
+        }
+      });
+      flushPara();
+      flushBio();
+    }
+
+    function cetakSurat() {
+      const teks = document.getElementById("suratOutput").value;
+      if (!teks.trim()) return setSuratStatus("Isi surat kosong. Susun atau ketik surat terlebih dahulu sebelum mencetak.", true);
+      buildPrintDom(teks);
+      savedTitle = document.title;
+      const nama = (document.getElementById("sNama").value.trim() || "Pelamar").replace(/[\\/:*?"<>|]+/g, "-");
+      document.title = "Surat Lamaran - " + nama;
+      window.print();
+    }
+
+    window.addEventListener("afterprint", function () {
+      document.title = savedTitle;
+    });
+    document.getElementById("suratForm").addEventListener("submit", buatSurat);
+    document.getElementById("suratOutput").addEventListener("input", function () {
+      isManualEdited = true;
+    });
+    document.getElementById("copySuratBtn").addEventListener("click", salinSurat);
+    document.getElementById("printSuratBtn").addEventListener("click", cetakSurat);
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Generator Surat Lamaran Kerja Formal Siap Cetak</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Generator Surat Lamaran Kerja Formal Siap Cetak</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Generator Surat Lamaran Kerja Formal Siap Cetak di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Generator Surat Lamaran Kerja Formal Siap Cetak gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

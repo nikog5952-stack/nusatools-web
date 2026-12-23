@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Potongan Admin Shopee & TikTok Shop - NusaTools</title>
+  <meta name="description" content="Hitung harga jual produk dan margin bersih otomatis agar tidak rugi terkena biaya admin dan layanan gratis ongkir marketplace." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/kalkulator-cuan" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kalkulator Potongan Admin Shopee & TikTok Shop - NusaTools",
+  "url": "https://nusatools-web.my.id/kalkulator-cuan",
+  "description": "Hitung harga jual produk dan margin bersih otomatis agar tidak rugi terkena biaya admin dan layanan gratis ongkir marketplace.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Kalkulator Potongan Admin Shopee &amp; TikTok Shop - NusaTools" />
+  <meta property="og:description" content="Hitung harga jual produk dan margin bersih otomatis agar tidak rugi terkena biaya admin dan layanan gratis ongkir marketplace." />
+  <meta property="og:url" content="https://nusatools-web.my.id/kalkulator-cuan" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kalkulator Potongan Admin Shopee &amp; TikTok Shop - NusaTools" />
+  <meta name="twitter:description" content="Hitung harga jual produk dan margin bersih otomatis agar tidak rugi terkena biaya admin dan layanan gratis ongkir marketplace." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">E-Commerce & UMKM</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Kalkulator Potongan Admin Marketplace</h1>
+      <p class="text-zinc-400 text-sm mt-2">Tentukan harga jual ideal agar keuntungan bersih tetap utuh setelah dipotong biaya admin & program promo.</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-4 text-sm">
+      <form id="cuanForm" novalidate class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cModal" class="block text-xs font-medium text-zinc-300 mb-1.5">Harga Modal Produk (Rp):</label>
+            <input type="number" id="cModal" placeholder="50000" min="0" step="any" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="cProfit" class="block text-xs font-medium text-zinc-300 mb-1.5">Target Untung Bersih (Rp):</label>
+            <input type="number" id="cProfit" placeholder="15000" min="0" step="any" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="cAdmin" class="block text-xs font-medium text-zinc-300 mb-1.5">Biaya Admin Kategori (%):</label>
+            <input type="number" id="cAdmin" value="6.5" step="0.01" min="0" max="99.99" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="cPromo" class="block text-xs font-medium text-zinc-300 mb-1.5">Biaya Gratis Ongkir / Cashback (%):</label>
+            <input type="number" id="cPromo" value="4.0" step="0.01" min="0" max="99.99" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          </div>
+        </div>
+        <div>
+          <label for="cFixed" class="block text-xs font-medium text-zinc-300 mb-1.5">Biaya Proses Pesanan Tetap per Order (Rp):</label>
+          <input type="number" id="cFixed" value="1250" min="0" step="any" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500" />
+          <span class="text-[11px] text-zinc-400 block mt-1">*Angka bawaan dapat disesuaikan dengan tarif kategori toko Anda.</span>
+        </div>
+        <div id="cuanError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl"></div>
+        <button type="submit" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-medium py-3 rounded-xl transition">Hitung Harga Jual Ideal</button>
+      </form>
+
+      <div id="cuanResult" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-zinc-800">
+        <div class="bg-zinc-950 p-4 rounded-xl border border-zinc-800">
+          <span class="text-xs text-zinc-400 block">Rekomendasi Harga Jual</span>
+          <strong id="resSell" class="text-lg font-bold text-sky-400">Rp 0</strong>
+        </div>
+        <div class="bg-zinc-950 p-4 rounded-xl border border-zinc-800">
+          <span class="text-xs text-zinc-400 block">Total Potongan Platform</span>
+          <strong id="resFee" class="text-lg font-bold text-rose-400">Rp 0</strong>
+        </div>
+        <div class="bg-zinc-950 p-4 rounded-xl border border-zinc-800">
+          <span class="text-xs text-zinc-400 block">Dana Cair ke Saldo</span>
+          <strong id="resNet" class="text-lg font-bold text-zinc-200">Rp 0</strong>
+        </div>
+        <div class="bg-zinc-950 p-4 rounded-xl border border-zinc-800">
+          <span class="text-xs text-zinc-400 block">Untung Bersih Aktual</span>
+          <strong id="resProfitActual" class="text-lg font-bold text-emerald-400">Rp 0</strong>
+        </div>
+      </div>
+
+      <div class="ad-slot-container"></div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Rumus Menentukan Harga Jual di Marketplace</h2>
+      <p>Banyak penjual keliru menambahkan persentase admin langsung ke harga modal. Karena potongan marketplace dihitung dari <strong>harga jual akhir</strong>, rumus yang akurat adalah membagi total modal, target keuntungan, dan biaya tetap dengan sisa persentase bersih setelah dikurangi total biaya admin.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    function readNumber(id, required, fallback) {
+      const raw = document.getElementById(id).value.trim();
+      if (raw === "") return required ? NaN : fallback;
+      const num = Number(raw);
+      return Number.isFinite(num) ? num : NaN;
+    }
+
+    function hitungCuan(event) {
+      if (event) event.preventDefault();
+      const errBox = document.getElementById("cuanError");
+      const resBox = document.getElementById("cuanResult");
+      errBox.classList.add("hidden");
+
+      const modal = readNumber("cModal", true, NaN);
+      const profit = readNumber("cProfit", false, 0);
+      const admin = readNumber("cAdmin", false, 0);
+      const promo = readNumber("cPromo", false, 0);
+      const fixed = readNumber("cFixed", false, 0);
+
+      if (Number.isNaN(modal)) {
+        resBox.classList.add("hidden");
+        errBox.textContent = "Masukkan Harga Modal Produk terlebih dahulu.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      if ([profit, admin, promo, fixed].some(v => Number.isNaN(v))) {
+        resBox.classList.add("hidden");
+        errBox.textContent = "Pastikan seluruh kolom diisi angka yang valid.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      if (modal < 0 || profit < 0 || admin < 0 || promo < 0 || fixed < 0) {
+        resBox.classList.add("hidden");
+        errBox.textContent = "Nilai input tidak boleh negatif.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      // Gunakan skala basis point (1% = 100 bp) untuk mencegah selisih presisi floating-point
+      const totalBp = Math.round(admin * 100) + Math.round(promo * 100);
+      if (totalBp >= 10000) {
+        resBox.classList.add("hidden");
+        errBox.textContent = "Total persentase potongan admin & promo tidak boleh mencapai atau melebihi 100%.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      const targetNet = modal + profit;
+      let sellPrice = Math.ceil(((targetNet + fixed) * 10000) / (10000 - totalBp) - 1e-9);
+      if (!Number.isFinite(sellPrice) || sellPrice > 1e15) {
+        resBox.classList.add("hidden");
+        errBox.textContent = "Nilai hasil melebihi batas perhitungan. Periksa kembali angka input.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      let totalFee = Math.round((sellPrice * totalBp) / 10000 + fixed);
+      let guard = 0;
+      while (sellPrice - totalFee < targetNet && guard < 10) {
+        sellPrice += 1;
+        totalFee = Math.round((sellPrice * totalBp) / 10000 + fixed);
+        guard++;
+      }
+
+      const netReceived = sellPrice - totalFee;
+      const actualProfit = netReceived - modal;
+
+      document.getElementById("resSell").textContent = "Rp " + sellPrice.toLocaleString("id-ID");
+      document.getElementById("resFee").textContent = "Rp " + totalFee.toLocaleString("id-ID");
+      document.getElementById("resNet").textContent = "Rp " + Math.round(netReceived).toLocaleString("id-ID");
+      document.getElementById("resProfitActual").textContent = "Rp " + Math.round(actualProfit).toLocaleString("id-ID");
+      resBox.classList.remove("hidden");
+    }
+
+    document.getElementById("cuanForm").addEventListener("submit", hitungCuan);
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Kalkulator Potongan Admin Shopee & TikTok Shop</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Kalkulator Potongan Admin Shopee & TikTok Shop</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Kalkulator Potongan Admin Shopee & TikTok Shop di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Kalkulator Potongan Admin Shopee & TikTok Shop gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

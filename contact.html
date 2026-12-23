@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontak - NusaTools</title>
+  <meta name="description" content="Hubungi tim NusaTools untuk saran fitur baru, laporan kendala teknis, maupun kerja sama." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/contact" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kontak - NusaTools",
+  "url": "https://nusatools-web.my.id/contact",
+  "description": "Hubungi tim NusaTools untuk saran fitur baru, laporan kendala teknis, maupun kerja sama.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Kontak - NusaTools" />
+  <meta property="og:description" content="Hubungi tim NusaTools untuk saran fitur baru, laporan kendala teknis, maupun kerja sama." />
+  <meta property="og:url" content="https://nusatools-web.my.id/contact" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kontak - NusaTools" />
+  <meta name="twitter:description" content="Hubungi tim NusaTools untuk saran fitur baru, laporan kendala teknis, maupun kerja sama." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased flex flex-col min-h-screen">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">Kontak</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-5 text-sm text-zinc-300 leading-relaxed flex-1">
+    <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Hubungi Kami</h1>
+    <p>Kami terbuka terhadap saran penambahan fitur baru, laporan kendala teknis, maupun pertanyaan seputar kerja sama di platform <strong>NusaTools</strong>.</p>
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-3">
+      <div class="text-xs text-zinc-400">Email Resmi Dukungan & Pertanyaan:</div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="mailto:nusatools.web@gmail.com" class="text-base font-semibold text-sky-400 hover:text-sky-300 underline underline-offset-4 break-all">nusatools.web@gmail.com</a>
+        <button type="button" id="copyEmailBtn" class="text-xs px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition">Salin Email</button>
+      </div>
+      <div id="emailStatus" class="hidden text-xs text-emerald-400"></div>
+      <p class="text-xs text-zinc-400 pt-1">Kami berupaya membalas setiap pesan yang masuk dalam waktu 1×24 jam pada hari kerja.</p>
+    </div>
+  </main>
+
+  <footer class="border-t border-zinc-800/80 py-8 text-center text-xs text-zinc-300">
+    <div class="max-w-3xl mx-auto px-4 space-y-3">
+      <div class="flex flex-wrap justify-center gap-6">
+        <a href="/about" class="hover:text-white transition">Tentang Kami</a>
+        <a href="/privacy" class="hover:text-white transition">Kebijakan Privasi</a>
+        <a href="/terms" class="hover:text-white transition">Ketentuan Layanan</a>
+        <a href="/contact" class="hover:text-white transition">Kontak</a>
+      </div>
+      <p class="text-zinc-400">© 2026 NusaTools. Hak Cipta Dilindungi Undang-Undang.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("copyEmailBtn").addEventListener("click", async function () {
+      const email = "nusatools.web@gmail.com";
+      const status = document.getElementById("emailStatus");
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+          ok = true;
+        }
+      } catch (e) { /* lanjut fallback */ }
+      if (!ok) {
+        const ta = document.createElement("textarea");
+        ta.value = email;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+      }
+      status.textContent = ok ? "Alamat email berhasil disalin." : "Gagal menyalin otomatis. Silakan salin manual.";
+      status.className = "text-xs " + (ok ? "text-emerald-400" : "text-rose-400");
+      status.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>

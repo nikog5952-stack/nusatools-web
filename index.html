@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NusaTools - TOOLS UTILITY MODERN TERBAIK & UTILITY GRATIS</title>
+  <meta name="description" content="Pusat TOOLS UTILITY MODERN TERBAIK berbasis browser: AI, SEO Analyzer, TTD Digital PNG, Gabung PDF, dan Utilitas Web Gratis." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Crect x='10' y='10' width='12' height='12' rx='3' fill='%230ea5e9'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/" />
+  <meta property="og:site_name" content="NusaTools" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "NusaTools",
+    "alternateName": "NusaTools Web",
+    "url": "https://nusatools-web.my.id/"
+  }
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="NusaTools - TOOLS UTILITY MODERN TERBAIK &amp; UTILITY GRATIS" />
+  <meta property="og:description" content="Pusat TOOLS UTILITY MODERN TERBAIK berbasis browser: AI, SEO Analyzer, TTD Digital PNG, Gabung PDF, dan Utilitas Web Gratis." />
+  <meta property="og:url" content="https://nusatools-web.my.id/" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NusaTools - TOOLS UTILITY MODERN TERBAIK &amp; UTILITY GRATIS" />
+  <meta name="twitter:description" content="Pusat TOOLS UTILITY MODERN TERBAIK berbasis browser: AI, SEO Analyzer, TTD Digital PNG, Gabung PDF, dan Utilitas Web Gratis." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <link rel="icon" type="image/jpeg" sizes="48x48" href="/favicon.jpg">
+  <link rel="apple-touch-icon" href="/favicon.jpg">
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-sky-500 selection:text-white flex flex-col min-h-screen">
+
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-lg font-bold tracking-tight text-white flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-sm bg-sky-500 inline-block"></span>
+        NusaTools
+      </a>
+      <nav class="text-xs sm:text-sm text-zinc-300 flex items-center gap-5">
+        <a href="#katalog" class="hover:text-white transition" id="navCount">Direktori</a>
+        <a href="/about" class="hover:text-white transition">Tentang</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-12 flex-1">
+    <div class="max-w-2xl mx-auto text-center mb-12">
+      <p class="text-xs font-medium tracking-wide uppercase text-sky-400 mb-3">
+        TOOLS UTILITY MODERN TERBAIK • RINGAN & BERBASIS BROWSER
+      </p>
+      <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
+        Alat Bantu Produktivitas, SEO, Dokumen & Keamanan Web
+      </h1>
+      <p class="text-zinc-300 mt-3.5 text-sm sm:text-base leading-relaxed">
+        Dirancang ringan dan langsung berjalan di peramban Anda tanpa perlu instalasi. Berkas pribadi diproses secara lokal di perangkat Anda.
+      </p>
+
+      <div class="mt-7 max-w-lg mx-auto">
+        <label for="searchTool" class="sr-only">Cari alat di NusaTools</label>
+        <input type="search" id="searchTool" placeholder="Cari alat (misal: tanda tangan, pdf, twibbon, suara, seo, whatsapp, cicilan, dns)..."
+          class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-sky-500 transition" />
+      </div>
+    </div>
+
+    <div id="catFilters" class="flex flex-wrap justify-center gap-2 mb-8 text-xs" role="group" aria-label="Filter kategori alat"></div>
+
+    <section id="katalog" class="mb-16">
+      <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="emptyState" class="hidden text-center py-12 px-4 bg-zinc-900/40 border border-zinc-800/80 rounded-2xl">
+        <p class="text-sm text-zinc-300">Tidak ada alat yang cocok dengan pencarian Anda.</p>
+        <button type="button" id="resetSearchBtn" class="mt-4 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium transition">Reset Filter & Pencarian</button>
+      </div>
+    </section>
+
+    <section class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 sm:p-8 text-sm text-zinc-300 space-y-3 leading-relaxed">
+      <h2 class="text-lg font-semibold text-white">Pemrosesan Lokal & Transparansi Layanan Jaringan</h2>
+      <p>
+        Sebagian besar alat bantu di NusaTools—termasuk penggabung PDF, konverter gambar, generator twibbon, penghapus metadata EXIF/GPS foto, tanda tangan digital, generator invoice, dan penganalisis kata sandi—diproses langsung secara lokal di memori peramban Anda tanpa mengunggah berkas ke server kami.
+      </p>
+      <p class="text-zinc-400">
+        Khusus untuk <strong class="text-zinc-200">4 alat berbasis jaringan publik</strong> (DNS Security Audit, Domain WHOIS Checker, On-Page SEO Analyzer, dan Generator QR Code), kueri domain atau teks yang Anda masukkan diteruskan ke penyedia API publik terkait sesuai penjelasan di <a href="/privacy" class="text-sky-400 underline hover:text-sky-300">Kebijakan Privasi</a>.
+      </p>
+      <p class="text-zinc-400">
+        Selain itu, <strong class="text-zinc-200">Transkrip Suara ke Teks</strong> memanfaatkan Web Speech API bawaan peramban (seperti Chrome atau Edge) yang memproses audio melalui layanan pengenalan suara penyedia peramban saat online, sementara <strong class="text-zinc-200">Invoice & Kwitansi Online</strong> menyimpan data nota dan autentikasi email di Supabase agar status pembayaran serta tautan tracking pembeli tetap aktif lintas perangkat.
+      </p>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-800/80 py-8 text-center text-xs text-zinc-300">
+    <div class="max-w-5xl mx-auto px-4 space-y-3">
+      <div class="flex flex-wrap justify-center gap-6">
+        <a href="/about" class="hover:text-white transition">Tentang Kami</a>
+        <a href="/privacy" class="hover:text-white transition">Kebijakan Privasi</a>
+        <a href="/terms" class="hover:text-white transition">Ketentuan Layanan</a>
+        <a href="/contact" class="hover:text-white transition">Kontak</a>
+      </div>
+      <p class="text-zinc-400">© 2026 NusaTools. Hak Cipta Dilindungi Undang-Undang.</p>
+    </div>
+  </footer>
+
+  <script>
+    const toolsData = [
+      { url: "ttd-digital", cat: "Dokumen & PDF", title: "Tanda Tangan Digital PNG", desc: "Gambar tanda tangan di layar sentuh dengan hasil latar belakang transparan siap tempel." },
+      { url: "cek-tulisan-ai", cat: "AI & Teks", title: "Cek Pola Tulisan AI", desc: "Deteksi frasa klise mesin dan evaluasi ritme kalimat agar tulisan terdengar lebih alami." },
+      { url: "wa-link-generator", cat: "Bisnis", title: "Pembuat Link WhatsApp", desc: "Buat tautan langsung wa.me lengkap dengan pesan pembuka otomatis untuk bio sosmed." },
+      { url: "kalkulator-finansial", cat: "Bisnis", title: "Kalkulator Cicilan & Dana Darurat", desc: "Hitung simulasi angsuran (Flat, Anuitas, Efektif), target dana darurat, dan rasio cicilan." },
+      { url: "prompt-builder", cat: "AI & Teks", title: "AI Prompt Optimizer", desc: "Susun instruksi AI terstruktur (Role, Context, Task) untuk hasil ChatGPT & Gemini lebih akurat." },
+      { url: "teks-ke-suara", cat: "AI & Teks", title: "Pembaca Teks ke Suara", desc: "Ubah naskah atau artikel berbahasa Indonesia menjadi suara ucapan otomatis." },
+      { url: "transkrip-suara", cat: "AI & Teks", title: "Transkrip Suara ke Teks", desc: "Ubah ucapan mikrofon langsung menjadi teks real-time dalam puluhan bahasa tanpa instalasi." },
+      { url: "hitung-kata", cat: "AI & Teks", title: "Penghitung Kata & Waktu Baca", desc: "Hitung statistik jumlah kata, karakter visual, emoji, paragraf, dan estimasi durasi membaca." },
+      { url: "ubah-gambar", cat: "Dokumen & PDF", title: "Konverter & HD Upscaler", desc: "Ubah format WebP/PNG ke JPG sekaligus tingkatkan skala dimensi hingga 2x Full HD." },
+      { url: "generator-twibbon", cat: "Dokumen & PDF", title: "Generator Twibbon & Frame", desc: "Pasang bingkai foto PNG transparan, geser dan zoom mulus di HP, lalu unduh hasil HD lokal." },
+      { url: "gambar-ke-pdf", cat: "Dokumen & PDF", title: "Konverter Foto ke PDF", desc: "Gabungkan satu atau banyak foto dokumen (KTP/Ijazah) menjadi satu file PDF A4." },
+      { url: "gabung-pdf", cat: "Dokumen & PDF", title: "Gabung File PDF Online", desc: "Satukan berkas CV, lamaran, dan sertifikat menjadi satu dokumen PDF di browser." },
+      { url: "kompres-foto", cat: "Dokumen & PDF", title: "Kompres Foto (CPNS/BUMN)", desc: "Kecilkan ukuran file foto di bawah 200KB tanpa pecah untuk syarat pendaftaran." },
+      { url: "buat-surat", cat: "Dokumen & PDF", title: "Generator Surat Lamaran", desc: "Buat draf surat lamaran kerja formal berbahasa Indonesia dalam hitungan detik." },
+      { url: "buat-invoice", cat: "Bisnis", title: "Pembuat Invoice & Nota PDF", desc: "Buat nota penjualan rapi untuk pelanggan toko online Anda dan unduh sebagai PDF." },
+      { url: "invoice-online", cat: "Bisnis", title: "Invoice & Kwitansi Online", desc: "Buat nota online dengan status Belum Bayar, DP, atau Lunas, link tracking pembeli, dan cetak PDF." },
+      { url: "kalkulator-cuan", cat: "Bisnis", title: "Kalkulator Admin Marketplace", desc: "Hitung harga jual dan margin bersih agar tidak tergerus biaya admin Shopee/TikTok." },
+      { url: "qr-generator", cat: "Bisnis", title: "Generator QR Code Permanen", desc: "Buat kode QR statis tanpa masa kadaluarsa untuk tautan website dan menu usaha." },
+      { url: "seo-analyzer", cat: "SEO & Web", title: "On-Page SEO Analyzer", desc: "Audit Title Tag, Meta Description, struktur H1, dan dapatkan skor SEO halaman web." },
+      { url: "artikel-pilar", cat: "SEO & Web", title: "Artikel Pilar & Cluster", desc: "Rancang kerangka artikel utama dan ide topik turunan untuk strategi SEO blog." },
+      { url: "whois-checker", cat: "SEO & Web", title: "Domain WHOIS & Age Checker", desc: "Periksa usia domain, tanggal daftar, masa aktif, registrar, dan nameserver via RDAP." },
+      { url: "hapus-exif", cat: "Keamanan", title: "Penghapus GPS & EXIF Foto", desc: "Bersihkan koordinat lokasi rumah dan metadata kamera sebelum mengunggah foto." },
+      { url: "dns-checker", cat: "Keamanan", title: "DNS & Email Security Audit", desc: "Cek catatan DNS (A, MX, TXT) serta perlindungan anti-spoofing SPF & DMARC." },
+      { url: "pass-analyzer", cat: "Keamanan", title: "Password Entropy & Generator", desc: "Uji ketahanan kata sandi terhadap brute-force dan buat sandi acak kriptografis." },
+      { url: "jwt-decoder", cat: "Keamanan", title: "JWT Decoder & Debugger", desc: "Dekode Header dan Payload JSON Web Token secara lokal tanpa dikirim ke server." }
+    ];
+
+    const categories = ["all", "AI & Teks", "Dokumen & PDF", "SEO & Web", "Keamanan", "Bisnis"];
+    let activeCategory = "all";
+
+    const catContainer = document.getElementById("catFilters");
+    const searchInput = document.getElementById("searchTool");
+    const grid = document.getElementById("toolsGrid");
+    const emptyState = document.getElementById("emptyState");
+
+    function buildFilterButtons() {
+      catContainer.textContent = "";
+      categories.forEach(function(cat) {
+        const count = cat === "all"
+          ? toolsData.length
+          : toolsData.filter(t => t.cat === cat).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.cat = cat;
+        btn.textContent = (cat === "all" ? "Semua" : cat) + " (" + count + ")";
+        catContainer.appendChild(btn);
+      });
+      syncFilterStyles();
+    }
+
+    function syncFilterStyles() {
+      catContainer.querySelectorAll("button").forEach(function(btn) {
+        const isActive = btn.dataset.cat === activeCategory;
+        btn.setAttribute("aria-pressed", String(isActive));
+        btn.className = isActive
+          ? "px-3.5 py-1.5 rounded-lg bg-zinc-800 text-white font-medium border border-zinc-700 transition"
+          : "px-3.5 py-1.5 rounded-lg bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800 transition";
+      });
+    }
+
+    function renderTools() {
+      const q = searchInput.value.trim().toLowerCase();
+      grid.textContent = "";
+
+      const matched = toolsData.filter(function(t) {
+        if (activeCategory !== "all" && t.cat !== activeCategory) return false;
+        if (!q) return true;
+        return (
+          t.title.toLowerCase().includes(q) ||
+          t.desc.toLowerCase().includes(q) ||
+          t.cat.toLowerCase().includes(q) ||
+          t.url.toLowerCase().includes(q)
+        );
+      });
+
+      emptyState.classList.toggle("hidden", matched.length > 0);
+      grid.classList.toggle("hidden", matched.length === 0);
+
+      matched.forEach(function(t) {
+        const card = document.createElement("a");
+        card.href = t.url;
+        card.className = "group block p-5 bg-zinc-900/80 border border-zinc-800 rounded-2xl hover:border-sky-500/60 hover:bg-zinc-900 transition";
+
+        const topRow = document.createElement("div");
+        topRow.className = "flex justify-between items-center";
+
+        const badge = document.createElement("span");
+        badge.className = "text-xs font-medium px-2.5 py-0.5 rounded-md bg-zinc-800 text-zinc-300 border border-zinc-700/60";
+        badge.textContent = t.cat;
+
+        const arrow = document.createElement("span");
+        arrow.className = "text-zinc-400 group-hover:text-sky-400 transition";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "↗";
+
+        topRow.append(badge, arrow);
+
+        const heading = document.createElement("h2");
+        heading.className = "text-base font-semibold text-white mt-3.5 group-hover:text-sky-400 transition";
+        heading.textContent = t.title;
+
+        const paragraph = document.createElement("p");
+        paragraph.className = "text-xs text-zinc-300 mt-1.5 leading-relaxed";
+        paragraph.textContent = t.desc;
+
+        card.append(topRow, heading, paragraph);
+        grid.appendChild(card);
+      });
+    }
+
+    catContainer.addEventListener("click", function(e) {
+      const btn = e.target.closest("button[data-cat]");
+      if (!btn) return;
+      activeCategory = btn.dataset.cat;
+      syncFilterStyles();
+      renderTools();
+    });
+
+    searchInput.addEventListener("input", renderTools);
+    searchInput.addEventListener("keydown", function(e) {
+      if (e.key === "Escape" && searchInput.value) {
+        searchInput.value = "";
+        renderTools();
+      }
+    });
+
+    document.getElementById("resetSearchBtn").addEventListener("click", function() {
+      searchInput.value = "";
+      activeCategory = "all";
+      syncFilterStyles();
+      renderTools();
+      searchInput.focus();
+    });
+
+    document.getElementById("navCount").textContent = "Direktori (" + toolsData.length + ")";
+    buildFilterButtons();
+    renderTools();
+  </script>
+
+<script>
+(function () {
+  const KEY = "nusatools_recent";
+  function getRecent() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
+  }
+  function saveRecent(item) {
+    const list = getRecent().filter(x => x.href !== item.href);
+    list.unshift(item);
+    localStorage.setItem(KEY, JSON.stringify(list.slice(0, 4)));
+  }
+
+  document.addEventListener("click", function (e) {
+    const a = e.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.includes("about") || href.includes("privacy") || href.includes("terms") || href.includes("contact")) return;
+    const label = (a.innerText || "").trim().split("\n")[0].slice(0, 40);
+    if (label) saveRecent({ href, label });
+  });
+
+  const recent = getRecent();
+  if (!recent.length) return;
+
+  const bar = document.createElement("div");
+  bar.id = "nt-recent-tools";
+  bar.style.cssText = "max-width:1100px;margin:0.75rem auto;padding:0.75rem 1rem;border-radius:12px;border:1px solid rgba(56,189,248,0.25);background:rgba(15,23,42,0.75);display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;font-family:system-ui,sans-serif;font-size:0.85rem;";
+  bar.innerHTML = '<span style="color:#94a3b8;font-weight:600;margin-right:0.25rem;">Terakhir dipakai:</span>';
+  recent.forEach(item => {
+    const link = document.createElement("a");
+    link.href = item.href;
+    link.textContent = item.label;
+    link.style.cssText = "padding:0.3rem 0.7rem;border-radius:999px;background:rgba(56,189,248,0.12);color:#7dd3fc;text-decoration:none;border:1px solid rgba(56,189,248,0.25);";
+    bar.appendChild(link);
+  });
+
+  const main = document.querySelector("main") || document.body;
+  main.prepend(bar);
+})();
+</script>
+</body>
+</html>

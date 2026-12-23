@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konverter WebP & PNG ke JPG HD Upscaler Gratis - NusaTools</title>
+  <meta name="description" content="Ubah format gambar WebP atau PNG menjadi JPG berkualitas tinggi sekaligus tingkatkan skala dimensi hingga 2x langsung di browser." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/ubah-gambar" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Konverter WebP & PNG ke JPG HD Upscaler Gratis - NusaTools",
+  "url": "https://nusatools-web.my.id/ubah-gambar",
+  "description": "Ubah format gambar WebP atau PNG menjadi JPG berkualitas tinggi sekaligus tingkatkan skala dimensi hingga 2x langsung di browser.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Konverter WebP &amp; PNG ke JPG HD Upscaler Gratis - NusaTools" />
+  <meta property="og:description" content="Ubah format gambar WebP atau PNG menjadi JPG berkualitas tinggi sekaligus tingkatkan skala dimensi hingga 2x langsung di browser." />
+  <meta property="og:url" content="https://nusatools-web.my.id/ubah-gambar" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Konverter WebP &amp; PNG ke JPG HD Upscaler Gratis - NusaTools" />
+  <meta name="twitter:description" content="Ubah format gambar WebP atau PNG menjadi JPG berkualitas tinggi sekaligus tingkatkan skala dimensi hingga 2x langsung di browser." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">Image Converter</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Konverter WebP/PNG & Resize JPG</h1>
+      <p class="text-zinc-400 text-sm mt-2">Ubah format gambar modern (.webp / .png) menjadi .jpg berlatar putih bersih sekaligus sesuaikan resolusi dimensi.</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-5 text-sm">
+      <div>
+        <label for="convInput" class="block text-xs font-medium text-zinc-300 mb-2">1. Pilih Gambar dari Perangkat:</label>
+        <input type="file" id="convInput" accept="image/*" class="block w-full text-sm text-zinc-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-600 file:text-white hover:file:bg-sky-500 cursor-pointer" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="scaleSelect" class="block text-xs font-medium text-zinc-300 mb-1.5">2. Skala Dimensi (Interpolasi Browser):</label>
+          <select id="scaleSelect" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white">
+            <option value="1">1x (Ukuran Asli)</option>
+            <option value="1.5">1.5x (Perbesar Dimensi)</option>
+            <option value="2" selected>2x (Perbesar Dimensi, Maks. 16 MP)</option>
+          </select>
+        </div>
+        <div>
+          <label for="qualitySelect" class="block text-xs font-medium text-zinc-300 mb-1.5">3. Kualitas Output JPG:</label>
+          <select id="qualitySelect" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white">
+            <option value="0.95" selected>Tinggi (95%)</option>
+            <option value="0.85">Standar (85%)</option>
+            <option value="0.70">Ringan (70%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="convError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl"></div>
+      <div id="convWarn" class="hidden text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl"></div>
+
+      <div id="convResult" class="hidden space-y-4 pt-3 border-t border-zinc-800">
+        <div class="flex flex-wrap justify-between gap-2 text-xs text-zinc-300 bg-zinc-950 p-3.5 rounded-xl border border-zinc-800">
+          <span>Dimensi Baru: <strong id="dimText" class="text-sky-400">-</strong></span>
+          <span>Ukuran File: <strong id="sizeText" class="text-white">-</strong></span>
+        </div>
+        <a id="dlJpgBtn" href="#" download="gambar-nusatools.jpg" class="block w-full text-center bg-sky-600 hover:bg-sky-500 text-white font-medium py-3 rounded-xl transition">Unduh Gambar JPG Sekarang</a>
+      </div>
+
+      <div class="ad-slot-container"></div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Mengapa Perlu Mengubah WebP dan PNG Transparan ke JPG?</h2>
+      <p>Banyak gambar dari internet tersimpan sebagai <code>.webp</code> yang kadang ditolak oleh portal unggah dokumen. Alat ini menggambar ulang gambar di atas latar putih bersih menjadi <code>.jpg</code> secara lokal menggunakan interpolasi kanvas browser (bukan rekonstruksi AI), dengan batas aman 16 MP agar tetap stabil di perangkat mobile seperti Safari iOS.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    const MAX_CANVAS_PIXELS = 16777216;
+    let currentBlobUrl = null;
+    let activeJobId = 0;
+
+    function revokeBlob() {
+      if (currentBlobUrl) {
+        URL.revokeObjectURL(currentBlobUrl);
+        currentBlobUrl = null;
+      }
+    }
+
+    function showConvError(msg) {
+      revokeBlob();
+      document.getElementById("convResult").classList.add("hidden");
+      const el = document.getElementById("convError");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function safeBaseName(filename) {
+      return String(filename || "gambar")
+        .replace(/\.[^.]+$/, "")
+        .replace(/[^a-zA-Z0-9_-]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 40) || "gambar";
+    }
+
+    function processHDImage() {
+      document.getElementById("convError").classList.add("hidden");
+      document.getElementById("convWarn").classList.add("hidden");
+
+      const file = document.getElementById("convInput").files[0];
+      if (!file) return;
+      if (file.size === 0 || (file.type && !file.type.startsWith("image/"))) {
+        return showConvError("Pilih file gambar yang valid.");
+      }
+
+      const scale = parseFloat(document.getElementById("scaleSelect").value) || 1;
+      const quality = parseFloat(document.getElementById("qualitySelect").value) || 0.9;
+      const myJob = ++activeJobId;
+
+      const inputUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onerror = function () {
+        URL.revokeObjectURL(inputUrl);
+        if (myJob === activeJobId) showConvError("File gambar rusak atau format tidak didukung browser ini.");
+      };
+      img.onload = function () {
+        URL.revokeObjectURL(inputUrl);
+        if (myJob !== activeJobId) return;
+
+        const origW = img.naturalWidth || img.width;
+        const origH = img.naturalHeight || img.height;
+        if (!origW || !origH) return showConvError("Dimensi gambar tidak valid.");
+
+        let newW = Math.max(1, Math.round(origW * scale));
+        let newH = Math.max(1, Math.round(origH * scale));
+        let capped = false;
+        if (newW * newH > MAX_CANVAS_PIXELS) {
+          const factor = Math.sqrt(MAX_CANVAS_PIXELS / (origW * origH));
+          newW = Math.max(1, Math.floor(origW * factor));
+          newH = Math.max(1, Math.floor(origH * factor));
+          capped = true;
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = newW;
+        canvas.height = newH;
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, newW, newH);
+        ctx.drawImage(img, 0, 0, newW, newH);
+
+        canvas.toBlob(function (blob) {
+          if (myJob !== activeJobId) return;
+          if (!blob) return showConvError("Browser gagal mengenkode gambar JPG. Coba turunkan skala dimensi.");
+
+          revokeBlob();
+          currentBlobUrl = URL.createObjectURL(blob);
+          document.getElementById("dimText").textContent = newW + " × " + newH + " px";
+          document.getElementById("sizeText").textContent = (blob.size / 1024).toFixed(1) + " KB";
+          const dl = document.getElementById("dlJpgBtn");
+          dl.href = currentBlobUrl;
+          dl.download = safeBaseName(file.name) + "-" + newW + "x" + newH + ".jpg";
+          document.getElementById("convResult").classList.remove("hidden");
+
+          if (capped) {
+            const warn = document.getElementById("convWarn");
+            warn.textContent = "Skala otomatis disesuaikan agar tidak melebihi batas aman 16 MP (" + newW + " × " + newH + " px) untuk stabilitas perangkat mobile.";
+            warn.classList.remove("hidden");
+          }
+        }, "image/jpeg", quality);
+      };
+      img.src = inputUrl;
+    }
+
+    document.getElementById("convInput").addEventListener("change", processHDImage);
+    document.getElementById("scaleSelect").addEventListener("change", processHDImage);
+    document.getElementById("qualitySelect").addEventListener("change", processHDImage);
+    window.addEventListener("pagehide", revokeBlob);
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Konverter WebP & PNG ke JPG HD Upscaler Gratis</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Konverter WebP & PNG ke JPG HD Upscaler Gratis</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Konverter WebP & PNG ke JPG HD Upscaler Gratis di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Konverter WebP & PNG ke JPG HD Upscaler Gratis gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

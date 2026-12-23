@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Twibbon &amp; Frame Foto Instan - NusaTools</title>
+  <meta name="description" content="Pasang bingkai twibbon PNG transparan ke foto Anda secara instan, geser dan zoom mulus di HP, lalu unduh HD tanpa watermark." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Crect x='10' y='10' width='12' height='12' rx='3' fill='%230ea5e9'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/generator-twibbon" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Generator Twibbon &amp; Frame Foto Instan - NusaTools" />
+  <meta property="og:description" content="Gabungkan foto dan bingkai PNG transparan langsung di browser tanpa di-upload ke server." />
+  <style>
+    .checker-bg {
+      background-color: #18181b;
+      background-image:
+        linear-gradient(45deg, #27272a 25%, transparent 25%),
+        linear-gradient(-45deg, #27272a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #27272a 75%),
+        linear-gradient(-45deg, transparent 75%, #27272a 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+    #twibbonCanvas {
+      touch-action: none;
+      cursor: grab;
+    }
+    #twibbonCanvas:active {
+      cursor: grabbing;
+    }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Generator Twibbon &amp; Frame Foto Instan - NusaTools",
+  "url": "https://nusatools-web.my.id/generator-twibbon",
+  "description": "Pasang bingkai twibbon PNG transparan ke foto Anda secara instan, geser dan zoom mulus di HP, lalu unduh HD tanpa watermark.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-sky-500 selection:text-white flex flex-col min-h-screen">
+
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-lg font-bold tracking-tight text-white flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-sm bg-sky-500 inline-block"></span>
+        NusaTools
+      </a>
+      <nav class="text-xs sm:text-sm text-zinc-300 flex items-center gap-5">
+        <a href="/" class="hover:text-white transition">← Katalog</a>
+        <a href="/about" class="hover:text-white transition">Tentang</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 flex-1 w-full">
+    <div class="max-w-2xl mb-8">
+      <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-zinc-800 text-zinc-300 border border-zinc-700/60">
+        Dokumen &amp; PDF
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-3">
+        Generator Twibbon &amp; Frame Foto Instan
+      </h1>
+      <p class="text-zinc-300 mt-2 text-sm sm:text-base leading-relaxed">
+        Unggah foto pribadi dan bingkai PNG transparan (atau pilih template bawaan), geser dan zoom langsung di layar, lalu unduh hasilnya dalam kualitas HD tanpa watermark.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Pratinjau Kanvas -->
+      <section class="lg:col-span-7 p-4 sm:p-5 bg-zinc-900/80 border border-zinc-800 rounded-2xl space-y-4">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-zinc-300 font-medium">Pratinjau Hasil</span>
+          <span id="dimBadge" class="font-mono text-zinc-400">1080 × 1080 px</span>
+        </div>
+
+        <div class="checker-bg rounded-xl overflow-hidden border border-zinc-800 flex items-center justify-center p-2 sm:p-3">
+          <canvas id="twibbonCanvas" width="1080" height="1080" class="max-w-full max-h-[560px] w-auto h-auto rounded-lg shadow-xl"></canvas>
+        </div>
+
+        <p class="text-[11px] text-zinc-400 text-center">
+          Geser foto dengan 1 jari/mouse • Cubit (pinch) 2 jari atau scroll untuk zoom
+        </p>
+
+        <div id="opaqueWarning" class="hidden p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+          Frame PNG kustom yang diunggah tampak tidak memiliki area transparan, sehingga foto di belakangnya bisa tertutup penuh. Pastikan bagian tengah frame sudah dilubangi (PNG transparan).
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <button id="downloadBtn" type="button" class="flex-1 min-w-[160px] py-3 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition">
+            Unduh Twibbon HD
+          </button>
+          <button id="resetPosBtn" type="button" class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 text-xs sm:text-sm font-medium transition">
+            Reset Posisi
+          </button>
+        </div>
+
+        <p id="statusMsg" class="hidden text-xs text-emerald-300 text-center"></p>
+      </section>
+
+      <!-- Kontrol & Upload -->
+      <section class="lg:col-span-5 space-y-4">
+        <!-- Upload -->
+        <div class="p-5 bg-zinc-900/80 border border-zinc-800 rounded-2xl space-y-4">
+          <h2 class="text-sm font-semibold text-white">1. Pilih Foto &amp; Frame</h2>
+
+          <div class="space-y-2">
+            <label for="photoInput" class="block text-xs text-zinc-300 font-medium">Foto Pribadi (JPG / PNG / WebP)</label>
+            <label class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-950/70 hover:bg-zinc-900 border border-dashed border-zinc-700 hover:border-sky-500 cursor-pointer transition">
+              <span id="photoName" class="text-xs text-zinc-300 truncate">Pilih foto dari perangkat...</span>
+              <span class="text-xs font-medium text-sky-400 shrink-0">Unggah</span>
+              <input id="photoInput" type="file" accept="image/*" class="sr-only" />
+            </label>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="frameInput" class="block text-xs text-zinc-300 font-medium">Frame / Twibbon Kustom (PNG Transparan)</label>
+              <button id="clearFrameBtn" type="button" class="hidden text-[11px] text-rose-400 hover:text-rose-300 transition">Hapus</button>
+            </div>
+            <label class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-950/70 hover:bg-zinc-900 border border-dashed border-zinc-700 hover:border-sky-500 cursor-pointer transition">
+              <span id="frameName" class="text-xs text-zinc-300 truncate">Pilih file PNG transparan...</span>
+              <span class="text-xs font-medium text-sky-400 shrink-0">Unggah</span>
+              <input id="frameInput" type="file" accept="image/png,image/webp" class="sr-only" />
+            </label>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-zinc-800">
+            <label for="presetSelect" class="block text-xs text-zinc-300 font-medium">Atau Pakai Template Bawaan</label>
+            <select id="presetSelect" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500 transition">
+              <option value="modern-sky" selected>Bingkai Biru Nusa (Bawaan)</option>
+              <option value="circle-clean">Lingkaran Minimalis</option>
+              <option value="corner-formal">Bingkai Acara Formal</option>
+              <option value="none">Tanpa Frame (Crop Polos)</option>
+              <option value="custom" disabled>Frame PNG Kustom</option>
+            </select>
+          </div>
+
+          <div id="presetTextFields" class="grid grid-cols-1 gap-2.5">
+            <div>
+              <label for="presetTitle" class="block text-[11px] text-zinc-400 mb-1">Judul pada Template (opsional)</label>
+              <input id="presetTitle" type="text" maxlength="40" value="SIAP BERKONTRIBUSI" placeholder="Contoh: DIRGAHAYU RI KE-81"
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-500 transition" />
+            </div>
+            <div>
+              <label for="presetSub" class="block text-[11px] text-zinc-400 mb-1">Subjudul / Tagar (opsional)</label>
+              <input id="presetSub" type="text" maxlength="50" value="#NusaTools2026" placeholder="Contoh: #AcaraKita2026"
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-500 transition" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Penyesuaian Foto -->
+        <div class="p-5 bg-zinc-900/80 border border-zinc-800 rounded-2xl space-y-4">
+          <h2 class="text-sm font-semibold text-white">2. Atur Foto &amp; Warna</h2>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="zoomRange" class="text-zinc-300">Zoom / Skala</label>
+              <span id="zoomVal" class="font-mono text-zinc-400">100%</span>
+            </div>
+            <input id="zoomRange" type="range" min="20" max="400" value="100" class="w-full accent-sky-500" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="rotRange" class="text-zinc-300">Putar / Rotasi</label>
+              <span id="rotVal" class="font-mono text-zinc-400">0°</span>
+            </div>
+            <input id="rotRange" type="range" min="-180" max="180" value="0" class="w-full accent-sky-500" />
+            <div class="grid grid-cols-3 gap-2 mt-2 text-xs">
+              <button id="rotLeftBtn" type="button" class="py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 transition">-90°</button>
+              <button id="rotRightBtn" type="button" class="py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 transition">+90°</button>
+              <button id="flipBtn" type="button" class="py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 transition">Balik ↔</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1 border-t border-zinc-800">
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <label for="brightRange" class="text-zinc-300">Kecerahan</label>
+                <span id="brightVal" class="font-mono text-zinc-400">100%</span>
+              </div>
+              <input id="brightRange" type="range" min="50" max="160" value="100" class="w-full accent-sky-500" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <label for="contrastRange" class="text-zinc-300">Kontras</label>
+                <span id="contrastVal" class="font-mono text-zinc-400">100%</span>
+              </div>
+              <input id="contrastRange" type="range" min="50" max="160" value="100" class="w-full accent-sky-500" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Format Ekspor -->
+        <div class="p-5 bg-zinc-900/80 border border-zinc-800 rounded-2xl space-y-3.5">
+          <h2 class="text-sm font-semibold text-white">3. Ukuran &amp; Format Unduhan</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="ratioSelect" class="block text-[11px] text-zinc-400 mb-1">Rasio Kanvas</label>
+              <select id="ratioSelect" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500 transition">
+                <option value="1080x1080" selected>1:1 Persegi (1080×1080)</option>
+                <option value="1080x1350">4:5 Portrait (1080×1350)</option>
+                <option value="1080x1920">9:16 Story (1080×1920)</option>
+                <option value="frame" disabled>Ikuti Ukuran Frame</option>
+              </select>
+            </div>
+            <div>
+              <label for="formatSelect" class="block text-[11px] text-zinc-400 mb-1">Format File</label>
+              <select id="formatSelect" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500 transition">
+                <option value="png" selected>PNG (Tajam / Transparan)</option>
+                <option value="jpeg">JPG (Ukuran Kecil)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="mt-10 bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-300 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-white">Pemrosesan 100% Lokal di Perangkat</h2>
+      <p class="text-zinc-400">
+        Foto pribadi dan file frame Anda diproses langsung di memori peramban menggunakan HTML5 Canvas. Tidak ada berkas gambar yang diunggah ke server mana pun, dan hasil unduhan bebas watermark.
+      </p>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-800/80 py-8 text-center text-xs text-zinc-300">
+    <div class="max-w-5xl mx-auto px-4 space-y-3">
+      <div class="flex flex-wrap justify-center gap-6">
+        <a href="/about" class="hover:text-white transition">Tentang Kami</a>
+        <a href="/privacy" class="hover:text-white transition">Kebijakan Privasi</a>
+        <a href="/terms" class="hover:text-white transition">Ketentuan Layanan</a>
+        <a href="/contact" class="hover:text-white transition">Kontak</a>
+      </div>
+      <p class="text-zinc-400">© 2026 NusaTools. Hak Cipta Dilindungi Undang-Undang.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("twibbonCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const photoInput = document.getElementById("photoInput");
+      const frameInput = document.getElementById("frameInput");
+      const photoName = document.getElementById("photoName");
+      const frameName = document.getElementById("frameName");
+      const clearFrameBtn = document.getElementById("clearFrameBtn");
+      const presetSelect = document.getElementById("presetSelect");
+      const presetTextFields = document.getElementById("presetTextFields");
+      const presetTitle = document.getElementById("presetTitle");
+      const presetSub = document.getElementById("presetSub");
+      const ratioSelect = document.getElementById("ratioSelect");
+      const formatSelect = document.getElementById("formatSelect");
+      const dimBadge = document.getElementById("dimBadge");
+      const opaqueWarning = document.getElementById("opaqueWarning");
+
+      const zoomRange = document.getElementById("zoomRange");
+      const zoomVal = document.getElementById("zoomVal");
+      const rotRange = document.getElementById("rotRange");
+      const rotVal = document.getElementById("rotVal");
+      const brightRange = document.getElementById("brightRange");
+      const brightVal = document.getElementById("brightVal");
+      const contrastRange = document.getElementById("contrastRange");
+      const contrastVal = document.getElementById("contrastVal");
+      const rotLeftBtn = document.getElementById("rotLeftBtn");
+      const rotRightBtn = document.getElementById("rotRightBtn");
+      const flipBtn = document.getElementById("flipBtn");
+      const resetPosBtn = document.getElementById("resetPosBtn");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const statusMsg = document.getElementById("statusMsg");
+
+      let photoImg = null;
+      let photoUrl = null;
+      let frameImg = null;
+      let frameUrl = null;
+
+      let tx = 0;
+      let ty = 0;
+      let baseCoverScale = 1;
+      let zoomFactor = 1;
+      let rotation = 0;
+      let flipX = false;
+      let brightness = 100;
+      let contrast = 100;
+      let statusTimer = null;
+
+      const activePointers = new Map();
+      let lastPinchDist = null;
+      let lastPinchMid = null;
+
+      function wrapRotation(deg) {
+        return ((((deg + 180) % 360) + 360) % 360) - 180;
+      }
+
+      function showStatus(msg) {
+        statusMsg.textContent = msg;
+        statusMsg.classList.remove("hidden");
+        clearTimeout(statusTimer);
+        statusTimer = setTimeout(() => statusMsg.classList.add("hidden"), 2500);
+      }
+
+      function computeCanvasSize() {
+        const mode = ratioSelect.value;
+        let w = 1080;
+        let h = 1080;
+
+        if (mode === "frame" && frameImg) {
+          w = frameImg.naturalWidth;
+          h = frameImg.naturalHeight;
+          const maxSide = 2400;
+          if (Math.max(w, h) > maxSide) {
+            const k = maxSide / Math.max(w, h);
+            w = Math.round(w * k);
+            h = Math.round(h * k);
+          }
+        } else if (mode === "1080x1350") {
+          w = 1080; h = 1350;
+        } else if (mode === "1080x1920") {
+          w = 1080; h = 1920;
+        }
+
+        canvas.width = w;
+        canvas.height = h;
+        dimBadge.textContent = w + " × " + h + " px";
+
+        if (photoImg) {
+          baseCoverScale = Math.max(w / photoImg.naturalWidth, h / photoImg.naturalHeight);
+        }
+      }
+
+      function resetTransform() {
+        tx = 0;
+        ty = 0;
+        zoomFactor = 1;
+        rotation = 0;
+        flipX = false;
+        brightness = 100;
+        contrast = 100;
+        if (photoImg) {
+          baseCoverScale = Math.max(canvas.width / photoImg.naturalWidth, canvas.height / photoImg.naturalHeight);
+        }
+        syncSliders();
+        render();
+      }
+
+      function syncSliders() {
+        zoomRange.value = Math.round(zoomFactor * 100);
+        zoomVal.textContent = Math.round(zoomFactor * 100) + "%";
+        rotRange.value = rotation;
+        rotVal.textContent = rotation + "°";
+        brightRange.value = brightness;
+        brightVal.textContent = brightness + "%";
+        contrastRange.value = contrast;
+        contrastVal.textContent = contrast + "%";
+        flipBtn.className = flipX
+          ? "py-1.5 rounded-lg bg-sky-600/20 border border-sky-500 text-sky-300 transition"
+          : "py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 transition";
+      }
+
+      function checkFrameTransparency(img) {
+        try {
+          const sample = document.createElement("canvas");
+          sample.width = 64;
+          sample.height = 64;
+          const sctx = sample.getContext("2d");
+          sctx.drawImage(img, 0, 0, 64, 64);
+          const data = sctx.getImageData(0, 0, 64, 64).data;
+          let hasAlpha = false;
+          for (let i = 3; i < data.length; i += 4) {
+            if (data[i] < 245) {
+              hasAlpha = true;
+              break;
+            }
+          }
+          opaqueWarning.classList.toggle("hidden", hasAlpha);
+        } catch (_) {
+          opaqueWarning.classList.add("hidden");
+        }
+      }
+
+      function drawPlaceholderPhoto(w, h) {
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, "#0f172a");
+        grad.addColorStop(1, "#18181b");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.save();
+        ctx.fillStyle = "rgba(14, 165, 233, 0.14)";
+        ctx.beginPath();
+        ctx.arc(w / 2, h * 0.42, Math.min(w, h) * 0.24, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#a1a1aa";
+        ctx.textAlign = "center";
+        ctx.font = "600 " + Math.round(w * 0.036) + "px sans-serif";
+        ctx.fillText("Unggah Foto Anda", w / 2, h * 0.43);
+        ctx.fillStyle = "#71717a";
+        ctx.font = Math.round(w * 0.024) + "px sans-serif";
+        ctx.fillText("untuk melihat pratinjau langsung", w / 2, h * 0.475);
+        ctx.restore();
+      }
+
+      function drawPresetText(w, h, yCenter, titleColor, subColor) {
+        const title = presetTitle.value.trim();
+        const sub = presetSub.value.trim();
+        if (!title && !sub) return;
+        ctx.save();
+        ctx.textAlign = "center";
+        if (title) {
+          ctx.fillStyle = titleColor;
+          ctx.font = "800 " + Math.round(w * 0.046) + "px sans-serif";
+          ctx.fillText(title, w / 2, sub ? yCenter - w * 0.015 : yCenter + w * 0.015, w * 0.84);
+        }
+        if (sub) {
+          ctx.fillStyle = subColor;
+          ctx.font = "600 " + Math.round(w * 0.028) + "px sans-serif";
+          ctx.fillText(sub, w / 2, title ? yCenter + w * 0.03 : yCenter + w * 0.01, w * 0.84);
+        }
+        ctx.restore();
+      }
+
+      function drawPresetFrame(preset, w, h) {
+        if (preset === "none") return;
+
+        if (preset === "modern-sky") {
+          const pad = Math.round(Math.min(w, h) * 0.035);
+          ctx.save();
+          ctx.strokeStyle = "#0ea5e9";
+          ctx.lineWidth = Math.round(Math.min(w, h) * 0.028);
+          ctx.strokeRect(pad / 2, pad / 2, w - pad, h - pad);
+
+          ctx.fillStyle = "#0284c7";
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(w * 0.28, 0);
+          ctx.lineTo(0, w * 0.28);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath();
+          ctx.moveTo(w, 0);
+          ctx.lineTo(w * 0.82, 0);
+          ctx.lineTo(w, w * 0.18);
+          ctx.closePath();
+          ctx.fill();
+
+          const barH = Math.round(h * 0.17);
+          const barGrad = ctx.createLinearGradient(0, h - barH, w, h);
+          barGrad.addColorStop(0, "rgba(9, 9, 11, 0.94)");
+          barGrad.addColorStop(1, "rgba(2, 132, 199, 0.92)");
+          ctx.fillStyle = barGrad;
+          ctx.fillRect(0, h - barH, w, barH);
+
+          ctx.fillStyle = "#38bdf8";
+          ctx.fillRect(0, h - barH, w, Math.max(4, Math.round(h * 0.006)));
+
+          drawPresetText(w, h, h - barH / 2, "#ffffff", "#bae6fd");
+          ctx.restore();
+        } else if (preset === "circle-clean") {
+          const cx = w / 2;
+          const cy = h * 0.455;
+          const r = Math.min(w, h) * 0.39;
+          ctx.save();
+          ctx.fillStyle = "#09090b";
+          ctx.beginPath();
+          ctx.rect(0, 0, w, h);
+          ctx.arc(cx, cy, r, 0, Math.PI * 2, true);
+          ctx.fill("evenodd");
+
+          ctx.strokeStyle = "#0ea5e9";
+          ctx.lineWidth = Math.max(8, Math.round(Math.min(w, h) * 0.016));
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+          ctx.lineWidth = Math.max(3, Math.round(Math.min(w, h) * 0.005));
+          ctx.beginPath();
+          ctx.arc(cx, cy, r + Math.min(w, h) * 0.025, 0, Math.PI * 2);
+          ctx.stroke();
+
+          drawPresetText(w, h, h * 0.9, "#ffffff", "#38bdf8");
+          ctx.restore();
+        } else if (preset === "corner-formal") {
+          const b = Math.round(Math.min(w, h) * 0.045);
+          const barH = Math.round(h * 0.145);
+          ctx.save();
+          ctx.strokeStyle = "#27272a";
+          ctx.lineWidth = b * 2;
+          ctx.strokeRect(0, 0, w, h);
+
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = Math.max(4, Math.round(Math.min(w, h) * 0.006));
+          ctx.strokeRect(b, b, w - b * 2, h - b * 2);
+
+          ctx.fillStyle = "#09090b";
+          ctx.fillRect(b, h - b - barH, w - b * 2, barH);
+          ctx.fillStyle = "#0ea5e9";
+          ctx.fillRect(b, h - b - barH, w - b * 2, Math.max(4, Math.round(h * 0.005)));
+
+          drawPresetText(w, h, h - b - barH / 2, "#ffffff", "#7dd3fc");
+          ctx.restore();
+        }
+      }
+
+      function render(forExportFormat) {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        if (forExportFormat === "jpeg") {
+          ctx.fillStyle = "#09090b";
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        if (photoImg) {
+          ctx.save();
+          ctx.translate(w / 2 + tx, h / 2 + ty);
+          ctx.rotate((rotation * Math.PI) / 180);
+          ctx.scale(flipX ? -1 : 1, 1);
+          const s = baseCoverScale * zoomFactor;
+          ctx.filter = "brightness(" + brightness + "%) contrast(" + contrast + "%)";
+          ctx.drawImage(
+            photoImg,
+            (-photoImg.naturalWidth * s) / 2,
+            (-photoImg.naturalHeight * s) / 2,
+            photoImg.naturalWidth * s,
+            photoImg.naturalHeight * s
+          );
+          ctx.restore();
+        } else {
+          drawPlaceholderPhoto(w, h);
+        }
+
+        const mode = presetSelect.value;
+        if (mode === "custom" && frameImg) {
+          ctx.drawImage(frameImg, 0, 0, w, h);
+        } else {
+          drawPresetFrame(mode, w, h);
+        }
+      }
+
+      function updatePresetControlsVisibility() {
+        const mode = presetSelect.value;
+        presetTextFields.classList.toggle("hidden", mode === "custom" || mode === "none");
+      }
+
+      photoInput.addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (photoUrl) URL.revokeObjectURL(photoUrl);
+        photoUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = function () {
+          photoImg = img;
+          photoName.textContent = file.name;
+          baseCoverScale = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+          resetTransform();
+          showStatus("Foto berhasil dimuat.");
+        };
+        img.onerror = function () {
+          showStatus("Gagal membaca file foto.");
+        };
+        img.src = photoUrl;
+      });
+
+      frameInput.addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (frameUrl) URL.revokeObjectURL(frameUrl);
+        frameUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = function () {
+          frameImg = img;
+          frameName.textContent = file.name;
+          clearFrameBtn.classList.remove("hidden");
+          const customOpt = presetSelect.querySelector('option[value="custom"]');
+          customOpt.disabled = false;
+          presetSelect.value = "custom";
+          const frameRatioOpt = ratioSelect.querySelector('option[value="frame"]');
+          frameRatioOpt.disabled = false;
+          ratioSelect.value = "frame";
+          checkFrameTransparency(img);
+          updatePresetControlsVisibility();
+          computeCanvasSize();
+          render();
+          showStatus("Frame kustom diterapkan.");
+        };
+        img.onerror = function () {
+          showStatus("Gagal membaca file frame PNG.");
+        };
+        img.src = frameUrl;
+      });
+
+      clearFrameBtn.addEventListener("click", function () {
+        if (frameUrl) URL.revokeObjectURL(frameUrl);
+        frameUrl = null;
+        frameImg = null;
+        frameInput.value = "";
+        frameName.textContent = "Pilih file PNG transparan...";
+        clearFrameBtn.classList.add("hidden");
+        opaqueWarning.classList.add("hidden");
+        presetSelect.querySelector('option[value="custom"]').disabled = true;
+        ratioSelect.querySelector('option[value="frame"]').disabled = true;
+        if (presetSelect.value === "custom") presetSelect.value = "modern-sky";
+        if (ratioSelect.value === "frame") ratioSelect.value = "1080x1080";
+        updatePresetControlsVisibility();
+        computeCanvasSize();
+        render();
+      });
+
+      presetSelect.addEventListener("change", function () {
+        if (presetSelect.value !== "custom") opaqueWarning.classList.add("hidden");
+        updatePresetControlsVisibility();
+        render();
+      });
+
+      presetTitle.addEventListener("input", () => render());
+      presetSub.addEventListener("input", () => render());
+
+      ratioSelect.addEventListener("change", function () {
+        computeCanvasSize();
+        render();
+      });
+
+      zoomRange.addEventListener("input", function () {
+        zoomFactor = Number(zoomRange.value) / 100;
+        zoomVal.textContent = zoomRange.value + "%";
+        render();
+      });
+
+      rotRange.addEventListener("input", function () {
+        rotation = Number(rotRange.value);
+        rotVal.textContent = rotation + "°";
+        render();
+      });
+
+      rotLeftBtn.addEventListener("click", function () {
+        rotation = wrapRotation(rotation - 90);
+        syncSliders();
+        render();
+      });
+
+      rotRightBtn.addEventListener("click", function () {
+        rotation = wrapRotation(rotation + 90);
+        syncSliders();
+        render();
+      });
+
+      flipBtn.addEventListener("click", function () {
+        flipX = !flipX;
+        syncSliders();
+        render();
+      });
+
+      brightRange.addEventListener("input", function () {
+        brightness = Number(brightRange.value);
+        brightVal.textContent = brightness + "%";
+        render();
+      });
+
+      contrastRange.addEventListener("input", function () {
+        contrast = Number(contrastRange.value);
+        contrastVal.textContent = contrast + "%";
+        render();
+      });
+
+      resetPosBtn.addEventListener("click", function () {
+        resetTransform();
+        showStatus("Posisi foto dikembalikan ke tengah.");
+      });
+
+      function getCanvasScaleRatio() {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          rx: rect.width ? canvas.width / rect.width : 1,
+          ry: rect.height ? canvas.height / rect.height : 1
+        };
+      }
+
+      canvas.addEventListener("pointerdown", function (e) {
+        if (!photoImg) return;
+        canvas.setPointerCapture(e.pointerId);
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          lastPinchMid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+        }
+      });
+
+      canvas.addEventListener("pointermove", function (e) {
+        if (!photoImg || !activePointers.has(e.pointerId)) return;
+        const prev = activePointers.get(e.pointerId);
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        const { rx, ry } = getCanvasScaleRatio();
+
+        if (activePointers.size === 1) {
+          tx += (e.clientX - prev.x) * rx;
+          ty += (e.clientY - prev.y) * ry;
+          render();
+        } else if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+          if (lastPinchDist && lastPinchDist > 10) {
+            zoomFactor = Math.min(4, Math.max(0.2, zoomFactor * (dist / lastPinchDist)));
+          }
+          if (lastPinchMid) {
+            tx += (mid.x - lastPinchMid.x) * rx;
+            ty += (mid.y - lastPinchMid.y) * ry;
+          }
+          lastPinchDist = dist;
+          lastPinchMid = mid;
+          syncSliders();
+          render();
+        }
+      });
+
+      function endPointer(e) {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) {
+          lastPinchDist = null;
+          lastPinchMid = null;
+        }
+      }
+      canvas.addEventListener("pointerup", endPointer);
+      canvas.addEventListener("pointercancel", endPointer);
+
+      canvas.addEventListener("wheel", function (e) {
+        if (!photoImg) return;
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.08 : 0.92;
+        zoomFactor = Math.min(4, Math.max(0.2, zoomFactor * factor));
+        syncSliders();
+        render();
+      }, { passive: false });
+
+      downloadBtn.addEventListener("click", function () {
+        const fmt = formatSelect.value;
+        const mime = fmt === "jpeg" ? "image/jpeg" : "image/png";
+        const ext = fmt === "jpeg" ? "jpg" : "png";
+        render(fmt);
+
+        const now = new Date();
+        const stamp = now.getFullYear() +
+          String(now.getMonth() + 1).padStart(2, "0") +
+          String(now.getDate()).padStart(2, "0") + "-" +
+          String(now.getHours()).padStart(2, "0") +
+          String(now.getMinutes()).padStart(2, "0");
+
+        if (canvas.toBlob) {
+          canvas.toBlob(function (blob) {
+            if (!blob) {
+              showStatus("Gagal memproses gambar.");
+              return;
+            }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "twibbon-nusatools-" + stamp + "." + ext;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            render();
+            showStatus("Twibbon HD (" + ext.toUpperCase() + ") berhasil diunduh.");
+          }, mime, fmt === "jpeg" ? 0.92 : undefined);
+        } else {
+          const url = canvas.toDataURL(mime, fmt === "jpeg" ? 0.92 : undefined);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "twibbon-nusatools-" + stamp + "." + ext;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          render();
+          showStatus("Twibbon HD berhasil diunduh.");
+        }
+      });
+
+      computeCanvasSize();
+      updatePresetControlsVisibility();
+      render();
+    })();
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Generator Twibbon &amp; Frame Foto Instan</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Generator Twibbon &amp; Frame Foto Instan</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Generator Twibbon &amp; Frame Foto Instan di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Generator Twibbon &amp; Frame Foto Instan gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

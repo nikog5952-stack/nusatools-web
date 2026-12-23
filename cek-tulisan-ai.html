@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cek Pola Tulisan AI & Saran Humanizer Bahasa Indonesia - NusaTools</title>
+  <meta name="description" content="Periksa apakah tulisan artikel atau tugas mengandung pola kalimat kaku khas AI dan dapatkan saran agar terdengar lebih natural seperti tulisan manusia." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/cek-tulisan-ai" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cek Pola Tulisan AI & Saran Humanizer Bahasa Indonesia - NusaTools",
+  "url": "https://nusatools-web.my.id/cek-tulisan-ai",
+  "description": "Periksa apakah tulisan artikel atau tugas mengandung pola kalimat kaku khas AI dan dapatkan saran agar terdengar lebih natural seperti tulisan manusia.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Cek Pola Tulisan AI &amp; Saran Humanizer Bahasa Indonesia - NusaTools" />
+  <meta property="og:description" content="Periksa apakah tulisan artikel atau tugas mengandung pola kalimat kaku khas AI dan dapatkan saran agar terdengar lebih natural seperti tulisan manusia." />
+  <meta property="og:url" content="https://nusatools-web.my.id/cek-tulisan-ai" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cek Pola Tulisan AI &amp; Saran Humanizer Bahasa Indonesia - NusaTools" />
+  <meta name="twitter:description" content="Periksa apakah tulisan artikel atau tugas mengandung pola kalimat kaku khas AI dan dapatkan saran agar terdengar lebih natural seperti tulisan manusia." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">AI Content Audit</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Cek Pola Tulisan AI & Saran Humanizer</h1>
+      <p class="text-zinc-400 text-sm mt-2">Tempelkan draf artikel atau tugas Anda untuk mendeteksi frasa klise dan mengukur variasi panjang kalimat.</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-4 text-sm">
+      <form id="aiForm" novalidate class="space-y-4">
+        <div>
+          <label for="aiTextInput" class="block text-xs font-medium text-zinc-300 mb-1.5">Draf Tulisan (Minimal 20 kata):</label>
+          <textarea id="aiTextInput" rows="7" placeholder="Tempelkan paragraf tulisan yang ingin diperiksa..." class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-white focus:outline-none focus:border-sky-500"></textarea>
+        </div>
+        <div id="aiError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl"></div>
+        <button type="submit" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-medium py-3 rounded-xl transition">Analisis Gaya Bahasa</button>
+      </form>
+
+      <div id="aiAuditResult" class="hidden space-y-4 pt-3 border-t border-zinc-800">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-zinc-950 p-4 rounded-xl border border-zinc-800">
+            <span class="text-xs text-zinc-400 block">Indeks Variasi Alami</span>
+            <strong id="humanScore" class="text-3xl font-bold text-sky-400">0%</strong>
+          </div>
+          <div class="bg-zinc-950 p-4 rounded-xl border border-zinc-800">
+            <span class="text-xs text-zinc-400 block">Frasa Klise Unik</span>
+            <strong id="clicheUnique" class="text-3xl font-bold text-amber-400">0</strong>
+            <span id="clicheTotal" class="text-[11px] text-zinc-400 block mt-0.5">0 kemunculan</span>
+          </div>
+          <div class="bg-zinc-950 p-4 rounded-xl border border-zinc-800">
+            <span class="text-xs text-zinc-400 block">Statistik Kalimat</span>
+            <strong id="sentCountAi" class="text-xl font-bold text-white">0 kalimat</strong>
+            <span id="avgLenAi" class="text-[11px] text-zinc-400 block mt-0.5">Rata-rata 0 kata</span>
+          </div>
+        </div>
+        <div id="aiFeedback" class="p-4 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-300 space-y-2 leading-relaxed"></div>
+        <p class="text-[11px] text-zinc-400 leading-relaxed">*Catatan: Analisis ini menggunakan aturan heuristik sederhana (daftar frasa klise & variasi panjang kalimat), <strong>bukan</strong> detektor AI forensik dan tidak membuktikan secara pasti apakah sebuah tulisan dibuat oleh AI atau manusia.</p>
+      </div>
+
+      <div class="ad-slot-container"></div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Cara Membuat Tulisan Terdengar Lebih Manusiawi</h2>
+      <p>Memadukan kalimat pendek dan panjang (<em>burstiness</em>) serta mengganti ungkapan klise yang terlalu kaku dengan contoh konkret membuat artikel terasa lebih natural dan enak dibaca.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    const CLICHES = [
+      "era digital", "terus berkembang", "penting untuk dicatat", "dalam kesimpulannya",
+      "secara keseluruhan", "tidak dapat dipungkiri", "memainkan peran penting",
+      "mengoptimalkan", "revolusioner", "menjelajahi", "lanskap", "holistik", "sinergi"
+    ];
+
+    const ABBR_PATTERN = /\b(?:s\.d|a\.n|u\.p|e\.g|i\.e|s\.pd|m\.pd|s\.kom|m\.kom|s\.h|s\.e|s\.t|dll|dsb|dkk|dst|tsb|hlm|hal|no|rp|dr|drs|dra|prof|ir|pt|cv|tbk|yth|bpk|sdr|sdri|jl|jln|kec|kab|prov|tgl|bln|thn|mis|cth|vol|ed|vs|etc|mr|mrs|ms|jr|sr)\./gi;
+    const WORD_CHAR_RE = /[\p{L}\p{N}]/u;
+    const HIGH_VARIANCE = 12;
+
+    function countWords(str) {
+      return str.split(/[\s/—–]+/).filter(tok => WORD_CHAR_RE.test(tok)).length;
+    }
+
+    function splitSentencesSafe(text) {
+      let dotToken = "__NTDOT__";
+      while (text.includes(dotToken)) dotToken = "_" + dotToken + "_";
+
+      const protectedText = text.replace(ABBR_PATTERN, function (m) {
+        return m.replace(/\./g, dotToken);
+      });
+
+      const dotTokenRe = new RegExp(dotToken.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+      return protectedText
+        .split(/[.!?]+["'”’\)\]]*(?:\s+|$)/)
+        .map(s => s.replace(dotTokenRe, ".").trim())
+        .filter(s => WORD_CHAR_RE.test(s));
+    }
+
+    function addFeedbackLine(parent, text, cls) {
+      const p = document.createElement("p");
+      if (cls) p.className = cls;
+      p.textContent = text;
+      parent.appendChild(p);
+    }
+
+    function checkAIPattern(event) {
+      if (event) event.preventDefault();
+      const errBox = document.getElementById("aiError");
+      const resBox = document.getElementById("aiAuditResult");
+      errBox.classList.add("hidden");
+
+      const text = document.getElementById("aiTextInput").value.trim();
+      const totalWords = countWords(text);
+      if (totalWords < 20) {
+        resBox.classList.add("hidden");
+        errBox.textContent = "Masukkan minimal 20 kata (terdeteksi " + totalWords + " kata) agar analisis lebih bermakna.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      const found = [];
+      let totalHits = 0;
+      CLICHES.forEach(function (phrase) {
+        const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const re = new RegExp("(?:^|[^\\p{L}\\p{N}])(" + escaped + ")(?=[^\\p{L}\\p{N}]|$)", "giu");
+        let count = 0;
+        while (re.exec(text) !== null) count++;
+        if (count > 0) {
+          found.push({ phrase: phrase, count: count });
+          totalHits += count;
+        }
+      });
+
+      const sentences = splitSentencesSafe(text);
+      const lengths = sentences.map(countWords);
+      const avg = lengths.reduce((a, b) => a + b, 0) / (lengths.length || 1);
+      const variance = lengths.length >= 2
+        ? lengths.reduce((a, b) => a + Math.pow(b - avg, 2), 0) / lengths.length
+        : 0;
+      const repeatPenalty = Math.min(15, Math.max(0, totalHits - found.length) * 3);
+
+      let score;
+      const hasGoodVariance = variance >= HIGH_VARIANCE;
+      if (sentences.length < 2) {
+        score = 70 - (found.length * 10) - repeatPenalty;
+      } else {
+        score = 80 - (found.length * 10) - repeatPenalty + (hasGoodVariance ? 12 : -10);
+      }
+      score = Math.max(10, Math.min(98, Math.round(score)));
+
+      document.getElementById("humanScore").textContent = score + "%";
+      document.getElementById("clicheUnique").textContent = String(found.length);
+      document.getElementById("clicheTotal").textContent = totalHits + " kemunculan";
+      document.getElementById("sentCountAi").textContent = sentences.length + " kalimat";
+      document.getElementById("avgLenAi").textContent = "Rata-rata " + Math.round(avg) + " kata";
+
+      const fb = document.getElementById("aiFeedback");
+      fb.textContent = "";
+      const heading = document.createElement("div");
+      heading.className = "font-semibold text-white";
+      heading.textContent = "Evaluasi Struktur & Gaya Bahasa (" + totalWords + " kata, " + sentences.length + " kalimat):";
+      fb.appendChild(heading);
+
+      if (found.length > 0) {
+        const listStr = found.map(f => f.phrase + (f.count > 1 ? " (" + f.count + "×)" : "")).join(", ");
+        addFeedbackLine(fb, "• Ditemukan frasa klise umum: " + listStr + ". Pertimbangkan menggantinya dengan ungkapan yang lebih spesifik.", "text-amber-300");
+      } else {
+        addFeedbackLine(fb, "• Tidak ditemukan frasa klise umum dari daftar evaluasi.", "text-emerald-400");
+      }
+
+      if (sentences.length < 2) {
+        addFeedbackLine(fb, "• Hanya terdeteksi 1 kalimat sehingga variasi ritme (burstiness) belum dapat diukur. Tambahkan pemisahan kalimat agar lebih mudah dibaca.", "text-amber-300");
+      } else if (hasGoodVariance) {
+        addFeedbackLine(fb, "• Variasi panjang kalimat cukup dinamis (rata-rata " + Math.round(avg) + " kata/kalimat, varians " + variance.toFixed(1) + ").", "text-zinc-300");
+      } else {
+        addFeedbackLine(fb, "• Panjang kalimat cenderung seragam (rata-rata " + Math.round(avg) + " kata/kalimat, varians " + variance.toFixed(1) + "). Selipkan kalimat pendek agar ritme baca lebih mengalir.", "text-zinc-300");
+      }
+
+      resBox.classList.remove("hidden");
+    }
+
+    document.getElementById("aiForm").addEventListener("submit", checkAIPattern);
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Cek Pola Tulisan AI & Saran Humanizer Bahasa Indonesia</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Cek Pola Tulisan AI & Saran Humanizer Bahasa Indonesia</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Cek Pola Tulisan AI & Saran Humanizer Bahasa Indonesia di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Cek Pola Tulisan AI & Saran Humanizer Bahasa Indonesia gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

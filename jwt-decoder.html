@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JWT Decoder & Debugger Online Gratis & Aman - NusaTools</title>
+  <meta name="description" content="Dekode dan periksa isi Header, Payload, serta status kedaluwarsa JSON Web Token (JWT) secara lokal di browser tanpa mengirim token ke server." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/jwt-decoder" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JWT Decoder & Debugger Online Gratis & Aman - NusaTools",
+  "url": "https://nusatools-web.my.id/jwt-decoder",
+  "description": "Dekode dan periksa isi Header, Payload, serta status kedaluwarsa JSON Web Token (JWT) secara lokal di browser tanpa mengirim token ke server.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="JWT Decoder &amp; Debugger Online Gratis &amp; Aman - NusaTools" />
+  <meta property="og:description" content="Dekode dan periksa isi Header, Payload, serta status kedaluwarsa JSON Web Token (JWT) secara lokal di browser tanpa mengirim token ke server." />
+  <meta property="og:url" content="https://nusatools-web.my.id/jwt-decoder" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JWT Decoder &amp; Debugger Online Gratis &amp; Aman - NusaTools" />
+  <meta name="twitter:description" content="Dekode dan periksa isi Header, Payload, serta status kedaluwarsa JSON Web Token (JWT) secara lokal di browser tanpa mengirim token ke server." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">Developer & Security</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">JWT (JSON Web Token) Decoder & Debugger</h1>
+      <p class="text-zinc-400 text-sm mt-2">Tempel token JWT (dengan atau tanpa awalan Bearer) untuk memeriksa isi Header dan Payload secara lokal.</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-4 text-sm">
+      <div>
+        <label for="jwtInput" class="block text-xs font-medium text-zinc-300 mb-1.5">Token JWT (Format: header.payload.signature):</label>
+        <textarea id="jwtInput" rows="4" spellcheck="false" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-sky-400 font-mono text-xs focus:outline-none focus:border-sky-500"></textarea>
+      </div>
+
+      <div id="jwtError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl"></div>
+      <div id="jwtSigWarn" class="hidden text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl leading-relaxed"></div>
+      <div id="jwtMetaInfo" class="hidden text-xs bg-zinc-950 border border-zinc-800 p-3.5 rounded-xl text-zinc-300 space-y-1.5"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <span class="text-xs font-semibold text-zinc-300 block mb-1.5">HEADER</span>
+          <pre id="jwtHeader" class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-xs text-zinc-300 overflow-x-auto min-h-[120px]">{}</pre>
+        </div>
+        <div>
+          <span class="text-xs font-semibold text-zinc-300 block mb-1.5">PAYLOAD</span>
+          <pre id="jwtPayload" class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-xs text-zinc-300 overflow-x-auto min-h-[120px]">{}</pre>
+        </div>
+      </div>
+
+      <div class="ad-slot-container"></div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Keamanan JWT Decoder Sisi Klien</h2>
+      <p>Memeriksa token JWT langsung di memori peramban memastikan kredensial sesi aplikasi Anda tidak dikirim ke server luar selama proses <em>debugging</em>. Alat ini hanya mendekode Base64URL tanpa memverifikasi tanda tangan kriptografis (<em>signature</em>), sehingga jangan pernah memercayai klaim token hanya dari hasil decode.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    const utf8Decoder = new TextDecoder("utf-8", { fatal: true });
+
+    function decodeBase64Url(segment, label) {
+      if (!segment || !/^[A-Za-z0-9\-_]+={0,2}$/.test(segment)) {
+        throw new Error(label + " bukan format Base64URL yang valid.");
+      }
+      const unpadded = segment.replace(/=+$/, "");
+      if (unpadded.length % 4 === 1) {
+        throw new Error("Panjang Base64URL pada " + label + " tidak valid.");
+      }
+      let b64 = unpadded.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+
+      let binary;
+      try {
+        binary = atob(b64);
+      } catch (e) {
+        throw new Error("Gagal mendekode Base64URL pada " + label + ".");
+      }
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      try {
+        return utf8Decoder.decode(bytes);
+      } catch (e) {
+        throw new Error("Isi " + label + " bukan teks UTF-8 yang valid.");
+      }
+    }
+
+    function parseJsonObject(str, label) {
+      let obj;
+      try {
+        obj = JSON.parse(str);
+      } catch (e) {
+        throw new Error(label + " bukan JSON yang valid.");
+      }
+      if (obj === null || typeof obj !== "object" || Array.isArray(obj)) {
+        throw new Error(label + " JWT harus berupa objek JSON ({...}).");
+      }
+      return obj;
+    }
+
+    function formatLocalTime(unixSec) {
+      const d = new Date(unixSec * 1000);
+      if (!Number.isFinite(d.getTime())) return null;
+      return d;
+    }
+
+    function addMetaRow(parent, label, text, cls) {
+      const row = document.createElement("div");
+      const key = document.createElement("span");
+      key.className = "text-zinc-400";
+      key.textContent = label + ": ";
+      const val = document.createElement("strong");
+      val.className = cls;
+      val.textContent = text;
+      row.append(key, val);
+      parent.appendChild(row);
+    }
+
+    function decodeJWT() {
+      const raw = document.getElementById("jwtInput").value.trim().replace(/^Bearer\s+/i, "").trim();
+      const err = document.getElementById("jwtError");
+      const sigWarn = document.getElementById("jwtSigWarn");
+      const metaBox = document.getElementById("jwtMetaInfo");
+      const h = document.getElementById("jwtHeader");
+      const p = document.getElementById("jwtPayload");
+
+      h.textContent = "{}";
+      p.textContent = "{}";
+      err.classList.add("hidden");
+      sigWarn.classList.add("hidden");
+      metaBox.classList.add("hidden");
+      metaBox.textContent = "";
+
+      if (!raw) return;
+
+      try {
+        if (/\s/.test(raw)) {
+          throw new Error("Token mengandung spasi atau baris baru di tengah string.");
+        }
+        const parts = raw.split(".");
+        if (parts.length === 5) {
+          throw new Error("Token memiliki 5 bagian (kemungkinan JWE terenkripsi). Alat ini hanya mendukung JWS/JWT 3 bagian.");
+        }
+        if (parts.length !== 3) {
+          throw new Error("Token JWT harus terdiri dari 3 bagian yang dipisahkan tanda titik (header.payload.signature).");
+        }
+
+        const headerObj = parseJsonObject(decodeBase64Url(parts[0], "Header"), "Header");
+        const payloadObj = parseJsonObject(decodeBase64Url(parts[1], "Payload"), "Payload");
+
+        h.textContent = JSON.stringify(headerObj, null, 2);
+        p.textContent = JSON.stringify(payloadObj, null, 2);
+
+        const warnings = ["Tanda tangan (signature) tidak diverifikasi oleh alat ini."];
+        const algVal = typeof headerObj.alg === "string" ? headerObj.alg.trim().toLowerCase() : "";
+        if (!algVal || algVal === "none") {
+          warnings.push("Peringatan: algoritma header kosong atau bernilai 'none' (token tidak bertanda tangan).");
+        }
+        if (!parts[2]) {
+          warnings.push("Peringatan: bagian signature pada token ini kosong.");
+        }
+        sigWarn.textContent = warnings.join(" ");
+        sigWarn.classList.remove("hidden");
+
+        const dateFmt = new Intl.DateTimeFormat("id-ID", {
+          dateStyle: "medium",
+          timeStyle: "medium",
+          timeZoneName: "short"
+        });
+        const nowMs = Date.now();
+        let hasMeta = false;
+
+        if (typeof payloadObj.iat === "number" && Number.isFinite(payloadObj.iat)) {
+          const iatDate = formatLocalTime(payloadObj.iat);
+          addMetaRow(metaBox, "Dibuat (iat)", iatDate ? dateFmt.format(iatDate) : "Di luar rentang tanggal valid", "text-zinc-200");
+          hasMeta = true;
+        }
+
+        let isNotYetValid = false;
+        if (typeof payloadObj.nbf === "number" && Number.isFinite(payloadObj.nbf)) {
+          const nbfDate = formatLocalTime(payloadObj.nbf);
+          if (!nbfDate) {
+            addMetaRow(metaBox, "Mulai Berlaku (nbf)", "Di luar rentang tanggal valid", "text-amber-400");
+          } else {
+            isNotYetValid = nowMs < nbfDate.getTime();
+            addMetaRow(
+              metaBox,
+              "Mulai Berlaku (nbf)",
+              dateFmt.format(nbfDate) + (isNotYetValid ? " (Belum Aktif)" : " (Sudah Berlaku)"),
+              isNotYetValid ? "text-amber-400" : "text-zinc-200"
+            );
+          }
+          hasMeta = true;
+        }
+
+        if (typeof payloadObj.exp === "number" && Number.isFinite(payloadObj.exp)) {
+          const expDate = formatLocalTime(payloadObj.exp);
+          if (!expDate) {
+            addMetaRow(metaBox, "Masa Berlaku (exp)", "Di luar rentang tanggal valid", "text-amber-400");
+          } else {
+            const isExpired = nowMs >= expDate.getTime();
+            let statusLabel = " (Dalam Masa Aktif)";
+            let cls = "text-emerald-400";
+            if (isExpired) { statusLabel = " (Sudah Kedaluwarsa)"; cls = "text-rose-400"; }
+            else if (isNotYetValid) { statusLabel = " (Belum Aktif karena nbf)"; cls = "text-amber-400"; }
+            addMetaRow(metaBox, "Masa Berlaku (exp)", dateFmt.format(expDate) + statusLabel, cls);
+          }
+          hasMeta = true;
+        }
+
+        if (hasMeta) metaBox.classList.remove("hidden");
+      } catch (e) {
+        h.textContent = "{}";
+        p.textContent = "{}";
+        err.textContent = "Gagal membaca token: " + e.message;
+        err.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("jwtInput").addEventListener("input", decodeJWT);
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — JWT Decoder & Debugger Online Gratis & Aman</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>JWT Decoder & Debugger Online Gratis & Aman</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah JWT Decoder & Debugger Online Gratis & Aman di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, JWT Decoder & Debugger Online Gratis & Aman gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

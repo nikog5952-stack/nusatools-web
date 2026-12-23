@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cek WHOIS & Usia Domain Online Gratis (.id & Global) - NusaTools</title>
+  <meta name="description" content="Periksa informasi WHOIS, usia domain, masa berlaku, registrar, dan nameserver domain Indonesia (.id, .my.id, .co.id) maupun global via RDAP resmi." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/whois-checker" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cek WHOIS & Usia Domain Online Gratis (.id & Global) - NusaTools",
+  "url": "https://nusatools-web.my.id/whois-checker",
+  "description": "Periksa informasi WHOIS, usia domain, masa berlaku, registrar, dan nameserver domain Indonesia (.id, .my.id, .co.id) maupun global via RDAP resmi.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Cek WHOIS &amp; Usia Domain Online Gratis (.id &amp; Global) - NusaTools" />
+  <meta property="og:description" content="Periksa informasi WHOIS, usia domain, masa berlaku, registrar, dan nameserver domain Indonesia (.id, .my.id, .co.id) maupun global via RDAP resmi." />
+  <meta property="og:url" content="https://nusatools-web.my.id/whois-checker" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cek WHOIS &amp; Usia Domain Online Gratis (.id &amp; Global) - NusaTools" />
+  <meta name="twitter:description" content="Periksa informasi WHOIS, usia domain, masa berlaku, registrar, dan nameserver domain Indonesia (.id, .my.id, .co.id) maupun global via RDAP resmi." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white flex items-center gap-2 hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">Domain Intelligence</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Domain WHOIS & Age Checker</h1>
+      <p class="text-zinc-400 text-sm mt-2">Cek usia domain, tanggal pendaftaran, sisa masa aktif, registrar, dan nameserver domain Indonesia (.id / .my.id) maupun global.</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-5 text-sm">
+      <form id="whoisForm" novalidate class="flex flex-col sm:flex-row gap-3">
+        <label for="whoisDomain" class="sr-only">Nama Domain</label>
+        <input type="text" id="whoisDomain" autocomplete="off" autocapitalize="none" spellcheck="false"
+          placeholder="Contoh: google.com atau pandi.id"
+          class="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-sky-500 transition" />
+        <button type="submit" id="btnWhois" class="bg-sky-600 hover:bg-sky-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-medium px-6 py-3 rounded-xl transition">Cek WHOIS</button>
+      </form>
+
+      <div id="whoisNotice" class="hidden text-xs text-sky-300 bg-sky-500/10 border border-sky-500/30 p-3 rounded-xl"></div>
+      <div id="whoisError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3.5 rounded-xl leading-relaxed"></div>
+
+      <div class="ad-slot-container"></div>
+
+      <div id="whoisResult" class="hidden space-y-4 pt-3 border-t border-zinc-800">
+        <div id="whoisCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+        <div class="space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-medium text-zinc-400">Ringkasan Data RDAP</span>
+            <button type="button" id="copyWhoisBtn" class="text-xs px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition">Salin Ringkasan</button>
+          </div>
+          <pre id="whoisRaw" class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-xs text-zinc-300 overflow-x-auto leading-relaxed"></pre>
+        </div>
+      </div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Fungsi Pengecekan Data WHOIS / RDAP Domain</h2>
+      <p>Protokol RDAP resmi (pengganti WHOIS klasik) membantu pemilik situs maupun peneliti keamanan memverifikasi tanggal registrasi, usia domain, masa aktif, registrar, serta status kunci keamanan transfer domain dalam format JSON terstruktur.</p>
+      <p class="text-xs text-zinc-500">Catatan: Sebagian ekstensi negara (ccTLD) belum mendukung RDAP atau membatasi permintaan lintas-origin (CORS) dari peramban. Pastikan memasukkan domain utama, bukan subdomain.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    let activeController = null;
+    let requestSeq = 0;
+
+    function normalizeDomain(raw) {
+      let input = (raw || "").trim().toLowerCase();
+      if (!input) return { error: "Masukkan nama domain terlebih dahulu." };
+      if (/\s/.test(input)) return { error: "Nama domain tidak boleh mengandung spasi." };
+
+      let parsedHost = "";
+      try {
+        const candidate = input.includes("://") ? input : "https://" + input;
+        parsedHost = new URL(candidate).hostname.toLowerCase();
+      } catch (e) {
+        return { error: "Format domain tidak valid. Contoh yang benar: google.com atau pandi.id." };
+      }
+
+      parsedHost = parsedHost.replace(/\.+$/, "");
+      if (parsedHost.startsWith("[") || /^\d{1,3}(\.\d{1,3}){3}$/.test(parsedHost)) {
+        return { error: "Alat ini khusus untuk mengecek nama domain, bukan alamat IP." };
+      }
+
+      let notice = "";
+      if (parsedHost.startsWith("www.") && parsedHost.split(".").length >= 3) {
+        const stripped = parsedHost.slice(4);
+        notice = "Awalan www. dibersihkan otomatis. Mengecek domain: " + stripped;
+        parsedHost = stripped;
+      }
+
+      const labels = parsedHost.split(".");
+      if (labels.length < 2) {
+        return { error: "Masukkan nama domain lengkap beserta ekstensinya (contoh: domain.id atau domain.com)." };
+      }
+      const labelOk = labels.every(lbl => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(lbl));
+      const tld = labels[labels.length - 1];
+      const tldOk = /^(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})$/.test(tld);
+      if (!labelOk || !tldOk || parsedHost.length > 253) {
+        return { error: "Format nama domain tidak valid. Periksa kembali tanda hubung, titik, atau ekstensi domain." };
+      }
+
+      return { domain: parsedHost, notice: notice };
+    }
+
+    function parseValidDate(str) {
+      if (typeof str !== "string" || !str.trim()) return null;
+      const d = new Date(str);
+      return Number.isFinite(d.getTime()) ? d : null;
+    }
+
+    function formatUtcDate(d) {
+      if (!d) return "Tidak tersedia";
+      return d.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC"
+      });
+    }
+
+    function calcAgeText(startDate, now) {
+      if (!startDate) return "Tidak tersedia";
+      if (startDate.getTime() > now.getTime()) return "Belum aktif";
+      let years = now.getUTCFullYear() - startDate.getUTCFullYear();
+      let months = now.getUTCMonth() - startDate.getUTCMonth();
+      let days = now.getUTCDate() - startDate.getUTCDate();
+      if (days < 0) {
+        months -= 1;
+        const daysInPrev = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0)).getUTCDate();
+        days = now.getUTCDate() + Math.max(0, daysInPrev - startDate.getUTCDate());
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+      const parts = [];
+      if (years > 0) parts.push(years + " thn");
+      if (months > 0) parts.push(months + " bln");
+      if (parts.length === 0 || (years === 0 && days > 0)) parts.push(days + " hr");
+      return parts.join(" ");
+    }
+
+    function calcExpiryStatus(expDate, now) {
+      if (!expDate) return { text: "Tidak tersedia", cls: "text-zinc-300" };
+      const nowDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+      const expDay = Date.UTC(expDate.getUTCFullYear(), expDate.getUTCMonth(), expDate.getUTCDate());
+      const diff = Math.round((expDay - nowDay) / 86400000);
+      if (diff > 30) return { text: diff.toLocaleString("id-ID") + " hari lagi", cls: "text-emerald-400" };
+      if (diff > 0) return { text: diff.toLocaleString("id-ID") + " hari lagi", cls: "text-amber-400" };
+      if (diff === 0) return { text: "Habis hari ini", cls: "text-amber-400" };
+      return { text: "Lewat " + Math.abs(diff).toLocaleString("id-ID") + " hari", cls: "text-rose-400" };
+    }
+
+    function findRegistrarName(entities) {
+      if (!Array.isArray(entities)) return "Tidak tersedia";
+      const reg = entities.find(e => e && Array.isArray(e.roles) && e.roles.includes("registrar"));
+      if (!reg) return "Tidak tersedia";
+      if (Array.isArray(reg.vcardArray) && Array.isArray(reg.vcardArray[1])) {
+        const fn = reg.vcardArray[1].find(item => Array.isArray(item) && item[0] === "fn");
+        if (fn && typeof fn[3] === "string" && fn[3].trim()) return fn[3].trim();
+      }
+      if (typeof reg.handle === "string" && reg.handle.trim()) return reg.handle.trim();
+      return "Tidak tersedia";
+    }
+
+    function addInfoCard(parent, label, value, valueClass) {
+      const box = document.createElement("div");
+      box.className = "bg-zinc-950 p-3.5 rounded-xl border border-zinc-800 min-w-0";
+      const lbl = document.createElement("span");
+      lbl.className = "text-zinc-400 block mb-1";
+      lbl.textContent = label;
+      const val = document.createElement("strong");
+      val.className = "text-sm font-semibold break-words " + valueClass;
+      val.textContent = value;
+      box.append(lbl, val);
+      parent.appendChild(box);
+    }
+
+    function showError(msg) {
+      const errBox = document.getElementById("whoisError");
+      errBox.textContent = msg;
+      errBox.classList.remove("hidden");
+    }
+
+    function clearOutputs() {
+      document.getElementById("whoisError").classList.add("hidden");
+      document.getElementById("whoisNotice").classList.add("hidden");
+      document.getElementById("whoisResult").classList.add("hidden");
+      document.getElementById("whoisCards").textContent = "";
+      document.getElementById("whoisRaw").textContent = "";
+    }
+
+    async function checkWhois(event) {
+      if (event) event.preventDefault();
+      clearOutputs();
+
+      const checked = normalizeDomain(document.getElementById("whoisDomain").value);
+      if (checked.error) {
+        showError(checked.error);
+        return;
+      }
+
+      const domain = checked.domain;
+      if (checked.notice) {
+        const nBox = document.getElementById("whoisNotice");
+        nBox.textContent = checked.notice;
+        nBox.classList.remove("hidden");
+      }
+
+      if (activeController) activeController.abort();
+      const controller = new AbortController();
+      activeController = controller;
+      const mySeq = ++requestSeq;
+
+      let timedOut = false;
+      const timer = setTimeout(function() {
+        timedOut = true;
+        controller.abort();
+      }, 12000);
+
+      const btn = document.getElementById("btnWhois");
+      btn.textContent = "Memeriksa...";
+      btn.disabled = true;
+
+      const isIdDomain = domain.endsWith(".id");
+      const rdapUrl = isIdDomain
+        ? "https://rdap.pandi.id/rdap/domain/" + encodeURIComponent(domain)
+        : "https://rdap.org/domain/" + encodeURIComponent(domain);
+
+      try {
+        const res = await fetch(rdapUrl, {
+          signal: controller.signal,
+          headers: { Accept: "application/rdap+json, application/json" }
+        });
+
+        if (mySeq !== requestSeq) return;
+
+        if (!res.ok) {
+          if (res.status === 404) {
+            const labelCount = domain.split(".").length;
+            const hint = labelCount >= 3
+              ? " Jika Anda memasukkan subdomain, coba cek domain utamanya."
+              : "";
+            throw new Error("Data RDAP tidak ditemukan (HTTP 404). Domain mungkin belum terdaftar atau ekstensi domain belum didukung layanan RDAP." + hint);
+          }
+          if (res.status === 429) {
+            throw new Error("Terlalu banyak permintaan ke server RDAP (HTTP 429). Tunggu beberapa saat lalu coba lagi.");
+          }
+          throw new Error("Server RDAP mengembalikan gangguan (HTTP " + res.status + "). Silakan coba beberapa saat lagi.");
+        }
+
+        const data = await res.json();
+        if (mySeq !== requestSeq) return;
+
+        const events = Array.isArray(data.events) ? data.events : [];
+        const findEventDate = action => {
+          const ev = events.find(e => e && e.eventAction === action);
+          return ev ? parseValidDate(ev.eventDate) : null;
+        };
+
+        const now = new Date();
+        const regDate = findEventDate("registration");
+        const expDate = findEventDate("expiration");
+        const updDate = findEventDate("last changed") || findEventDate("last update of RDAP database");
+        const expStatus = calcExpiryStatus(expDate, now);
+        const registrar = findRegistrarName(data.entities);
+        const displayName = typeof data.ldhName === "string" && data.ldhName.trim() ? data.ldhName.trim() : domain;
+        const statuses = Array.isArray(data.status) ? data.status.filter(s => typeof s === "string" && s.trim()) : [];
+        const nameservers = Array.isArray(data.nameservers)
+          ? data.nameservers.map(ns => ns && (ns.ldhName || ns.unicodeName)).filter(s => typeof s === "string" && s.trim())
+          : [];
+        const dnssec = data.secureDNS && typeof data.secureDNS.delegationSigned === "boolean"
+          ? (data.secureDNS.delegationSigned ? "Aktif (Signed)" : "Tidak Aktif (Unsigned)")
+          : "Tidak tersedia";
+
+        const cards = document.getElementById("whoisCards");
+        addInfoCard(cards, "Nama Domain", displayName, "text-white");
+        addInfoCard(cards, "Usia Domain", calcAgeText(regDate, now), "text-sky-400");
+        addInfoCard(cards, "Sisa Masa Aktif", expStatus.text, expStatus.cls);
+        addInfoCard(cards, "Tanggal Terdaftar (UTC)", formatUtcDate(regDate), "text-zinc-200");
+        addInfoCard(cards, "Masa Berlaku Habis (UTC)", formatUtcDate(expDate), "text-zinc-200");
+        addInfoCard(cards, "Registrar", registrar, "text-zinc-200");
+
+        const rawLines = [
+          "Domain      : " + displayName,
+          "Sumber RDAP : " + (isIdDomain ? "PANDI RDAP (Indonesia)" : "Global RDAP (rdap.org)"),
+          "Registrar   : " + registrar,
+          "Terdaftar   : " + formatUtcDate(regDate) + (regDate ? " (" + regDate.toISOString() + ")" : ""),
+          "Kedaluwarsa : " + formatUtcDate(expDate) + (expDate ? " (" + expDate.toISOString() + ")" : ""),
+          "Diperbarui  : " + formatUtcDate(updDate),
+          "DNSSEC      : " + dnssec,
+          "Status      : " + (statuses.length ? statuses.join(", ") : "-"),
+          "Nameservers :",
+          ...(nameservers.length ? nameservers.map(ns => "  - " + ns) : ["  - Tidak tersedia"])
+        ];
+        document.getElementById("whoisRaw").textContent = rawLines.join("\n");
+        document.getElementById("whoisResult").classList.remove("hidden");
+      } catch (e) {
+        if (mySeq !== requestSeq) return;
+        if (timedOut) {
+          showError("Koneksi ke server RDAP melewati batas waktu (12 detik). Periksa koneksi internet Anda lalu coba lagi.");
+        } else if (e.name === "AbortError") {
+          return;
+        } else if (e instanceof TypeError) {
+          showError("Gagal menghubungi server RDAP secara langsung dari browser. Kemungkinan jaringan terputus atau registri domain tersebut memblokir akses lintas-origin (CORS).");
+        } else {
+          showError(e.message || "Terjadi kesalahan saat membaca data RDAP.");
+        }
+      } finally {
+        clearTimeout(timer);
+        if (mySeq === requestSeq) {
+          btn.textContent = "Cek WHOIS";
+          btn.disabled = false;
+          activeController = null;
+        }
+      }
+    }
+
+    document.getElementById("whoisForm").addEventListener("submit", checkWhois);
+
+    document.getElementById("copyWhoisBtn").addEventListener("click", async function() {
+      const text = document.getElementById("whoisRaw").textContent;
+      if (!text) return;
+      const btn = this;
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        }
+      } catch (e) { /* lanjut fallback */ }
+      if (!ok) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+      }
+      btn.textContent = ok ? "Tersalin!" : "Gagal menyalin";
+      setTimeout(() => { btn.textContent = "Salin Ringkasan"; }, 1800);
+    });
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Cek WHOIS & Usia Domain Online Gratis (.id & Global)</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Cek WHOIS & Usia Domain Online Gratis (.id & Global)</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Cek WHOIS & Usia Domain Online Gratis (.id & Global) di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Cek WHOIS & Usia Domain Online Gratis (.id & Global) gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

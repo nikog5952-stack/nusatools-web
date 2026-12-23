@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penghitung Kata, Karakter & Estimasi Waktu Baca Online - NusaTools</title>
+  <meta name="description" content="Hitung jumlah kata, huruf, emoji, karakter tanpa spasi, kalimat, paragraf, dan estimasi durasi membaca naskah atau artikel secara otomatis." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/hitung-kata" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Penghitung Kata, Karakter & Estimasi Waktu Baca Online - NusaTools",
+  "url": "https://nusatools-web.my.id/hitung-kata",
+  "description": "Hitung jumlah kata, huruf, emoji, karakter tanpa spasi, kalimat, paragraf, dan estimasi durasi membaca naskah atau artikel secara otomatis.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Penghitung Kata, Karakter &amp; Estimasi Waktu Baca Online - NusaTools" />
+  <meta property="og:description" content="Hitung jumlah kata, huruf, emoji, karakter tanpa spasi, kalimat, paragraf, dan estimasi durasi membaca naskah atau artikel secara otomatis." />
+  <meta property="og:url" content="https://nusatools-web.my.id/hitung-kata" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Penghitung Kata, Karakter &amp; Estimasi Waktu Baca Online - NusaTools" />
+  <meta name="twitter:description" content="Hitung jumlah kata, huruf, emoji, karakter tanpa spasi, kalimat, paragraf, dan estimasi durasi membaca naskah atau artikel secara otomatis." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">Text & Writing Utility</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Penghitung Kata, Karakter & Waktu Baca</h1>
+      <p class="text-zinc-400 text-sm mt-2">Ketik atau tempelkan naskah Anda untuk menghitung statistik teks secara langsung (mendukung emoji gabungan).</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-5">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center">
+        <div class="bg-zinc-950 p-3 rounded-xl border border-zinc-800">
+          <span class="text-[11px] text-zinc-400 block">Kata</span>
+          <strong id="wordCount" class="text-xl font-bold text-sky-400">0</strong>
+        </div>
+        <div class="bg-zinc-950 p-3 rounded-xl border border-zinc-800">
+          <span class="text-[11px] text-zinc-400 block">Karakter</span>
+          <strong id="charCount" class="text-xl font-bold text-white">0</strong>
+        </div>
+        <div class="bg-zinc-950 p-3 rounded-xl border border-zinc-800">
+          <span class="text-[11px] text-zinc-400 block">Tanpa Spasi</span>
+          <strong id="charNoSpace" class="text-xl font-bold text-zinc-200">0</strong>
+        </div>
+        <div class="bg-zinc-950 p-3 rounded-xl border border-zinc-800">
+          <span class="text-[11px] text-zinc-400 block">Kalimat</span>
+          <strong id="sentCount" class="text-xl font-bold text-zinc-200">0</strong>
+        </div>
+        <div class="bg-zinc-950 p-3 rounded-xl border border-zinc-800">
+          <span class="text-[11px] text-zinc-400 block">Paragraf</span>
+          <strong id="paraCount" class="text-xl font-bold text-zinc-200">0</strong>
+        </div>
+        <div class="bg-zinc-950 p-3 rounded-xl border border-zinc-800">
+          <span class="text-[11px] text-zinc-400 block">Waktu Baca</span>
+          <strong id="readTime" class="text-sm font-bold text-zinc-300 leading-7">0 dtk</strong>
+        </div>
+      </div>
+
+      <div>
+        <label for="textInput" class="sr-only">Teks Naskah</label>
+        <textarea id="textInput" rows="8" placeholder="Mulai mengetik atau tempel artikel Anda di sini..."
+          class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-sm text-white focus:outline-none focus:border-sky-500"></textarea>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center gap-2">
+        <span id="copyStatus" class="text-xs text-emerald-400"></span>
+        <div class="flex gap-2">
+          <button type="button" id="copyTextBtn" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-4 py-2 rounded-xl text-xs font-medium transition">Salin Teks</button>
+          <button type="button" id="clearTextBtn" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-4 py-2 rounded-xl text-xs font-medium transition">Bersihkan Teks</button>
+        </div>
+      </div>
+
+      <div class="ad-slot-container"></div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Standar Panjang Kata untuk Artikel SEO & Media Sosial</h2>
+      <p>Mengetahui jumlah kata dan karakter membantu tulisan memenuhi batas platform (seperti 280 karakter di X/Twitter) maupun panjang artikel blog yang informatif. Perhitungan karakter menggunakan segmentasi <em>grapheme cluster</em> sehingga emoji keluarga atau bendera dihitung 1 karakter visual, bukan terpecah.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    const graphemeSegmenter = (typeof Intl !== "undefined" && typeof Intl.Segmenter === "function")
+      ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
+      : null;
+
+    function countGraphemes(str) {
+      if (!str) return 0;
+      if (graphemeSegmenter) {
+        let count = 0;
+        for (const _ of graphemeSegmenter.segment(str)) count++;
+        return count;
+      }
+      return Array.from(str).length;
+    }
+
+    function formatReadTime(words) {
+      if (words <= 0) return "0 dtk";
+      const totalSec = Math.max(1, Math.round((words / 200) * 60));
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      if (m === 0) return s + " dtk";
+      if (s === 0) return m + " mnt";
+      return m + " mnt " + s + " dtk";
+    }
+
+    function countStats() {
+      const text = document.getElementById("textInput").value;
+      const trimmed = text.trim();
+
+      const words = trimmed
+        ? trimmed.split(/[\s/—–]+/).filter(tok => /[\p{L}\p{N}]/u.test(tok)).length
+        : 0;
+      const chars = countGraphemes(text);
+      const charsNoSpace = countGraphemes(text.replace(/\s+/g, ""));
+      const sentences = trimmed
+        ? trimmed.split(/[.!?]+(?:\s|$)/).filter(s => /[\p{L}\p{N}]/u.test(s)).length
+        : 0;
+      const paras = trimmed
+        ? trimmed.split(/\n+/).filter(p => p.trim().length > 0).length
+        : 0;
+
+      document.getElementById("wordCount").textContent = words.toLocaleString("id-ID");
+      document.getElementById("charCount").textContent = chars.toLocaleString("id-ID");
+      document.getElementById("charNoSpace").textContent = charsNoSpace.toLocaleString("id-ID");
+      document.getElementById("sentCount").textContent = sentences.toLocaleString("id-ID");
+      document.getElementById("paraCount").textContent = paras.toLocaleString("id-ID");
+      document.getElementById("readTime").textContent = formatReadTime(words);
+    }
+
+    document.getElementById("textInput").addEventListener("input", countStats);
+    document.getElementById("clearTextBtn").addEventListener("click", function() {
+      document.getElementById("textInput").value = "";
+      document.getElementById("copyStatus").textContent = "";
+      countStats();
+    });
+    document.getElementById("copyTextBtn").addEventListener("click", async function() {
+      const val = document.getElementById("textInput").value;
+      const status = document.getElementById("copyStatus");
+      if (!val) { status.textContent = "Tidak ada teks untuk disalin."; return; }
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(val);
+          ok = true;
+        }
+      } catch (e) { /* lanjut fallback */ }
+      if (!ok) {
+        const ta = document.getElementById("textInput");
+        ta.select();
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      }
+      status.textContent = ok ? "Teks berhasil disalin." : "Gagal menyalin otomatis.";
+      setTimeout(() => { status.textContent = ""; }, 1800);
+    });
+
+    window.addEventListener("DOMContentLoaded", countStats);
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Penghitung Kata, Karakter & Estimasi Waktu Baca Online</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Penghitung Kata, Karakter & Estimasi Waktu Baca Online</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Penghitung Kata, Karakter & Estimasi Waktu Baca Online di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Penghitung Kata, Karakter & Estimasi Waktu Baca Online gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

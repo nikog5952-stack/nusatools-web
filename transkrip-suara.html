@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transkrip Suara ke Teks (Multi Bahasa) - NusaTools</title>
+  <meta name="description" content="Ubah ucapan dari mikrofon menjadi teks secara real-time dalam puluhan bahasa langsung di browser tanpa instalasi." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Crect x='10' y='10' width='12' height='12' rx='3' fill='%230ea5e9'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/transkrip-suara" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Transkrip Suara ke Teks (Multi Bahasa) - NusaTools" />
+  <meta property="og:description" content="Rekam suara dari mikrofon dan ubah langsung menjadi teks real-time dalam puluhan bahasa." />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Transkrip Suara ke Teks (Multi Bahasa) - NusaTools",
+  "url": "https://nusatools-web.my.id/transkrip-suara",
+  "description": "Ubah ucapan dari mikrofon menjadi teks secara real-time dalam puluhan bahasa langsung di browser tanpa instalasi.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-sky-500 selection:text-white flex flex-col min-h-screen">
+
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-lg font-bold tracking-tight text-white flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-sm bg-sky-500 inline-block"></span>
+        NusaTools
+      </a>
+      <nav class="text-xs sm:text-sm text-zinc-300 flex items-center gap-5">
+        <a href="/" class="hover:text-white transition">← Katalog</a>
+        <a href="/about" class="hover:text-white transition">Tentang</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 flex-1 w-full">
+    <div class="max-w-2xl mb-8">
+      <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-zinc-800 text-zinc-300 border border-zinc-700/60">
+        AI &amp; Teks
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-3">
+        Transkrip Suara ke Teks (Multi Bahasa)
+      </h1>
+      <p class="text-zinc-300 mt-2 text-sm sm:text-base leading-relaxed">
+        Ubah ucapan mikrofon langsung menjadi teks secara real-time untuk notulen, catatan kuliah, atau draf tulisan. Pilih bahasa terlebih dahulu lalu tekan mulai.
+      </p>
+    </div>
+
+    <div id="unsupportedBanner" class="hidden mb-6 p-4 bg-amber-500/10 border border-amber-500/30 rounded-2xl text-xs sm:text-sm text-amber-200 leading-relaxed">
+      Browser Anda belum mendukung <strong>Web Speech API</strong> secara penuh. Gunakan <strong>Google Chrome</strong> atau <strong>Microsoft Edge</strong> versi terbaru agar transkripsi mikrofon berjalan lancar.
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Panel Kontrol -->
+      <section class="lg:col-span-4 space-y-4">
+        <div class="p-5 bg-zinc-900/80 border border-zinc-800 rounded-2xl space-y-4">
+          <div>
+            <label for="langSelect" class="block text-xs font-medium text-zinc-300 mb-1.5">
+              Bahasa Ucapan
+            </label>
+            <select id="langSelect" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500 transition">
+              <optgroup label="Indonesia &amp; Asia Tenggara">
+                <option value="id-ID" selected>Bahasa Indonesia (id-ID)</option>
+                <option value="jv-ID">Basa Jawa (jv-ID)</option>
+                <option value="su-ID">Basa Sunda (su-ID)</option>
+                <option value="ms-MY">Bahasa Melayu (ms-MY)</option>
+                <option value="tl-PH">Filipino / Tagalog (tl-PH)</option>
+                <option value="th-TH">Thailand (th-TH)</option>
+                <option value="vi-VN">Vietnam (vi-VN)</option>
+              </optgroup>
+              <optgroup label="Internasional Populer">
+                <option value="en-US">English - US (en-US)</option>
+                <option value="en-GB">English - UK (en-GB)</option>
+                <option value="en-AU">English - Australia (en-AU)</option>
+                <option value="en-IN">English - India (en-IN)</option>
+                <option value="ar-SA">Arab - Arab Saudi (ar-SA)</option>
+                <option value="ar-EG">Arab - Mesir (ar-EG)</option>
+                <option value="zh-CN">Mandarin Sederhana (zh-CN)</option>
+                <option value="zh-TW">Mandarin Tradisional (zh-TW)</option>
+                <option value="ja-JP">Jepang (ja-JP)</option>
+                <option value="ko-KR">Korea (ko-KR)</option>
+                <option value="hi-IN">Hindi (hi-IN)</option>
+                <option value="bn-BD">Bengali (bn-BD)</option>
+                <option value="ur-PK">Urdu (ur-PK)</option>
+                <option value="fa-IR">Persia (fa-IR)</option>
+              </optgroup>
+              <optgroup label="Eropa &amp; Amerika">
+                <option value="es-ES">Spanyol - Spanyol (es-ES)</option>
+                <option value="es-MX">Spanyol - Meksiko (es-MX)</option>
+                <option value="fr-FR">Prancis (fr-FR)</option>
+                <option value="de-DE">Jerman (de-DE)</option>
+                <option value="it-IT">Italia (it-IT)</option>
+                <option value="pt-BR">Portugis - Brasil (pt-BR)</option>
+                <option value="nl-NL">Belanda (nl-NL)</option>
+                <option value="ru-RU">Rusia (ru-RU)</option>
+                <option value="uk-UA">Ukraina (uk-UA)</option>
+                <option value="tr-TR">Turki (tr-TR)</option>
+                <option value="pl-PL">Polandia (pl-PL)</option>
+                <option value="sv-SE">Swedia (sv-SE)</option>
+              </optgroup>
+            </select>
+            <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+              Ketersediaan sebagian bahasa daerah mengikuti dukungan mesin suara pada perangkat/browser Anda.
+            </p>
+          </div>
+
+          <div class="space-y-2.5 pt-1 border-t border-zinc-800">
+            <label class="flex items-center justify-between gap-3 text-xs text-zinc-300 cursor-pointer select-none">
+              <span>Tampilkan pratinjau langsung</span>
+              <input id="optInterim" type="checkbox" checked class="w-4 h-4 accent-sky-500 rounded" />
+            </label>
+            <label class="flex items-center justify-between gap-3 text-xs text-zinc-300 cursor-pointer select-none">
+              <span>Huruf kapital otomatis di awal</span>
+              <input id="optAutoCap" type="checkbox" checked class="w-4 h-4 accent-sky-500 rounded" />
+            </label>
+            <label class="flex items-center justify-between gap-3 text-xs text-zinc-300 cursor-pointer select-none">
+              <span>Simpan draf otomatis di browser</span>
+              <input id="optAutoSave" type="checkbox" checked class="w-4 h-4 accent-sky-500 rounded" />
+            </label>
+          </div>
+
+          <div class="pt-2 space-y-2.5">
+            <button id="toggleBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+              <span id="toggleDot" class="w-2.5 h-2.5 rounded-full bg-white/90"></span>
+              <span id="toggleText">Mulai Rekam Suara</span>
+            </button>
+
+            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-zinc-950/60 border border-zinc-800 text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="statusDot" class="w-2 h-2 rounded-full bg-zinc-500 shrink-0"></span>
+                <span id="statusLabel" class="text-zinc-300 truncate">Siap merekam</span>
+              </div>
+              <span id="timerLabel" class="font-mono text-zinc-400 shrink-0">00:00</span>
+            </div>
+          </div>
+
+          <p id="errorBox" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-xl p-3 leading-relaxed"></p>
+        </div>
+
+        <div class="p-4 bg-zinc-900/40 border border-zinc-800/80 rounded-2xl text-xs text-zinc-400 space-y-1.5 leading-relaxed">
+          <p class="font-medium text-zinc-200">Tips hasil lebih akurat</p>
+          <p>• Bicara dengan tempo santai dan dekatkan mikrofon agar kata tidak terpotong.</p>
+          <p>• Pilih bahasa yang sesuai di atas sebelum merekam (bukan deteksi otomatis).</p>
+          <p>• Gunakan tombol tanda baca cepat untuk merapikan kalimat di HP.</p>
+        </div>
+      </section>
+
+      <!-- Area Transkrip -->
+      <section class="lg:col-span-8 flex flex-col gap-4">
+        <div class="p-5 bg-zinc-900/80 border border-zinc-800 rounded-2xl flex flex-col flex-1 gap-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="transcriptArea" class="text-sm font-semibold text-white">Hasil Transkrip</label>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button type="button" data-punct="." class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 transition font-mono">.</button>
+              <button type="button" data-punct="," class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 transition font-mono">,</button>
+              <button type="button" data-punct="?" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 transition font-mono">?</button>
+              <button type="button" data-punct="!" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 transition font-mono">!</button>
+              <button type="button" data-punct=":" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 transition font-mono">:</button>
+              <button type="button" data-punct="&#10;" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 transition">Baris Baru</button>
+            </div>
+          </div>
+
+          <textarea id="transcriptArea" rows="12" placeholder="Hasil suara yang selesai dikenali akan muncul di sini. Anda juga bisa mengetik atau mengedit langsung kapan saja..."
+            class="w-full flex-1 min-h-[260px] bg-zinc-950/70 border border-zinc-800 rounded-xl p-4 text-sm sm:text-[15px] text-zinc-100 placeholder-zinc-500 leading-relaxed focus:outline-none focus:border-sky-500 transition resize-y"></textarea>
+
+          <div id="interimWrap" class="hidden px-3.5 py-2.5 rounded-xl bg-sky-500/10 border border-sky-500/30 text-xs sm:text-sm text-sky-300 leading-relaxed">
+            <span class="text-[11px] uppercase tracking-wide text-sky-400 font-medium mr-2">Mendengar:</span>
+            <span id="interimText" class="italic"></span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-zinc-800">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-400">
+              <span>Kata: <strong id="wordCount" class="text-zinc-200">0</strong></span>
+              <span>Karakter: <strong id="charCount" class="text-zinc-200">0</strong></span>
+              <span>Estimasi baca: <strong id="readTime" class="text-zinc-200">0 dtk</strong></span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="copyBtn" type="button" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 text-xs font-medium transition">
+                Salin Teks
+              </button>
+              <button id="downloadBtn" type="button" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium transition">
+                Unduh .txt
+              </button>
+              <button id="clearBtn" type="button" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-rose-500/15 border border-zinc-800 hover:border-rose-500/40 text-zinc-300 hover:text-rose-300 text-xs font-medium transition">
+                Bersihkan
+              </button>
+            </div>
+          </div>
+
+          <p id="toastMsg" class="hidden text-xs text-emerald-300 text-right"></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="mt-10 bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-300 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-white">Transparansi Privasi &amp; Keterbatasan Browser</h2>
+      <p class="text-zinc-400">
+        NusaTools tidak merekam, mengunggah, maupun menyimpan audio atau hasil transkrip Anda di server kami. Namun karena fitur ini memanfaatkan <strong class="text-zinc-200">Web Speech API</strong> bawaan peramban (seperti di Chrome atau Edge), pemrosesan suara ke teks di balik layar dijalankan oleh layanan pengenalan suara penyedia browser dan membutuhkan koneksi internet.
+      </p>
+      <p class="text-zinc-400">
+        Alat ini khusus untuk dikte langsung melalui mikrofon (bukan untuk mengunggah file rekaman MP3/WAV).
+      </p>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-800/80 py-8 text-center text-xs text-zinc-300">
+    <div class="max-w-5xl mx-auto px-4 space-y-3">
+      <div class="flex flex-wrap justify-center gap-6">
+        <a href="/about" class="hover:text-white transition">Tentang Kami</a>
+        <a href="/privacy" class="hover:text-white transition">Kebijakan Privasi</a>
+        <a href="/terms" class="hover:text-white transition">Ketentuan Layanan</a>
+        <a href="/contact" class="hover:text-white transition">Kontak</a>
+      </div>
+      <p class="text-zinc-400">© 2026 NusaTools. Hak Cipta Dilindungi Undang-Undang.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "nusatools_transkrip_draft";
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      const unsupportedBanner = document.getElementById("unsupportedBanner");
+      const langSelect = document.getElementById("langSelect");
+      const optInterim = document.getElementById("optInterim");
+      const optAutoCap = document.getElementById("optAutoCap");
+      const optAutoSave = document.getElementById("optAutoSave");
+      const toggleBtn = document.getElementById("toggleBtn");
+      const toggleDot = document.getElementById("toggleDot");
+      const toggleText = document.getElementById("toggleText");
+      const statusDot = document.getElementById("statusDot");
+      const statusLabel = document.getElementById("statusLabel");
+      const timerLabel = document.getElementById("timerLabel");
+      const errorBox = document.getElementById("errorBox");
+      const transcriptArea = document.getElementById("transcriptArea");
+      const interimWrap = document.getElementById("interimWrap");
+      const interimText = document.getElementById("interimText");
+      const wordCount = document.getElementById("wordCount");
+      const charCount = document.getElementById("charCount");
+      const readTime = document.getElementById("readTime");
+      const copyBtn = document.getElementById("copyBtn");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const clearBtn = document.getElementById("clearBtn");
+      const toastMsg = document.getElementById("toastMsg");
+
+      let recognition = null;
+      let isRecording = false;
+      let userStopped = true;
+      let fatalError = false;
+      let restartOnEnd = false;
+      let restartTimer = null;
+      let timerInterval = null;
+      let elapsedSeconds = 0;
+
+      let baseText = "";
+      let consumedFinalCount = 0;
+      let latestFinalEnd = 0;
+      let toastTimer = null;
+      let clearArmed = false;
+      let clearArmTimer = null;
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) transcriptArea.value = saved;
+      } catch (_) {}
+
+      function showToast(msg, isError) {
+        toastMsg.textContent = msg;
+        toastMsg.className = isError
+          ? "text-xs text-rose-300 text-right"
+          : "text-xs text-emerald-300 text-right";
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastMsg.className = "hidden";
+        }, 2500);
+      }
+
+      function showError(msg) {
+        if (!msg) {
+          errorBox.classList.add("hidden");
+          errorBox.textContent = "";
+          return;
+        }
+        errorBox.textContent = msg;
+        errorBox.classList.remove("hidden");
+      }
+
+      function updateStatsAndSave() {
+        const val = transcriptArea.value;
+        const trimmed = val.trim();
+        const words = trimmed ? trimmed.split(/\s+/).length : 0;
+        wordCount.textContent = words.toLocaleString("id-ID");
+        charCount.textContent = val.length.toLocaleString("id-ID");
+        const sec = Math.ceil((words / 200) * 60);
+        if (sec < 60) {
+          readTime.textContent = sec + " dtk";
+        } else {
+          readTime.textContent = Math.floor(sec / 60) + " mnt " + (sec % 60 ? (sec % 60) + " dtk" : "");
+        }
+
+        if (optAutoSave.checked) {
+          try { localStorage.setItem(STORAGE_KEY, val); } catch (_) {}
+        }
+      }
+
+      function formatTimer(totalSec) {
+        const hrs = Math.floor(totalSec / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        const pad = (n) => String(n).padStart(2, "0");
+        return hrs > 0 ? pad(hrs) + ":" + pad(mins) + ":" + pad(secs) : pad(mins) + ":" + pad(secs);
+      }
+
+      function startTimer() {
+        stopTimer();
+        elapsedSeconds = 0;
+        timerLabel.textContent = "00:00";
+        timerInterval = setInterval(() => {
+          elapsedSeconds += 1;
+          timerLabel.textContent = formatTimer(elapsedSeconds);
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function setRecordingUI(active, labelText) {
+        if (active) {
+          toggleBtn.className = "w-full py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold transition flex items-center justify-center gap-2";
+          toggleDot.className = "w-2.5 h-2.5 rounded-full bg-white animate-pulse";
+          toggleText.textContent = "Hentikan Rekaman";
+          statusDot.className = "w-2 h-2 rounded-full bg-rose-500 animate-pulse shrink-0";
+          statusLabel.textContent = labelText || "Mendengarkan...";
+        } else {
+          toggleBtn.className = "w-full py-3 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold transition flex items-center justify-center gap-2";
+          toggleDot.className = "w-2.5 h-2.5 rounded-full bg-white/90";
+          toggleText.textContent = "Mulai Rekam Suara";
+          statusDot.className = "w-2 h-2 rounded-full bg-zinc-500 shrink-0";
+          statusLabel.textContent = labelText || "Siap merekam";
+          interimWrap.classList.add("hidden");
+          interimText.textContent = "";
+        }
+      }
+
+      function appendChunk(acc, rawText) {
+        const t = (rawText || "").trim();
+        if (!t) return acc;
+        if (!acc) return t;
+        return /^[,.;:!?]/.test(t) ? acc + t : acc + " " + t;
+      }
+
+      function joinSegment(base, seg) {
+        const cleanSeg = seg.trim();
+        if (!cleanSeg) return base;
+        let outSeg = cleanSeg;
+        if (optAutoCap.checked) {
+          const prev = base.trimEnd();
+          if (!prev || /[.!?\n]$/.test(prev)) {
+            outSeg = outSeg.charAt(0).toUpperCase() + outSeg.slice(1);
+          }
+        }
+        if (!base || /[\s\n]$/.test(base) || /^[,.;:!?]/.test(outSeg)) {
+          return base + outSeg;
+        }
+        return base + " " + outSeg;
+      }
+
+      function mapErrorMessage(code) {
+        switch (code) {
+          case "not-allowed":
+          case "service-not-allowed":
+            return "Akses mikrofon ditolak. Izinkan mikrofon pada setelan situs browser lalu coba lagi.";
+          case "audio-capture":
+            return "Mikrofon tidak ditemukan atau sedang dipakai aplikasi lain.";
+          case "network":
+            return "Koneksi ke layanan pengenalan suara terputus. Pastikan internet aktif.";
+          case "language-not-supported":
+            return "Bahasa ini belum didukung di browser/perangkat Anda. Coba pilih bahasa lain.";
+          case "no-speech":
+            return "";
+          default:
+            return "Terjadi kendala saat merekam (" + code + ").";
+        }
+      }
+
+      function initAndStart() {
+        if (!SpeechRec) return;
+        showError("");
+        fatalError = false;
+        consumedFinalCount = 0;
+        latestFinalEnd = 0;
+        baseText = transcriptArea.value;
+
+        recognition = new SpeechRec();
+        recognition.lang = langSelect.value;
+        recognition.continuous = true;
+        recognition.interimResults = optInterim.checked;
+        recognition.maxAlternatives = 1;
+
+        recognition.onstart = function () {
+          isRecording = true;
+          setRecordingUI(true, "Mendengarkan (" + langSelect.value + ")...");
+          if (!timerInterval) startTimer();
+        };
+
+        recognition.onresult = function (event) {
+          let finalChunk = "";
+          let interimChunk = "";
+          let finalEnd = consumedFinalCount;
+
+          for (let i = consumedFinalCount; i < event.results.length; i++) {
+            const res = event.results[i];
+            const text = res && res[0] ? res[0].transcript : "";
+            if (res.isFinal) {
+              finalChunk = appendChunk(finalChunk, text);
+              finalEnd = i + 1;
+            } else {
+              interimChunk = appendChunk(interimChunk, text);
+            }
+          }
+
+          latestFinalEnd = finalEnd;
+
+          if (finalChunk) {
+            transcriptArea.value = joinSegment(baseText, finalChunk);
+            updateStatsAndSave();
+          }
+
+          if (optInterim.checked && interimChunk) {
+            interimText.textContent = interimChunk;
+            interimWrap.classList.remove("hidden");
+          } else {
+            interimText.textContent = "";
+            interimWrap.classList.add("hidden");
+          }
+        };
+
+        recognition.onerror = function (event) {
+          const code = event.error || "unknown";
+          const msg = mapErrorMessage(code);
+          if (msg) showError(msg);
+          if (code === "not-allowed" || code === "service-not-allowed" || code === "audio-capture" || code === "language-not-supported") {
+            fatalError = true;
+            userStopped = true;
+          }
+        };
+
+        recognition.onend = function () {
+          isRecording = false;
+          baseText = transcriptArea.value;
+          consumedFinalCount = 0;
+          latestFinalEnd = 0;
+          interimWrap.classList.add("hidden");
+          interimText.textContent = "";
+
+          if (restartOnEnd) {
+            restartOnEnd = false;
+            clearTimeout(restartTimer);
+            restartTimer = setTimeout(initAndStart, 200);
+            return;
+          }
+
+          if (!userStopped && !fatalError) {
+            clearTimeout(restartTimer);
+            restartTimer = setTimeout(initAndStart, 250);
+          } else {
+            stopTimer();
+            setRecordingUI(false, fatalError ? "Berhenti karena kendala" : "Rekaman dihentikan");
+          }
+        };
+
+        try {
+          recognition.start();
+        } catch (err) {
+          fatalError = true;
+          userStopped = true;
+          stopTimer();
+          setRecordingUI(false, "Gagal memulai mikrofon");
+          showError("Tidak bisa memulai pengenalan suara. Coba muat ulang halaman.");
+        }
+      }
+
+      if (!SpeechRec) {
+        unsupportedBanner.classList.remove("hidden");
+        toggleBtn.disabled = true;
+        statusLabel.textContent = "Browser tidak didukung";
+      }
+
+      toggleBtn.addEventListener("click", function () {
+        clearTimeout(restartTimer);
+        if (!isRecording && userStopped) {
+          userStopped = false;
+          initAndStart();
+        } else {
+          userStopped = true;
+          restartOnEnd = false;
+          if (recognition) {
+            try { recognition.stop(); } catch (_) {}
+          }
+          stopTimer();
+          setRecordingUI(false, "Rekaman dihentikan");
+        }
+      });
+
+      langSelect.addEventListener("change", function () {
+        if (isRecording && !userStopped && recognition) {
+          restartOnEnd = true;
+          statusLabel.textContent = "Mengganti bahasa...";
+          try { recognition.stop(); } catch (_) {}
+        }
+      });
+
+      optInterim.addEventListener("change", function () {
+        if (!optInterim.checked) {
+          interimWrap.classList.add("hidden");
+          interimText.textContent = "";
+        }
+        if (isRecording && !userStopped && recognition) {
+          restartOnEnd = true;
+          try { recognition.stop(); } catch (_) {}
+        }
+      });
+
+      optAutoSave.addEventListener("change", function () {
+        if (!optAutoSave.checked) {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        } else {
+          updateStatsAndSave();
+        }
+      });
+
+      transcriptArea.addEventListener("input", function () {
+        if (isRecording) {
+          baseText = transcriptArea.value;
+          consumedFinalCount = latestFinalEnd;
+        }
+        updateStatsAndSave();
+      });
+
+      document.querySelectorAll("[data-punct]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const ch = btn.dataset.punct;
+          if (isRecording) {
+            const trimmedEnd = transcriptArea.value.replace(/[ ]+$/, "");
+            transcriptArea.value = trimmedEnd + ch;
+            baseText = transcriptArea.value;
+            consumedFinalCount = latestFinalEnd;
+          } else {
+            const start = transcriptArea.selectionStart;
+            const end = transcriptArea.selectionEnd;
+            const val = transcriptArea.value;
+            const before = ch === "\n" ? val.slice(0, start) : val.slice(0, start).replace(/[ ]+$/, "");
+            transcriptArea.value = before + ch + val.slice(end);
+            const nextPos = before.length + ch.length;
+            transcriptArea.focus();
+            transcriptArea.setSelectionRange(nextPos, nextPos);
+            baseText = transcriptArea.value;
+          }
+          updateStatsAndSave();
+        });
+      });
+
+      copyBtn.addEventListener("click", function () {
+        const text = transcriptArea.value;
+        if (!text.trim()) {
+          showToast("Belum ada teks untuk disalin.", true);
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast("Teks berhasil disalin ke clipboard."),
+            () => fallbackCopy(text)
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        transcriptArea.select();
+        try {
+          document.execCommand("copy");
+          showToast("Teks berhasil disalin.");
+        } catch (_) {
+          showToast("Gagal menyalin otomatis. Silakan blok & salin manual.", true);
+        }
+      }
+
+      downloadBtn.addEventListener("click", function () {
+        const text = transcriptArea.value;
+        if (!text.trim()) {
+          showToast("Belum ada teks untuk diunduh.", true);
+          return;
+        }
+        const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const now = new Date();
+        const stamp = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "transkrip-nusatools-" + stamp + ".txt";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("File .txt berhasil diunduh.");
+      });
+
+      clearBtn.addEventListener("click", function () {
+        if (!transcriptArea.value) return;
+        if (!clearArmed) {
+          clearArmed = true;
+          clearBtn.textContent = "Yakin hapus?";
+          clearArmTimer = setTimeout(() => {
+            clearArmed = false;
+            clearBtn.textContent = "Bersihkan";
+          }, 3000);
+          return;
+        }
+        clearTimeout(clearArmTimer);
+        clearArmed = false;
+        clearBtn.textContent = "Bersihkan";
+        transcriptArea.value = "";
+        baseText = "";
+        consumedFinalCount = latestFinalEnd;
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        updateStatsAndSave();
+        showToast("Area transkrip dibersihkan.");
+      });
+
+      updateStatsAndSave();
+    })();
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Transkrip Suara ke Teks (Multi Bahasa)</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Transkrip Suara ke Teks (Multi Bahasa)</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Transkrip Suara ke Teks (Multi Bahasa) di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Transkrip Suara ke Teks (Multi Bahasa) gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembuat Link WhatsApp Otomatis & Kode Tombol Chat - NusaTools</title>
+  <meta name="description" content="Buat tautan langsung WhatsApp (wa.me) lengkap dengan teks pesan pembuka otomatis untuk bio TikTok, Instagram, dan toko online UMKM." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/wa-link-generator" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pembuat Link WhatsApp Otomatis & Kode Tombol Chat - NusaTools",
+  "url": "https://nusatools-web.my.id/wa-link-generator",
+  "description": "Buat tautan langsung WhatsApp (wa.me) lengkap dengan teks pesan pembuka otomatis untuk bio TikTok, Instagram, dan toko online UMKM.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Pembuat Link WhatsApp Otomatis &amp; Kode Tombol Chat - NusaTools" />
+  <meta property="og:description" content="Buat tautan langsung WhatsApp (wa.me) lengkap dengan teks pesan pembuka otomatis untuk bio TikTok, Instagram, dan toko online UMKM." />
+  <meta property="og:url" content="https://nusatools-web.my.id/wa-link-generator" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pembuat Link WhatsApp Otomatis &amp; Kode Tombol Chat - NusaTools" />
+  <meta name="twitter:description" content="Buat tautan langsung WhatsApp (wa.me) lengkap dengan teks pesan pembuka otomatis untuk bio TikTok, Instagram, dan toko online UMKM." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">UMKM & Marketing</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Pembuat Link WhatsApp Otomatis</h1>
+      <p class="text-zinc-400 text-sm mt-2">Ubah nomor WhatsApp menjadi tautan chat langsung (<code>wa.me</code>) beserta pesan pembuka siap tempel di bio media sosial.</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-5 text-sm">
+      <form id="waForm" novalidate class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="waMode" class="block text-xs font-medium text-zinc-300 mb-1.5">Format Nomor:</label>
+            <select id="waMode" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-3 text-white">
+              <option value="id" selected>Indonesia (+62)</option>
+              <option value="intl">Internasional (E.164)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="waPhone" class="block text-xs font-medium text-zinc-300 mb-1.5">Nomor WhatsApp:</label>
+            <input type="tel" id="waPhone" placeholder="Contoh: 081234567890" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-sky-500 transition" />
+          </div>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-1.5">
+            <label for="waMsg" class="text-xs font-medium text-zinc-300">Pesan Pembuka Otomatis (Opsional):</label>
+            <select id="waTemplate" aria-label="Pilih Template Pesan" class="bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-zinc-300">
+              <option value="">-- Pilih Template Cepat --</option>
+              <option value="Halo Kak, saya tertarik pesan produknya. Apakah stok masih tersedia?">Tanya Stok Produk</option>
+              <option value="Halo Admin, saya ingin konfirmasi pembayaran pesanan saya.">Konfirmasi Pembayaran</option>
+              <option value="Halo Kak, boleh minta daftar harga / katalog lengkapnya?">Minta Katalog Harga</option>
+            </select>
+          </div>
+          <textarea id="waMsg" rows="3" placeholder="Tulis pesan otomatis yang muncul di kolom ketik pembeli..." class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-white focus:outline-none focus:border-sky-500 transition"></textarea>
+        </div>
+
+        <div id="waError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl"></div>
+        <button type="submit" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-medium py-3 rounded-xl transition">Buat Link WhatsApp Sekarang</button>
+      </form>
+
+      <div id="waResultBox" class="hidden space-y-3 pt-3 border-t border-zinc-800">
+        <label for="waFinalUrl" class="block text-xs font-medium text-zinc-300">Tautan WhatsApp Siap Pakai:</label>
+        <div class="flex gap-2">
+          <input type="text" id="waFinalUrl" readonly class="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-sky-400 font-mono" />
+          <button type="button" id="copyWaBtn" class="bg-zinc-800 hover:bg-zinc-700 text-white px-4 py-2.5 rounded-xl text-xs font-medium transition">Salin</button>
+        </div>
+        <div id="waCopyStatus" class="hidden text-xs text-emerald-400"></div>
+        <a id="waTestBtn" href="#" target="_blank" rel="noopener noreferrer" class="block text-center bg-zinc-800 hover:bg-zinc-700 text-zinc-200 py-2.5 rounded-xl text-xs font-medium transition">Uji Coba Buka Chat →</a>
+      </div>
+
+      <div class="ad-slot-container"></div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Mengapa Penjual Online Membutuhkan Link WhatsApp Khusus?</h2>
+      <p>Tautan <code>wa.me</code> memakai format nomor telepon internasional penuh tanpa angka nol di depan, tanda plus, kurung, maupun setrip sehingga calon pembeli di media sosial bisa langsung membuka ruang chat dengan pesan pembuka otomatis.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    function normalizePhone(raw, mode) {
+      let p = String(raw || "").replace(/\D/g, "");
+      if (!p) return "";
+      if (p.startsWith("00")) p = p.slice(2);
+      if (mode === "id") {
+        if (p.startsWith("62")) p = p.replace(/^620+/, "62");
+        else if (p.startsWith("0")) p = "62" + p.replace(/^0+/, "");
+        else if (p.startsWith("8")) p = "62" + p;
+      }
+      return p;
+    }
+
+    function isValidPhone(phone, mode) {
+      if (!/^\d+$/.test(phone)) return false;
+      if (mode === "id") return /^62[1-9]\d{8,12}$/.test(phone);
+      return phone.length >= 7 && phone.length <= 15 && !phone.startsWith("0");
+    }
+
+    function hideWaResult() {
+      document.getElementById("waResultBox").classList.add("hidden");
+      document.getElementById("waFinalUrl").value = "";
+      document.getElementById("waTestBtn").removeAttribute("href");
+    }
+
+    function generateWaLink(showErr, event) {
+      if (event) event.preventDefault();
+      const errBox = document.getElementById("waError");
+      const mode = document.getElementById("waMode").value;
+      const phone = normalizePhone(document.getElementById("waPhone").value, mode);
+      errBox.classList.add("hidden");
+      document.getElementById("waCopyStatus").classList.add("hidden");
+
+      if (!isValidPhone(phone, mode)) {
+        hideWaResult();
+        if (showErr) {
+          errBox.textContent = mode === "id"
+            ? "Masukkan nomor WhatsApp Indonesia yang valid (10–15 digit dengan kode 62, contoh: 081234567890)."
+            : "Masukkan nomor internasional lengkap dengan kode negara (7–15 digit tanpa +, contoh: 6581234567).";
+          errBox.classList.remove("hidden");
+        }
+        return;
+      }
+
+      const msg = document.getElementById("waMsg").value.trim();
+      const base = "https://wa.me/" + phone;
+      const fullUrl = msg ? base + "?text=" + encodeURIComponent(msg) : base;
+      document.getElementById("waFinalUrl").value = fullUrl;
+      document.getElementById("waTestBtn").href = fullUrl;
+      document.getElementById("waResultBox").classList.remove("hidden");
+    }
+
+    function liveUpdate() {
+      if (!document.getElementById("waResultBox").classList.contains("hidden")) {
+        generateWaLink(false);
+      }
+    }
+
+    async function copyWaUrl() {
+      const el = document.getElementById("waFinalUrl");
+      const status = document.getElementById("waCopyStatus");
+      if (!el.value) return;
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(el.value);
+          ok = true;
+        }
+      } catch (e) { /* lanjut fallback */ }
+      if (!ok) {
+        el.select();
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      }
+      status.textContent = ok ? "Link WhatsApp berhasil disalin." : "Gagal menyalin otomatis. Silakan blok dan salin manual.";
+      status.className = "text-xs " + (ok ? "text-emerald-400" : "text-rose-400");
+      status.classList.remove("hidden");
+    }
+
+    document.getElementById("waForm").addEventListener("submit", e => generateWaLink(true, e));
+    document.getElementById("waPhone").addEventListener("input", liveUpdate);
+    document.getElementById("waMsg").addEventListener("input", liveUpdate);
+    document.getElementById("waMode").addEventListener("change", function () {
+      document.getElementById("waPhone").placeholder = this.value === "id"
+        ? "Contoh: 081234567890"
+        : "Contoh: +6581234567";
+      liveUpdate();
+    });
+    document.getElementById("waTemplate").addEventListener("change", function () {
+      if (this.value) {
+        document.getElementById("waMsg").value = this.value;
+        liveUpdate();
+      }
+    });
+    document.getElementById("copyWaBtn").addEventListener("click", copyWaUrl);
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Pembuat Link WhatsApp Otomatis & Kode Tombol Chat</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Pembuat Link WhatsApp Otomatis & Kode Tombol Chat</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Pembuat Link WhatsApp Otomatis & Kode Tombol Chat di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Pembuat Link WhatsApp Otomatis & Kode Tombol Chat gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

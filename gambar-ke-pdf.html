@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konverter Foto JPG & PNG ke PDF Online Gratis - NusaTools</title>
+  <meta name="description" content="Ubah satu atau banyak foto dokumen (KTP, Ijazah, Bukti Transfer) menjadi satu file PDF rapi ukuran A4 gratis langsung di browser." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js" defer></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/gambar-ke-pdf" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Konverter Foto JPG & PNG ke PDF Online Gratis - NusaTools",
+  "url": "https://nusatools-web.my.id/gambar-ke-pdf",
+  "description": "Ubah satu atau banyak foto dokumen (KTP, Ijazah, Bukti Transfer) menjadi satu file PDF rapi ukuran A4 gratis langsung di browser.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Konverter Foto JPG &amp; PNG ke PDF Online Gratis - NusaTools" />
+  <meta property="og:description" content="Ubah satu atau banyak foto dokumen (KTP, Ijazah, Bukti Transfer) menjadi satu file PDF rapi ukuran A4 gratis langsung di browser." />
+  <meta property="og:url" content="https://nusatools-web.my.id/gambar-ke-pdf" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Konverter Foto JPG &amp; PNG ke PDF Online Gratis - NusaTools" />
+  <meta name="twitter:description" content="Ubah satu atau banyak foto dokumen (KTP, Ijazah, Bukti Transfer) menjadi satu file PDF rapi ukuran A4 gratis langsung di browser." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">PDF Converter</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Konverter Foto (JPG/PNG/WebP) ke PDF</h1>
+      <p class="text-zinc-400 text-sm mt-2">Gabungkan beberapa foto dokumen menjadi satu file PDF A4 yang rapi tanpa mengunggah ke server.</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-5 text-sm">
+      <div>
+        <label for="imgToPdfInput" class="block text-xs font-medium text-zinc-300 mb-2">Pilih Foto Dokumen (Bisa tambah berkali-kali):</label>
+        <input type="file" id="imgToPdfInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple class="block w-full text-sm text-zinc-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-600 file:text-white hover:file:bg-sky-500 cursor-pointer disabled:opacity-50" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div>
+          <label for="orientSelect" class="block text-xs text-zinc-400 mb-1">Orientasi Halaman A4:</label>
+          <select id="orientSelect" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white">
+            <option value="auto" selected>Otomatis (Ikuti Rasio Foto)</option>
+            <option value="p">Portrait (Tegak)</option>
+            <option value="l">Landscape (Mendatar)</option>
+          </select>
+        </div>
+        <div>
+          <label for="marginSelect" class="block text-xs text-zinc-400 mb-1">Margin Tepi Kertas:</label>
+          <select id="marginSelect" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white">
+            <option value="10" selected>Standar (10 mm)</option>
+            <option value="5">Tipis (5 mm)</option>
+            <option value="0">Penuh Tanpa Margin</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="imgPdfError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl"></div>
+      <div id="imgPdfWarn" class="hidden text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl"></div>
+
+      <div id="imgListBox" class="hidden bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-medium text-zinc-300">Urutan Foto (<span id="imgCountInfo">0 file</span>):</span>
+          <button type="button" id="clearImgBtn" class="text-zinc-400 hover:text-rose-400 transition">Kosongkan Semua</button>
+        </div>
+        <div id="imgListItems" class="space-y-1.5 text-xs"></div>
+      </div>
+
+      <button type="button" id="btnPdf" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-medium py-3 rounded-xl transition disabled:opacity-60">Konversi & Unduh PDF Sekarang</button>
+
+      <div class="ad-slot-container"></div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Cara Mengubah Foto Dokumen Menjadi PDF</h2>
+      <p>Pilih satu atau beberapa foto dari galeri HP maupun komputer Anda, atur urutan bila perlu, lalu klik tombol konversi. Setiap foto otomatis digambar ulang ke latar putih bersih sebelum dikemas ke standar kertas A4 sehingga PNG transparan dan WebP tidak rusak.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    const selectedImgs = [];
+    const MAX_DIM = 2480;
+    const MAX_IMAGES = 50;
+
+    function showErr(msg) {
+      const el = document.getElementById("imgPdfError");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function showWarn(msg) {
+      const el = document.getElementById("imgPdfWarn");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function clearAlerts() {
+      document.getElementById("imgPdfError").classList.add("hidden");
+      document.getElementById("imgPdfWarn").classList.add("hidden");
+    }
+
+    function renderImgList() {
+      const box = document.getElementById("imgListBox");
+      const list = document.getElementById("imgListItems");
+      list.textContent = "";
+      if (!selectedImgs.length) {
+        box.classList.add("hidden");
+        return;
+      }
+      document.getElementById("imgCountInfo").textContent = selectedImgs.length + " foto";
+      box.classList.remove("hidden");
+
+      selectedImgs.forEach(function (file, idx) {
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between gap-2 py-1.5 px-2.5 bg-zinc-900 rounded-lg border border-zinc-800";
+
+        const label = document.createElement("span");
+        label.className = "truncate text-zinc-200";
+        label.textContent = (idx + 1) + ". " + file.name + " (" + Math.max(1, Math.round(file.size / 1024)) + " KB)";
+
+        const actions = document.createElement("div");
+        actions.className = "flex items-center gap-1 shrink-0";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "px-1.5 py-0.5 rounded text-zinc-300 hover:bg-zinc-800 disabled:opacity-30";
+        upBtn.textContent = "↑";
+        upBtn.disabled = idx === 0;
+        upBtn.setAttribute("aria-label", "Naikkan " + file.name);
+        upBtn.addEventListener("click", function () {
+          [selectedImgs[idx - 1], selectedImgs[idx]] = [selectedImgs[idx], selectedImgs[idx - 1]];
+          renderImgList();
+        });
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "px-1.5 py-0.5 rounded text-zinc-300 hover:bg-zinc-800 disabled:opacity-30";
+        downBtn.textContent = "↓";
+        downBtn.disabled = idx === selectedImgs.length - 1;
+        downBtn.setAttribute("aria-label", "Turunkan " + file.name);
+        downBtn.addEventListener("click", function () {
+          [selectedImgs[idx + 1], selectedImgs[idx]] = [selectedImgs[idx], selectedImgs[idx + 1]];
+          renderImgList();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "text-rose-400 hover:text-rose-300 font-bold px-1.5";
+        delBtn.textContent = "×";
+        delBtn.setAttribute("aria-label", "Hapus " + file.name);
+        delBtn.addEventListener("click", function () {
+          selectedImgs.splice(idx, 1);
+          renderImgList();
+        });
+
+        actions.append(upBtn, downBtn, delBtn);
+        row.append(label, actions);
+        list.appendChild(row);
+      });
+    }
+
+    function addImages() {
+      clearAlerts();
+      const input = document.getElementById("imgToPdfInput");
+      const files = Array.from(input.files || []);
+      input.value = "";
+      const skipped = [];
+      for (const file of files) {
+        if (selectedImgs.length >= MAX_IMAGES) {
+          skipped.push(file.name + " (batas maksimal " + MAX_IMAGES + " foto)");
+          continue;
+        }
+        const okExt = /\.(jpe?g|png|webp)$/i.test(file.name);
+        if (file.size === 0 || (!file.type.startsWith("image/") && !okExt)) {
+          skipped.push(file.name + " (format tidak didukung)");
+          continue;
+        }
+        selectedImgs.push(file);
+      }
+      if (skipped.length) showWarn("Dilewati: " + skipped.join("; "));
+      renderImgList();
+    }
+
+    function fileToNormalizedJpeg(file) {
+      return new Promise(function (resolve, reject) {
+        const objUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = function () {
+          try {
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (!w || !h) throw new Error("Dimensi gambar tidak valid.");
+            if (w > MAX_DIM || h > MAX_DIM) {
+              const s = Math.min(MAX_DIM / w, MAX_DIM / h);
+              w = Math.max(1, Math.round(w * s));
+              h = Math.max(1, Math.round(h * s));
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+            resolve({ dataUrl: dataUrl, w: w, h: h });
+          } catch (err) {
+            reject(err);
+          } finally {
+            URL.revokeObjectURL(objUrl);
+          }
+        };
+        img.onerror = function () {
+          URL.revokeObjectURL(objUrl);
+          reject(new Error("Gambar gagal dibuka atau format tidak didukung."));
+        };
+        img.src = objUrl;
+      });
+    }
+
+    async function convertImagesToPDF() {
+      clearAlerts();
+      if (!selectedImgs.length) return showErr("Pilih minimal 1 gambar terlebih dahulu.");
+      if (!window.jspdf || typeof window.jspdf.jsPDF !== "function") {
+        return showErr("Library PDF belum selesai dimuat. Pastikan koneksi internet aktif lalu coba lagi.");
+      }
+
+      const btn = document.getElementById("btnPdf");
+      const orientMode = document.getElementById("orientSelect").value;
+      const margin = Number(document.getElementById("marginSelect").value) || 0;
+      btn.disabled = true;
+      document.getElementById("imgToPdfInput").disabled = true;
+
+      let currentName = "";
+      try {
+        const { jsPDF } = window.jspdf;
+        let pdf = null;
+
+        for (let i = 0; i < selectedImgs.length; i++) {
+          currentName = selectedImgs[i].name;
+          btn.textContent = "Memproses " + (i + 1) + "/" + selectedImgs.length + "...";
+          const img = await fileToNormalizedJpeg(selectedImgs[i]);
+          const pageOrient = orientMode === "auto" ? (img.w > img.h ? "l" : "p") : orientMode;
+
+          if (!pdf) {
+            pdf = new jsPDF({ orientation: pageOrient, unit: "mm", format: "a4" });
+          } else {
+            pdf.addPage("a4", pageOrient);
+          }
+
+          const pw = pdf.internal.pageSize.getWidth();
+          const ph = pdf.internal.pageSize.getHeight();
+          const maxW = Math.max(10, pw - margin * 2);
+          const maxH = Math.max(10, ph - margin * 2);
+          const ratio = Math.min(maxW / img.w, maxH / img.h);
+          const rw = img.w * ratio;
+          const rh = img.h * ratio;
+          pdf.addImage(img.dataUrl, "JPEG", (pw - rw) / 2, (ph - rh) / 2, rw, rh);
+        }
+
+        pdf.save("dokumen-foto-nusatools.pdf");
+      } catch (e) {
+        showErr('Gagal memproses "' + currentName + '". ' + (e && e.message ? e.message : "Pastikan gambar tidak rusak."));
+      } finally {
+        btn.textContent = "Konversi & Unduh PDF Sekarang";
+        btn.disabled = false;
+        document.getElementById("imgToPdfInput").disabled = false;
+      }
+    }
+
+    document.getElementById("imgToPdfInput").addEventListener("change", addImages);
+    document.getElementById("clearImgBtn").addEventListener("click", function () {
+      selectedImgs.length = 0;
+      clearAlerts();
+      renderImgList();
+    });
+    document.getElementById("btnPdf").addEventListener("click", convertImagesToPDF);
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Konverter Foto JPG & PNG ke PDF Online Gratis</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Konverter Foto JPG & PNG ke PDF Online Gratis</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Konverter Foto JPG & PNG ke PDF Online Gratis di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Konverter Foto JPG & PNG ke PDF Online Gratis gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

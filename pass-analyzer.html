@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Entropy Analyzer & Generator Aman CSPRNG - NusaTools</title>
+  <meta name="description" content="Uji ketahanan kata sandi terhadap serangan brute-force serta buat password acak kriptografis yang kuat langsung di browser." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/pass-analyzer" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Password Entropy Analyzer & Generator Aman CSPRNG - NusaTools",
+  "url": "https://nusatools-web.my.id/pass-analyzer",
+  "description": "Uji ketahanan kata sandi terhadap serangan brute-force serta buat password acak kriptografis yang kuat langsung di browser.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Password Entropy Analyzer &amp; Generator Aman CSPRNG - NusaTools" />
+  <meta property="og:description" content="Uji ketahanan kata sandi terhadap serangan brute-force serta buat password acak kriptografis yang kuat langsung di browser." />
+  <meta property="og:url" content="https://nusatools-web.my.id/pass-analyzer" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Password Entropy Analyzer &amp; Generator Aman CSPRNG - NusaTools" />
+  <meta name="twitter:description" content="Uji ketahanan kata sandi terhadap serangan brute-force serta buat password acak kriptografis yang kuat langsung di browser." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">Cryptography Utility</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Password Entropy & Generator</h1>
+      <p class="text-zinc-400 text-sm mt-2">Uji ketahanan kata sandi Anda secara lokal di browser tanpa mengirim karakter ke server mana pun.</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-5 text-sm">
+      <div>
+        <label for="passInput" class="block text-xs font-medium text-zinc-300 mb-1.5">Ketik Kata Sandi untuk Diuji:</label>
+        <div class="flex gap-2">
+          <input type="password" id="passInput" spellcheck="false" autocomplete="off" placeholder="Masukkan kata sandi..."
+            class="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-white font-mono focus:outline-none focus:border-sky-500" />
+          <button type="button" id="toggleBtn" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-4 rounded-xl text-xs font-medium transition">Lihat</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-zinc-950 p-4 rounded-xl border border-zinc-800">
+          <span class="text-xs text-zinc-400 block">Entropi Efektif</span>
+          <strong id="entropyVal" class="text-xl font-bold text-sky-400">0 bit</strong>
+        </div>
+        <div class="bg-zinc-950 p-4 rounded-xl border border-zinc-800">
+          <span class="text-xs text-zinc-400 block">Tingkat Keamanan</span>
+          <strong id="strengthVal" class="text-xl font-bold text-zinc-300">-</strong>
+        </div>
+        <div class="bg-zinc-950 p-4 rounded-xl border border-zinc-800">
+          <span class="text-xs text-zinc-400 block">Estimasi Brute-Force (Rata-rata)</span>
+          <strong id="crackVal" class="text-sm font-semibold text-white">-</strong>
+        </div>
+      </div>
+
+      <div id="passWarning" class="hidden text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 p-3.5 rounded-xl leading-relaxed"></div>
+
+      <div class="border-t border-zinc-800 pt-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <label for="genLen" class="text-xs text-zinc-300">Panjang Generator: <strong id="lenLabel" class="text-sky-400">16</strong> karakter</label>
+          <input type="range" id="genLen" min="12" max="32" value="16" class="w-40 accent-sky-500" />
+        </div>
+        <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer select-none">
+          <input type="checkbox" id="excludeSimilar" checked class="accent-sky-500 rounded" />
+          Hindari karakter mirip (<code class="text-zinc-200">l, I, O, 0, 1</code>) — kumpulan 83 karakter (vs 88 karakter penuh)
+        </label>
+        <div class="flex gap-2">
+          <button type="button" id="genBtn" class="flex-1 bg-sky-600 hover:bg-sky-500 text-white font-medium py-2.5 rounded-xl transition">Buat Password Acak Aman</button>
+          <button type="button" id="copyBtn" class="bg-zinc-800 hover:bg-zinc-700 text-white font-medium px-5 py-2.5 rounded-xl transition">Salin</button>
+        </div>
+        <div id="passStatus" class="hidden text-xs text-emerald-400"></div>
+      </div>
+
+      <div class="ad-slot-container"></div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Cara Kerja Perhitungan Entropi Kata Sandi</h2>
+      <p>Entropi teoritis dihitung dari jumlah karakter dikalikan <code>log₂(ukuran pool karakter)</code>. Pengurangan skor hanya dilakukan bila terdeteksi pola lemah nyata seperti karakter berulang, urutan keyboard/angka (mis. <code>1234</code>, <code>9876</code>, <code>abcd</code>), atau kata sandi umum termasuk variasi leetspeak (seperti <code>P@ssw0rd</code>). Estimasi waktu mengasumsikan laju rata-rata 10 miliar tebakan per detik.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    const COMMON_WORDS = [
+      "password", "qwerty", "asdfgh", "zxcvbn", "admin", "welcome",
+      "letmein", "iloveyou", "rahasia", "sandi", "indonesia", "bismillah"
+    ];
+
+    function normalizeLeet(str) {
+      return str
+        .toLowerCase()
+        .replace(/@|4/g, "a")
+        .replace(/3/g, "e")
+        .replace(/!|1/g, "i")
+        .replace(/0/g, "o")
+        .replace(/\$|5/g, "s")
+        .replace(/7/g, "t");
+    }
+
+    function hasSequentialRun(str, minRun) {
+      const lower = str.toLowerCase();
+      let asc = 1;
+      let desc = 1;
+      for (let i = 1; i < lower.length; i++) {
+        const prev = lower.charCodeAt(i - 1);
+        const curr = lower.charCodeAt(i);
+        const isAlnumPair = /[a-z0-9]/.test(lower[i - 1]) && /[a-z0-9]/.test(lower[i]);
+        if (isAlnumPair && curr - prev === 1) { asc++; desc = 1; }
+        else if (isAlnumPair && prev - curr === 1) { desc++; asc = 1; }
+        else { asc = 1; desc = 1; }
+        if (asc >= minRun || desc >= minRun) return true;
+      }
+      return false;
+    }
+
+    function formatCrackTime(entropy) {
+      if (entropy > 1000) return "Lebih dari 1 triliun tahun";
+      const avgGuessesPerSec = Math.pow(2, Math.max(0, entropy - 1)) / 1e10;
+      if (avgGuessesPerSec < 1) return "Kurang dari 1 detik";
+      if (avgGuessesPerSec < 60) return Math.round(avgGuessesPerSec) + " detik";
+      if (avgGuessesPerSec < 3600) return Math.round(avgGuessesPerSec / 60) + " menit";
+      if (avgGuessesPerSec < 86400) return Math.round(avgGuessesPerSec / 3600) + " jam";
+      if (avgGuessesPerSec < 31536000) return Math.round(avgGuessesPerSec / 86400) + " hari";
+      const years = avgGuessesPerSec / 31536000;
+      if (years < 1000) return Math.round(years).toLocaleString("id-ID") + " tahun";
+      if (years < 1e6) return (years / 1000).toFixed(1).replace(".", ",") + " ribu tahun";
+      if (years < 1e9) return (years / 1e6).toFixed(1).replace(".", ",") + " juta tahun";
+      if (years < 1e12) return (years / 1e9).toFixed(1).replace(".", ",") + " miliar tahun";
+      return "Lebih dari 1 triliun tahun";
+    }
+
+    function analyzePass() {
+      const pwd = document.getElementById("passInput").value;
+      const entEl = document.getElementById("entropyVal");
+      const stEl = document.getElementById("strengthVal");
+      const crackEl = document.getElementById("crackVal");
+      const warnEl = document.getElementById("passWarning");
+
+      warnEl.classList.add("hidden");
+      warnEl.textContent = "";
+
+      if (!pwd) {
+        entEl.textContent = "0 bit";
+        stEl.textContent = "-";
+        stEl.className = "text-xl font-bold text-zinc-300";
+        crackEl.textContent = "-";
+        return;
+      }
+
+      const chars = Array.from(pwd);
+      const len = chars.length;
+
+      let pool = 0;
+      if (/[a-z]/.test(pwd)) pool += 26;
+      if (/[A-Z]/.test(pwd)) pool += 26;
+      if (/[0-9]/.test(pwd)) pool += 10;
+      if (/[\x20-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]/.test(pwd)) pool += 32;
+      if (/[^\x00-\x7F]/.test(pwd)) pool += 32;
+
+      let entropy = len * Math.log2(pool || 1);
+      const warnings = [];
+      const uniqueCount = new Set(chars).size;
+      const leetNorm = normalizeLeet(pwd);
+
+      if (uniqueCount <= 2 && len >= 4) {
+        entropy = Math.min(entropy, 16);
+        warnings.push("Hampir seluruh karakter sama.");
+      } else if (/(.)\1{2,}/u.test(pwd)) {
+        entropy *= 0.7;
+        warnings.push("Terdapat karakter yang berulang berturut-turut.");
+      }
+
+      if (COMMON_WORDS.some(w => leetNorm.includes(w))) {
+        entropy = Math.min(entropy * 0.45, 36);
+        warnings.push("Mengandung kata sandi/pola umum (termasuk variasi angka/simbol).");
+      }
+
+      if (hasSequentialRun(pwd, 4)) {
+        entropy = Math.min(entropy * 0.6, 44);
+        warnings.push("Terdapat urutan huruf atau angka berurutan (seperti abcd, 1234, atau 9876).");
+      }
+
+      const finalEntropy = Math.max(0, Math.round(entropy));
+      entEl.textContent = finalEntropy + " bit";
+
+      if (finalEntropy < 40) { stEl.textContent = "Lemah"; stEl.className = "text-xl font-bold text-rose-400"; }
+      else if (finalEntropy < 65) { stEl.textContent = "Sedang"; stEl.className = "text-xl font-bold text-amber-400"; }
+      else if (finalEntropy < 85) { stEl.textContent = "Kuat"; stEl.className = "text-xl font-bold text-sky-400"; }
+      else { stEl.textContent = "Sangat Kuat"; stEl.className = "text-xl font-bold text-emerald-400"; }
+
+      crackEl.textContent = formatCrackTime(finalEntropy);
+
+      if (warnings.length) {
+        warnEl.textContent = "Catatan Keamanan: " + warnings.join(" ");
+        warnEl.classList.remove("hidden");
+      }
+    }
+
+    // Rejection sampling untuk menghilangkan modulo bias pada CSPRNG
+    function getRandInt(max) {
+      if (!Number.isInteger(max) || max <= 0 || max > 0x100000000) {
+        throw new RangeError("Batas acak tidak valid.");
+      }
+      const limit = Math.floor(0x100000000 / max) * max;
+      const arr = new Uint32Array(1);
+      let val;
+      do {
+        crypto.getRandomValues(arr);
+        val = arr[0];
+      } while (val >= limit);
+      return val % max;
+    }
+
+    function setStatus(msg, isError) {
+      const el = document.getElementById("passStatus");
+      el.textContent = msg;
+      el.className = "text-xs " + (isError ? "text-rose-400" : "text-emerald-400");
+      el.classList.remove("hidden");
+    }
+
+    function generateStrongPass() {
+      if (!window.crypto || typeof window.crypto.getRandomValues !== "function") {
+        return setStatus("Browser Anda tidak mendukung generator kriptografis (CSPRNG).", true);
+      }
+      const len = parseInt(document.getElementById("genLen").value, 10) || 16;
+      const noSim = document.getElementById("excludeSimilar").checked;
+
+      const lower = noSim ? "abcdefghijkmnopqrstuvwxyz" : "abcdefghijklmnopqrstuvwxyz";
+      const upper = noSim ? "ABCDEFGHJKLMNPQRSTUVWXYZ" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const nums = noSim ? "23456789" : "0123456789";
+      const syms = "!@#$%^&*()-_=+[]{}|;:,.<>?";
+      const all = lower + upper + nums + syms;
+
+      const chars = [
+        lower[getRandInt(lower.length)],
+        upper[getRandInt(upper.length)],
+        nums[getRandInt(nums.length)],
+        syms[getRandInt(syms.length)]
+      ];
+      for (let i = chars.length; i < len; i++) {
+        chars.push(all[getRandInt(all.length)]);
+      }
+      for (let i = chars.length - 1; i > 0; i--) {
+        const j = getRandInt(i + 1);
+        const tmp = chars[i];
+        chars[i] = chars[j];
+        chars[j] = tmp;
+      }
+
+      const inp = document.getElementById("passInput");
+      inp.value = chars.join("");
+      inp.type = "text";
+      document.getElementById("toggleBtn").textContent = "Sembunyi";
+      setStatus("Password acak sepanjang " + len + " karakter siap digunakan.", false);
+      analyzePass();
+    }
+
+    async function copyPass() {
+      const val = document.getElementById("passInput").value;
+      if (!val) return setStatus("Belum ada password untuk disalin.", true);
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(val);
+          ok = true;
+        }
+      } catch (e) { /* lanjut fallback */ }
+      if (!ok) {
+        const ta = document.createElement("textarea");
+        ta.value = val;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+      }
+      setStatus(ok ? "Password berhasil disalin ke clipboard." : "Gagal menyalin otomatis. Silakan blok dan salin manual.", !ok);
+    }
+
+    document.getElementById("passInput").addEventListener("input", analyzePass);
+    document.getElementById("toggleBtn").addEventListener("click", function() {
+      const inp = document.getElementById("passInput");
+      if (inp.type === "password") { inp.type = "text"; this.textContent = "Sembunyi"; }
+      else { inp.type = "password"; this.textContent = "Lihat"; }
+    });
+    document.getElementById("genLen").addEventListener("input", function() {
+      document.getElementById("lenLabel").textContent = this.value;
+    });
+    document.getElementById("genBtn").addEventListener("click", generateStrongPass);
+    document.getElementById("copyBtn").addEventListener("click", copyPass);
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Password Entropy Analyzer & Generator Aman CSPRNG</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Password Entropy Analyzer & Generator Aman CSPRNG</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Password Entropy Analyzer & Generator Aman CSPRNG di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Password Entropy Analyzer & Generator Aman CSPRNG gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

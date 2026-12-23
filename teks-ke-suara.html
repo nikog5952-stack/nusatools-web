@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembaca Teks ke Suara Bahasa Indonesia Online Gratis - NusaTools</title>
+  <meta name="description" content="Ubah tulisan, artikel, atau naskah menjadi suara ucapan berbahasa Indonesia secara instan dan gratis langsung di browser." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/teks-ke-suara" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pembaca Teks ke Suara Bahasa Indonesia Online Gratis - NusaTools",
+  "url": "https://nusatools-web.my.id/teks-ke-suara",
+  "description": "Ubah tulisan, artikel, atau naskah menjadi suara ucapan berbahasa Indonesia secara instan dan gratis langsung di browser.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Pembaca Teks ke Suara Bahasa Indonesia Online Gratis - NusaTools" />
+  <meta property="og:description" content="Ubah tulisan, artikel, atau naskah menjadi suara ucapan berbahasa Indonesia secara instan dan gratis langsung di browser." />
+  <meta property="og:url" content="https://nusatools-web.my.id/teks-ke-suara" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pembaca Teks ke Suara Bahasa Indonesia Online Gratis - NusaTools" />
+  <meta name="twitter:description" content="Ubah tulisan, artikel, atau naskah menjadi suara ucapan berbahasa Indonesia secara instan dan gratis langsung di browser." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">Voice & Accessibility</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Pembaca Teks ke Suara (Text-to-Speech)</h1>
+      <p class="text-zinc-400 text-sm mt-2">Tempelkan naskah, artikel, atau materi belajar untuk dibacakan dengan suara bawaan perangkat.</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-4 text-sm">
+      <div>
+        <label for="ttsText" class="sr-only">Teks yang akan dibacakan</label>
+        <textarea id="ttsText" rows="6" placeholder="Ketik atau tempel teks berbahasa Indonesia di sini..." class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-white focus:outline-none focus:border-sky-500"></textarea>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="rateSlider" class="block text-xs text-zinc-300 mb-1.5">Kecepatan Bicara: <strong id="rateVal" class="text-sky-400">1.0x</strong></label>
+          <input type="range" id="rateSlider" min="0.5" max="1.8" step="0.1" value="1.0" class="w-full accent-sky-500" />
+        </div>
+        <div>
+          <label for="langSelect" class="block text-xs text-zinc-300 mb-1.5">Bahasa Suara:</label>
+          <select id="langSelect" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2 text-white">
+            <option value="id-ID" selected>Bahasa Indonesia (ID)</option>
+            <option value="en-US">Bahasa Inggris (US)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="ttsStatus" class="hidden text-xs p-3 rounded-xl border"></div>
+
+      <div class="flex flex-wrap gap-2.5">
+        <button type="button" id="playBtn" class="flex-1 min-w-[140px] bg-sky-600 hover:bg-sky-500 text-white font-medium py-3 rounded-xl transition">▶ Putar Suara</button>
+        <button type="button" id="pauseBtn" disabled class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 font-medium px-5 py-3 rounded-xl transition disabled:opacity-40">❚❚ Jeda</button>
+        <button type="button" id="stopBtn" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 font-medium px-5 py-3 rounded-xl transition">■ Berhenti</button>
+      </div>
+
+      <div class="ad-slot-container"></div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Kegunaan Alat Text-to-Speech untuk Produktivitas</h2>
+      <p>Alat ini memanfaatkan mesin sintesis suara bawaan perangkat (Web Speech API) sehingga teks panjang otomatis dipecah menjadi segmen pendek agar tidak terpotong di tengah pembacaan.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    const supported = "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
+    let cachedVoices = [];
+    let activeQueue = [];
+    let isPaused = false;
+
+    function setTtsStatus(msg, tone) {
+      const el = document.getElementById("ttsStatus");
+      el.textContent = msg;
+      const styles = {
+        info: "text-sky-300 bg-sky-500/10 border-sky-500/30",
+        warn: "text-amber-300 bg-amber-500/10 border-amber-500/30",
+        err: "text-rose-300 bg-rose-500/10 border-rose-500/30"
+      };
+      el.className = "text-xs p-3 rounded-xl border " + (styles[tone] || styles.info);
+      el.classList.remove("hidden");
+    }
+
+    function refreshVoices() {
+      if (!supported) return;
+      cachedVoices = window.speechSynthesis.getVoices() || [];
+    }
+
+    function pickBestVoice(targetLang) {
+      const lower = targetLang.toLowerCase();
+      const prefix = lower.slice(0, 2);
+      return (
+        cachedVoices.find(v => v.lang.toLowerCase() === lower) ||
+        cachedVoices.find(v => v.lang.toLowerCase().startsWith(prefix + "-")) ||
+        cachedVoices.find(v => v.lang.toLowerCase() === prefix) ||
+        null
+      );
+    }
+
+    function splitLongChunk(text, maxLen) {
+      const out = [];
+      let remaining = text.trim();
+      while (remaining.length > maxLen) {
+        const slice = remaining.slice(0, maxLen);
+        let cut = Math.max(slice.lastIndexOf(", "), slice.lastIndexOf("; "), slice.lastIndexOf(": "));
+        if (cut < Math.floor(maxLen * 0.4)) cut = slice.lastIndexOf(" ");
+        if (cut <= 0) cut = maxLen;
+        out.push(remaining.slice(0, cut + 1).trim());
+        remaining = remaining.slice(cut + 1).trim();
+      }
+      if (remaining) out.push(remaining);
+      return out;
+    }
+
+    function buildSpeechChunks(text, maxLen) {
+      const rough = text.match(/[^.!?\n]+[.!?\n]*/g) || [text];
+      const chunks = [];
+      rough.forEach(part => {
+        const clean = part.replace(/\s+/g, " ").trim();
+        if (!clean) return;
+        if (clean.length <= maxLen) chunks.push(clean);
+        else chunks.push(...splitLongChunk(clean, maxLen));
+      });
+      return chunks;
+    }
+
+    function speakText() {
+      if (!supported) {
+        return setTtsStatus("Browser ini tidak mendukung Web Speech API (mis. Firefox Android). Gunakan Chrome, Edge, atau Safari terbaru.", "err");
+      }
+      const text = document.getElementById("ttsText").value.trim();
+      if (!text) return setTtsStatus("Masukkan teks yang ingin dibacakan terlebih dahulu.", "err");
+
+      refreshVoices();
+      window.speechSynthesis.cancel();
+      activeQueue = [];
+      isPaused = false;
+
+      const lang = document.getElementById("langSelect").value;
+      const rawRate = parseFloat(document.getElementById("rateSlider").value);
+      const rate = Number.isFinite(rawRate) ? Math.min(1.8, Math.max(0.5, rawRate)) : 1.0;
+      const voice = pickBestVoice(lang);
+      const chunks = buildSpeechChunks(text, 190);
+      const pauseBtn = document.getElementById("pauseBtn");
+      pauseBtn.disabled = false;
+      pauseBtn.textContent = "❚❚ Jeda";
+
+      if (cachedVoices.length > 0 && !voice) {
+        setTtsStatus("Paket suara " + lang + " belum terpasang di perangkat; browser akan memakai suara cadangan.", "warn");
+      } else {
+        setTtsStatus("Sedang membacakan (" + chunks.length + " segmen)...", "info");
+      }
+
+      chunks.forEach(function (chunk, idx) {
+        const utt = new SpeechSynthesisUtterance(chunk);
+        utt.lang = lang;
+        if (voice) utt.voice = voice;
+        utt.rate = rate;
+        utt.onerror = function (ev) {
+          if (ev.error === "canceled" || ev.error === "interrupted") return;
+          setTtsStatus("Pemutaran suara gagal (" + ev.error + ").", "err");
+          pauseBtn.disabled = true;
+        };
+        if (idx === chunks.length - 1) {
+          utt.onend = function () {
+            activeQueue = [];
+            isPaused = false;
+            pauseBtn.disabled = true;
+            pauseBtn.textContent = "❚❚ Jeda";
+            setTtsStatus("Pembacaan selesai.", "info");
+          };
+        }
+        activeQueue.push(utt);
+        window.speechSynthesis.speak(utt);
+      });
+    }
+
+    function togglePause() {
+      if (!supported || !activeQueue.length) return;
+      const pauseBtn = document.getElementById("pauseBtn");
+      if (!isPaused) {
+        window.speechSynthesis.pause();
+        isPaused = true;
+        pauseBtn.textContent = "▶ Lanjut";
+        setTtsStatus("Pembacaan dijeda.", "info");
+      } else {
+        window.speechSynthesis.resume();
+        isPaused = false;
+        pauseBtn.textContent = "❚❚ Jeda";
+        setTtsStatus("Melanjutkan pembacaan...", "info");
+      }
+    }
+
+    function stopSpeech() {
+      if (supported) window.speechSynthesis.cancel();
+      activeQueue = [];
+      isPaused = false;
+      const pauseBtn = document.getElementById("pauseBtn");
+      pauseBtn.disabled = true;
+      pauseBtn.textContent = "❚❚ Jeda";
+      document.getElementById("ttsStatus").classList.add("hidden");
+    }
+
+    if (supported) {
+      refreshVoices();
+      if (typeof window.speechSynthesis.addEventListener === "function") {
+        window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+      }
+    } else {
+      setTtsStatus("Browser Anda tidak mendukung fitur pembaca suara bawaan.", "warn");
+    }
+
+    document.getElementById("rateSlider").addEventListener("input", function () {
+      document.getElementById("rateVal").textContent = Number(this.value).toFixed(1) + "x";
+    });
+    document.getElementById("playBtn").addEventListener("click", speakText);
+    document.getElementById("pauseBtn").addEventListener("click", togglePause);
+    document.getElementById("stopBtn").addEventListener("click", stopSpeech);
+    window.addEventListener("pagehide", stopSpeech);
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Pembaca Teks ke Suara Bahasa Indonesia Online Gratis</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Pembaca Teks ke Suara Bahasa Indonesia Online Gratis</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Pembaca Teks ke Suara Bahasa Indonesia Online Gratis di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Pembaca Teks ke Suara Bahasa Indonesia Online Gratis gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>

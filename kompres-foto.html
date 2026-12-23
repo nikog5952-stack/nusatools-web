@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kompres Ukuran Foto Online (CPNS/BUMN) di Bawah 200KB - NusaTools</title>
+  <meta name="description" content="Kecilkan ukuran file foto JPG, PNG, dan WebP di bawah 200KB secara instan di browser untuk syarat pendaftaran CPNS, BUMN, dan lamaran kerja." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="canonical" href="https://nusatools-web.my.id/kompres-foto" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kompres Ukuran Foto Online (CPNS/BUMN) di Bawah 200KB - NusaTools",
+  "url": "https://nusatools-web.my.id/kompres-foto",
+  "description": "Kecilkan ukuran file foto JPG, PNG, dan WebP di bawah 200KB secara instan di browser untuk syarat pendaftaran CPNS, BUMN, dan lamaran kerja.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+  </script>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NusaTools" />
+  <meta property="og:title" content="Kompres Ukuran Foto Online (CPNS/BUMN) di Bawah 200KB - NusaTools" />
+  <meta property="og:description" content="Kecilkan ukuran file foto JPG, PNG, dan WebP di bawah 200KB secara instan di browser untuk syarat pendaftaran CPNS, BUMN, dan lamaran kerja." />
+  <meta property="og:url" content="https://nusatools-web.my.id/kompres-foto" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kompres Ukuran Foto Online (CPNS/BUMN) di Bawah 200KB - NusaTools" />
+  <meta name="twitter:description" content="Kecilkan ukuran file foto JPG, PNG, dan WebP di bawah 200KB secara instan di browser untuk syarat pendaftaran CPNS, BUMN, dan lamaran kerja." />
+  <meta property="og:image" content="https://nusatools-web.my.id/og-image.jpg" />
+  <meta name="twitter:image" content="https://nusatools-web.my.id/og-image.jpg" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <header class="border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="text-base font-semibold text-white hover:text-sky-400 transition">← NusaTools</a>
+      <span class="text-xs text-zinc-400">Image Optimizer</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Kompres Ukuran Foto (CPNS / BUMN)</h1>
+      <p class="text-zinc-400 text-sm mt-2">Atur tingkat kompresi, format, dan dimensi foto agar ukuran file turun di bawah 200KB tanpa pecah.</p>
+    </div>
+
+    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 space-y-5 text-sm">
+      <div>
+        <label for="imgInput" class="block text-xs font-medium text-zinc-300 mb-2">1. Pilih Foto (JPG, PNG, WebP):</label>
+        <input type="file" id="imgInput" accept="image/*" class="block w-full text-sm text-zinc-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-600 file:text-white hover:file:bg-sky-500 cursor-pointer" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label for="qualRange" class="block text-xs font-medium text-zinc-300 mb-1.5">2. Kualitas: <strong id="qualVal" class="text-sky-400">75%</strong></label>
+          <input type="range" id="qualRange" min="15" max="95" value="75" class="w-full accent-sky-500 mt-2" />
+        </div>
+        <div>
+          <label for="maxDim" class="block text-xs font-medium text-zinc-300 mb-1.5">3. Batas Lebar Maksimal:</label>
+          <select id="maxDim" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-500">
+            <option value="0">Ukuran Asli</option>
+            <option value="1280" selected>1280 px (HD Standar)</option>
+            <option value="800">800 px (Pas Foto / Dokumen)</option>
+          </select>
+        </div>
+        <div>
+          <label for="outFmt" class="block text-xs font-medium text-zinc-300 mb-1.5">4. Format Output:</label>
+          <select id="outFmt" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-sky-500">
+            <option value="image/jpeg" selected>JPG (Kompatibel CPNS/BUMN)</option>
+            <option value="image/webp">WebP (Dukung Transparansi)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="compError" role="alert" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 p-3.5 rounded-xl"></div>
+      <div id="compNote" class="hidden text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl"></div>
+
+      <div id="compResult" class="hidden space-y-4 pt-3 border-t border-zinc-800">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="bg-zinc-950 p-3.5 rounded-xl border border-zinc-800">
+            <span class="text-zinc-400 block">Ukuran Awal</span>
+            <strong id="origSize" class="text-sm text-zinc-200">-</strong>
+          </div>
+          <div class="bg-zinc-950 p-3.5 rounded-xl border border-zinc-800">
+            <span class="text-zinc-400 block">Ukuran Setelah Kompres</span>
+            <strong id="newSize" class="text-sm text-sky-400">-</strong>
+          </div>
+          <div class="bg-zinc-950 p-3.5 rounded-xl border border-zinc-800">
+            <span class="text-zinc-400 block">Dimensi & Perubahan</span>
+            <strong id="dimDelta" class="text-sm text-zinc-200">-</strong>
+          </div>
+        </div>
+        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 flex justify-center">
+          <img id="previewImg" alt="Pratinjau foto hasil kompresi" class="max-h-64 rounded-lg object-contain" />
+        </div>
+        <a id="dlCompBtn" href="#" download="foto-kompres.jpg" class="block w-full text-center bg-sky-600 hover:bg-sky-500 text-white font-medium py-3 rounded-xl transition">Unduh Foto Hasil Kompres</a>
+      </div>
+
+      <div class="ad-slot-container"></div>
+    </div>
+
+    <article class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 text-sm text-zinc-400 space-y-2.5 leading-relaxed">
+      <h2 class="text-base font-semibold text-zinc-200">Tips Mengecilkan Ukuran Foto di Bawah 200KB</h2>
+      <p>Portal pendaftaran instansi umumnya membatasi berkas foto maksimal 200 KB (desimal 200.000 byte atau biner 204.800 byte). Geser pengatur kualitas ke 60%–75% dan batasi lebar dimensi ke 800px–1280px agar wajah dan tulisan tetap tajam. Untuk PNG/WebP berlatar transparan, pilih format WebP bila ingin mempertahankan transparansi.</p>
+    </article>
+  </main>
+
+  <script src="ads.js"></script>
+  <script>
+    let loadedImg = null;
+    let origBytes = 0;
+    let origBaseName = "foto";
+    let origType = "";
+    let loadSeq = 0;
+    let renderSeq = 0;
+    let lastBlobUrl = null;
+    let debounceTimer = null;
+
+    function clearCompResult() {
+      document.getElementById("compResult").classList.add("hidden");
+      document.getElementById("compNote").classList.add("hidden");
+    }
+
+    function showCompError(msg) {
+      clearCompResult();
+      const err = document.getElementById("compError");
+      err.textContent = msg;
+      err.classList.remove("hidden");
+    }
+
+    function sanitizeBaseName(name) {
+      return (name || "foto").replace(/\.[^.]+$/, "").replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "foto";
+    }
+
+    function handleFileSelect() {
+      const file = document.getElementById("imgInput").files[0];
+      const currentLoad = ++loadSeq;
+      renderSeq++;
+      document.getElementById("compError").classList.add("hidden");
+
+      if (!file) {
+        loadedImg = null;
+        clearCompResult();
+        return;
+      }
+      if (!file.type || !file.type.startsWith("image/")) {
+        loadedImg = null;
+        return showCompError("File yang dipilih bukan gambar yang valid.");
+      }
+
+      const sourceUrl = URL.createObjectURL(file);
+      const img = new Image();
+      const selectedSize = file.size;
+      const selectedName = sanitizeBaseName(file.name);
+      const selectedType = file.type;
+
+      img.onerror = function() {
+        URL.revokeObjectURL(sourceUrl);
+        if (currentLoad !== loadSeq) return;
+        loadedImg = null;
+        showCompError("Gagal membaca file gambar. Pastikan file tidak rusak atau formatnya didukung browser.");
+      };
+      img.onload = function() {
+        URL.revokeObjectURL(sourceUrl);
+        if (currentLoad !== loadSeq) return;
+        loadedImg = img;
+        origBytes = selectedSize;
+        origBaseName = selectedName;
+        origType = selectedType;
+        runCompress();
+      };
+      img.src = sourceUrl;
+    }
+
+    function scheduleCompress() {
+      if (!loadedImg) return;
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(runCompress, 120);
+    }
+
+    function runCompress() {
+      if (!loadedImg) return;
+      const currentSeq = ++renderSeq;
+      const quality = parseInt(document.getElementById("qualRange").value, 10) / 100;
+      const maxW = parseInt(document.getElementById("maxDim").value, 10);
+      const desiredMime = document.getElementById("outFmt").value;
+
+      let w = loadedImg.naturalWidth || loadedImg.width;
+      let h = loadedImg.naturalHeight || loadedImg.height;
+      if (maxW > 0 && w > maxW) {
+        h = Math.max(1, Math.round(h * (maxW / w)));
+        w = maxW;
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return showCompError("Browser tidak mendukung pemrosesan Canvas.");
+
+      if (desiredMime === "image/jpeg") {
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.drawImage(loadedImg, 0, 0, w, h);
+
+      canvas.toBlob(function(blob) {
+        if (currentSeq !== renderSeq) return;
+        if (!blob) return showCompError("Gagal mengompresi gambar di memori browser. Coba kurangi dimensi maksimal.");
+
+        if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
+        lastBlobUrl = URL.createObjectURL(blob);
+
+        const actualMime = blob.type || desiredMime;
+        const ext = actualMime === "image/webp" ? "webp" : "jpg";
+        const newKb = (blob.size / 1024).toFixed(1);
+        const origKb = (origBytes / 1024).toFixed(1);
+        const pctDiff = origBytes > 0 ? Math.round(((blob.size - origBytes) / origBytes) * 100) : 0;
+
+        document.getElementById("origSize").textContent = origKb + " KB";
+        const newEl = document.getElementById("newSize");
+        if (blob.size < 200000) {
+          newEl.textContent = newKb + " KB (✓ Lolos <200 KB)";
+          newEl.className = "text-sm text-emerald-400 font-bold";
+        } else if (blob.size <= 204800) {
+          newEl.textContent = newKb + " KB (Batas 200–204,8 KB)";
+          newEl.className = "text-sm text-amber-400 font-bold";
+        } else {
+          newEl.textContent = newKb + " KB (Di atas 200 KB)";
+          newEl.className = "text-sm text-rose-400 font-bold";
+        }
+
+        const deltaEl = document.getElementById("dimDelta");
+        deltaEl.textContent = w + "×" + h + " px • " + (pctDiff <= 0 ? pctDiff + "%" : "+" + pctDiff + "%");
+        deltaEl.className = pctDiff <= 0 ? "text-sm text-emerald-400" : "text-sm text-amber-400";
+
+        const notes = [];
+        if (origType === "image/gif") notes.push("File GIF animasi hanya diekspor frame pertamanya.");
+        if ((origType === "image/png" || origType === "image/webp") && actualMime === "image/jpeg") {
+          notes.push("Format JPG mengubah area transparan menjadi latar putih.");
+        }
+        if (blob.size > origBytes) {
+          notes.push("Ukuran hasil lebih besar dari file asli. Turunkan kualitas atau pilih dimensi lebih kecil.");
+        }
+        const noteEl = document.getElementById("compNote");
+        if (notes.length) {
+          noteEl.textContent = notes.join(" ");
+          noteEl.classList.remove("hidden");
+        } else {
+          noteEl.classList.add("hidden");
+        }
+
+        document.getElementById("previewImg").src = lastBlobUrl;
+        const dlBtn = document.getElementById("dlCompBtn");
+        dlBtn.href = lastBlobUrl;
+        dlBtn.download = origBaseName + "-kompres." + ext;
+        document.getElementById("compResult").classList.remove("hidden");
+      }, desiredMime, quality);
+    }
+
+    document.getElementById("imgInput").addEventListener("change", handleFileSelect);
+    document.getElementById("qualRange").addEventListener("input", function() {
+      document.getElementById("qualVal").textContent = this.value + "%";
+      scheduleCompress();
+    });
+    document.getElementById("maxDim").addEventListener("change", runCompress);
+    document.getElementById("outFmt").addEventListener("change", runCompress);
+    window.addEventListener("pagehide", function() {
+      if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
+    });
+  </script>
+
+<section id="nt-faq-section" style="max-width:960px;margin:2.5rem auto 1.5rem;padding:0 1rem;color:#cbd5e1;font-family:system-ui,sans-serif;">
+  <div style="border:1px solid rgba(148,163,184,0.2);border-radius:14px;padding:1.25rem;background:rgba(15,23,42,0.55);">
+    <h2 style="font-size:1.05rem;font-weight:700;color:#f8fafc;margin:0 0 0.75rem;">Pertanyaan Umum — Kompres Ukuran Foto Online (CPNS/BUMN) di Bawah 200KB</h2>
+    <details style="margin-bottom:0.5rem;">
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah alat ini gratis digunakan?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Ya, <strong>Kompres Ukuran Foto Online (CPNS/BUMN) di Bawah 200KB</strong> dapat digunakan secara gratis langsung dari browser HP atau laptop tanpa perlu login.</p>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;color:#e2e8f0;">Apakah file dan data saya aman?</summary>
+      <p style="margin:0.4rem 0 0;font-size:0.9rem;color:#94a3b8;">Privasi Anda aman karena proses utama dijalankan langsung di perangkat Anda tanpa menyimpan file sensitif di server.</p>
+    </details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah Kompres Ukuran Foto Online (CPNS/BUMN) di Bawah 200KB di NusaTools gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ya, Kompres Ukuran Foto Online (CPNS/BUMN) di Bawah 200KB gratis digunakan kapan saja tanpa perlu registrasi atau instalasi aplikasi."}}, {"@type": "Question", "name": "Apakah data dan file saya aman?", "acceptedAnswer": {"@type": "Answer", "text": "Sebagian besar alat NusaTools memproses data langsung di browser perangkat Anda sehingga privasi tetap terjaga."}}]}</script>
+</body>
+</html>
